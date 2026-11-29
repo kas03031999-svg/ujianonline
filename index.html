@@ -574,77 +574,47 @@
   </div>
 
   <script>
-    const APPS_SCRIPT_EXEC_URL = 'https://script.google.com/macros/s/AKfycbyV8BIBLRQSO3HnGbpbsMy63uLyZuEjCDQed6MoiR5dfS6Jo8ta9A4CfB4Pjf1nlWvTmg/exec';
+    const APPS_SCRIPT_EXEC_URL = 'https://script.google.com/macros/s/AKfycbyvWYp6CcUVOYeCXcYhXx-Z3XMuZ5zswXtr1ZRrfKED5OeId-ROiLvjGT4ImUYtbTvznw/exec';
 
-    function buatRunnerApi(fnName, args) {
-      let okCb = null;
-      let errCb = null;
-      const chain = {
-        withSuccessHandler(cb) { okCb = cb; return chain; },
-        withFailureHandler(cb) { errCb = cb; return chain; }
-      };
-
-      fetch(APPS_SCRIPT_EXEC_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ fn: fnName, args: args })
-      })
-        .then(r => r.json())
-        .then(json => {
-          if (json && json.ok) {
-            if (typeof okCb === 'function') okCb(json.data);
-          } else {
-            const msg = (json && json.error) || 'Gagal terhubung ke server Apps Script.';
-            if (typeof errCb === 'function') errCb(new Error(msg));
-          }
-        })
-        .catch(err => {
-          if (typeof errCb === 'function') errCb(err);
-        });
-
-      return chain;
-    }
-
-    if (typeof window.google === 'undefined') {
-      window.google = {};
-    }
-    window.google.script = {
-      run: new Proxy({}, {
-        get(_target, prop) {
-          let okCb = null;
-          let errCb = null;
-          const proxyObj = new Proxy({}, {
-            get(_t2, fnName) {
-              return function(...args) {
-                const req = buatRunnerApi(String(fnName), args);
-                if (okCb) req.withSuccessHandler(okCb);
-                if (errCb) req.withFailureHandler(errCb);
-                return req;
-              };
+    (function () {
+      function createRunner(successHandler, failureHandler) {
+        return new Proxy({}, {
+          get(_, prop) {
+            if (prop === 'withSuccessHandler') {
+              return (fn) => createRunner(fn, failureHandler);
             }
-          });
-          if (prop === 'withSuccessHandler') {
-            return function(cb) {
-              okCb = cb;
-              return {
-                withFailureHandler(fCb) { errCb = fCb; return proxyObj; },
-                ...proxyObj
-              };
+            if (prop === 'withFailureHandler') {
+              return (fn) => createRunner(successHandler, fn);
+            }
+            return (...args) => {
+              fetch(APPS_SCRIPT_EXEC_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ fn: String(prop), args: args })
+              })
+                .then((res) => res.json())
+                .then((payload) => {
+                  if (payload && payload.ok) {
+                    const out = typeof payload.data !== 'undefined' ? payload.data : payload.result;
+                    if (typeof successHandler === 'function') successHandler(out);
+                  } else {
+                    const err = new Error((payload && payload.error) || 'Gagal memanggil server Apps Script');
+                    if (typeof failureHandler === 'function') failureHandler(err);
+                    else console.error(err);
+                  }
+                })
+                .catch((err) => {
+                  if (typeof failureHandler === 'function') failureHandler(err);
+                  else console.error(err);
+                });
             };
           }
-          if (prop === 'withFailureHandler') {
-            return function(cb) {
-              errCb = cb;
-              return {
-                withSuccessHandler(sCb) { okCb = sCb; return proxyObj; },
-                ...proxyObj
-              };
-            };
-          }
-          return proxyObj[prop];
-        }
-      })
-    };
+        });
+      }
+      window.google = window.google || {};
+      window.google.script = window.google.script || {};
+      window.google.script.run = createRunner(null, null);
+    })();
 
     const EXAM_SESSION_KEY = 'CBT_MUH15_V15_EXAM';
     const PORTAL_SESSION_KEY = 'CBT_MUH15_V15_PORTAL';
@@ -703,7 +673,7 @@
     let faceTrackingStarting = false;
 
     function normNisnClient(v) {
-      return String(v === null || typeof v === 'undefined' ? '' : v).trim().replace(/\.0+$/, '');
+      return String(v === null || typeof v === 'undefined' ? '' : v).trim().replace(/^'+/, '').replace(/\.0+$/, '');
     }
 
     function nisnKeyClient(v) {
@@ -759,7 +729,7 @@
       if (!currentUser || !activeMapel || !isExamActive || sudahDidiskualifikasiSesiIni) return;
       try {
         sessionStorage.setItem(EXAM_SESSION_KEY, JSON.stringify({
-          nisn: currentUser.nisn,
+          nisn: normNisnClient(currentUser.nisn),
           nama: currentUser.nama,
           kelas: currentUser.kelas,
           mapel: activeMapel
@@ -1190,7 +1160,8 @@
       const savedPortal = ambilSesiPortal();
 
       if (savedExam && savedExam.nisn && savedExam.mapel) {
-        currentUser = { nisn: savedExam.nisn, nama: savedExam.nama, kelas: savedExam.kelas };
+        const nisnClean = normNisnClient(savedExam.nisn);
+        currentUser = { nisn: nisnClean, nama: savedExam.nama, kelas: savedExam.kelas };
         activeMapel = savedExam.mapel;
         tampilkanHalaman('view-exam');
         document.getElementById('exam-mapel').innerText = activeMapel;
@@ -1199,7 +1170,7 @@
 
         google.script.run.withSuccessHandler(res => {
           if (res.status === 'SUCCESS') {
-            hapusBlokirLokalNisn(savedExam.nisn);
+            hapusBlokirLokalNisn(nisnClean);
             soalData = res.soalList;
             userAnswers = res.savedAnswers || {};
             currentSoalIdx = hitungIndeksLanjutanSetelahReset(soalData, userAnswers, res.savedIndex);
@@ -1214,15 +1185,16 @@
             renderSoal();
           } else {
             if (res.blocked || res.status === 'LOCKED') {
-              setBlokirLokalNisn(savedExam.nisn, res.message || 'DISKUALIFIKASI');
+              setBlokirLokalNisn(nisnClean, res.message || 'DISKUALIFIKASI');
             }
-            kembaliKeLogin(res.message || 'Sesi ujian telah berakhir.', savedExam.nisn);
+            kembaliKeLogin(res.message || 'Sesi ujian telah berakhir.', nisnClean);
           }
-        }).ambilSoalDanSesiAktif(currentUser.nisn, activeMapel);
+        }).ambilSoalDanSesiAktif(nisnClean, activeMapel);
         return;
       }
 
       if (savedPortal && savedPortal.role === 'SISWA' && savedPortal.user) {
+        savedPortal.user.nisn = normNisnClient(savedPortal.user.nisn);
         currentUser = savedPortal.user;
         setupLobbySiswa({
           role: 'SISWA',
@@ -1255,7 +1227,8 @@
 
     function handleLogin(e) {
       e.preventDefault();
-      const u = normNisnClient(document.getElementById('inp-user').value);
+      const rawUser = String(document.getElementById('inp-user').value || '').trim();
+      const u = currentRole === 'SISWA' ? normNisnClient(rawUser) : rawUser;
       const p = String(document.getElementById('inp-pass').value || '').trim();
       const btn = document.getElementById('btn-login');
       const alertBox = document.getElementById('login-alert');
@@ -1270,7 +1243,8 @@
         btn.disabled = false;
         btn.innerText = 'MASUK PORTAL';
         if (res.status === 'SUCCESS') {
-          if (res.role === 'SISWA' && res.user && res.user.nisn) {
+          if (res.role === 'SISWA' && res.user) {
+            res.user.nisn = normNisnClient(res.user.nisn || u);
             hapusBlokirLokalNisn(res.user.nisn);
             hapusBlokirLokalNisn(u);
           }
@@ -1329,6 +1303,7 @@
 
     function refreshHasilSiswa() {
       if (!currentUser || !currentUser.nisn) return;
+      const nisnClean = normNisnClient(currentUser.nisn);
       google.script.run.withSuccessHandler(list => {
         const terkini = ambilSesiPortal();
         if (terkini && terkini.role === 'SISWA') {
@@ -1336,10 +1311,11 @@
           simpanSesiPortal(terkini);
         }
         renderHasilSiswa(list);
-      }).ambilHasilSiswa(currentUser.nisn);
+      }).ambilHasilSiswa(nisnClean);
     }
 
     function setupLobbySiswa(res) {
+      res.user.nisn = normNisnClient(res.user.nisn);
       tampilkanHalaman('view-lobby');
       document.getElementById('lobby-nama').innerText = res.user.nama;
       document.getElementById('lobby-info').innerText = `NISN: ${res.user.nisn} | Kelas: ${res.user.kelas}`;
@@ -1364,6 +1340,9 @@
       btnMulai.disabled = true;
       btnMulai.innerText = 'MEMUAT SOAL...';
 
+      const nisnClean = normNisnClient(currentUser.nisn);
+      currentUser.nisn = nisnClean;
+
       const lanjutMasukUjian = () => {
         const elem = document.documentElement;
         if (elem.requestFullscreen) elem.requestFullscreen().catch(() => {});
@@ -1375,7 +1354,7 @@
           if (res.status !== 'SUCCESS') {
             hentikanFaceTracking();
             if (res.blocked && currentUser) {
-              setBlokirLokalNisn(currentUser.nisn, res.message || 'DISKUALIFIKASI');
+              setBlokirLokalNisn(nisnClean, res.message || 'DISKUALIFIKASI');
             }
             alertBox.innerText = res.message;
             alertBox.classList.remove('hidden');
@@ -1383,7 +1362,7 @@
             return;
           }
 
-          if (currentUser) hapusBlokirLokalNisn(currentUser.nisn);
+          hapusBlokirLokalNisn(nisnClean);
           activeMapel = mapel;
           soalData = res.soalList;
           userAnswers = res.savedAnswers || {};
@@ -1407,7 +1386,7 @@
           btnMulai.innerHTML = '<i class="fas fa-play-circle mr-1"></i> MULAI UJIAN (LAYAR PENUH & FACE TRACKING)';
           alertBox.innerText = 'Gagal memuat sesi ujian: ' + (err && err.message ? err.message : '');
           alertBox.classList.remove('hidden');
-        }).mulaiSesiSiswa(currentUser.nisn, currentUser.nama, currentUser.kelas, mapel, token);
+        }).mulaiSesiSiswa(nisnClean, currentUser.nama, currentUser.kelas, mapel, token);
       };
 
       if (cameraStream && cameraStream.active) {
@@ -1601,7 +1580,7 @@
       document.getElementById('save-indicator').innerText = 'Menyimpan...';
       google.script.run.withSuccessHandler(() => {
         document.getElementById('save-indicator').innerText = 'Tersimpan di server';
-      }).simpanProgresJawaban(currentUser.nisn, activeMapel, userAnswers, currentSoalIdx);
+      }).simpanProgresJawaban(normNisnClient(currentUser.nisn), activeMapel, userAnswers, currentSoalIdx);
     }
 
     function simpanJawabanEsai() {
@@ -1611,7 +1590,7 @@
       document.getElementById('save-indicator').innerText = 'Menyimpan esai...';
       google.script.run.withSuccessHandler(() => {
         document.getElementById('save-indicator').innerText = 'Tersimpan di server';
-      }).simpanProgresJawaban(currentUser.nisn, activeMapel, userAnswers, currentSoalIdx);
+      }).simpanProgresJawaban(normNisnClient(currentUser.nisn), activeMapel, userAnswers, currentSoalIdx);
     }
 
     function gantiSoal(step) {
@@ -1619,7 +1598,7 @@
       if (s && isSoalEsai(s)) userAnswers[s.id] = document.getElementById('inp-jawaban-esai').value;
       currentSoalIdx = Math.max(0, Math.min(soalData.length - 1, currentSoalIdx + step));
       renderSoal();
-      google.script.run.simpanProgresJawaban(currentUser.nisn, activeMapel, userAnswers, currentSoalIdx);
+      google.script.run.simpanProgresJawaban(normNisnClient(currentUser.nisn), activeMapel, userAnswers, currentSoalIdx);
     }
 
     function mulaiTimer(detik) {
@@ -1674,7 +1653,7 @@
       }
       if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
 
-      const nisn = currentUser ? currentUser.nisn : '';
+      const nisn = currentUser ? normNisnClient(currentUser.nisn) : '';
       const nama = currentUser ? currentUser.nama : '';
       const kelas = currentUser ? currentUser.kelas : '';
       const mapel = activeMapel;
@@ -1895,7 +1874,8 @@
 
     function buatTombolResetDanHapusPeserta(idSesi, nisn, nama, mapel) {
       const safeIdSesi = String(idSesi || '').replace(/'/g, "\\'");
-      const safeNisn = String(nisn || '').replace(/'/g, "\\'");
+      const nisnClean = normNisnClient(nisn);
+      const safeNisn = nisnClean.replace(/'/g, "\\'");
       const safeNama = String(nama || '').replace(/'/g, "\\'");
       const safeMapel = String(mapel || '').replace(/'/g, "\\'");
 
@@ -2026,14 +2006,15 @@
         } else {
           data.sesiList.forEach(s => {
             const isDQ = s.status === 'DISKUALIFIKASI';
-            const aksiHtml = buatTombolResetDanHapusPeserta(s.idSesi, s.nisn, s.nama, s.mapel);
+            const nisnTampil = normNisnClient(s.nisn);
+            const aksiHtml = buatTombolResetDanHapusPeserta(s.idSesi, nisnTampil, s.nama, s.mapel);
             const ketPelanggaran = isDQ
               ? `<span class="text-red-700 font-extrabold">${s.pelanggaran}</span>`
               : `<span class="text-slate-500">${s.pelanggaran || '-'}</span>`;
 
             tbodySesi.innerHTML += `
               <tr class="border-b ${isDQ ? 'bg-red-50' : ''}">
-                <td class="p-3 font-mono text-xs">${s.nisn}</td>
+                <td class="p-3 font-mono text-xs">${nisnTampil}</td>
                 <td class="p-3 font-bold">${s.nama}</td>
                 <td class="p-3 text-xs">${s.kelas} - ${s.mapel}</td>
                 <td class="p-3"><span class="px-2 py-1 rounded text-xs font-bold ${isDQ ? 'bg-red-600 text-white' : (s.status === 'SELESAI' ? 'bg-blue-100 text-blue-700' : 'bg-emerald-100 text-emerald-700')}">${s.status}</span></td>
@@ -2046,7 +2027,7 @@
           });
         }
 
-        rekapHasilAdminCache = data.rekapHasilAdmin || [];
+        rekapHasilAdminCache = (data.rekapHasilAdmin || []).map(r => Object.assign({}, r, { nisn: normNisnClient(r.nisn) }));
         isiDropdownSiswaRekap(rekapHasilAdminCache);
         renderRekapHasilAdmin();
 
@@ -2082,6 +2063,7 @@
       }
       rows.forEach((r, idx) => {
         const isDQ = r.status === 'DISKUALIFIKASI';
+        const nisnTampil = normNisnClient(r.nisn);
         const ketKecurangan = isDQ
           ? `<span class="text-red-700 font-bold">${r.pelanggaran || 'Kecurangan'}</span>`
           : `<span class="text-slate-400">${r.pelanggaran && r.pelanggaran !== '-' ? r.pelanggaran : 'Tidak ada kecurangan'}</span>`;
@@ -2089,7 +2071,7 @@
         tbody.innerHTML += `
           <tr class="border-b hover:bg-slate-50 ${isDQ ? 'bg-red-50/50' : ''}">
             <td class="p-3">${idx + 1}</td>
-            <td class="p-3 font-mono text-xs">${r.nisn}</td>
+            <td class="p-3 font-mono text-xs">${nisnTampil}</td>
             <td class="p-3 font-bold">${r.nama}</td>
             <td class="p-3">${r.kelas}</td>
             <td class="p-3 font-semibold">${r.mapel}</td>
@@ -2098,7 +2080,7 @@
             <td class="p-3 font-bold text-emerald-700">${r.benar}</td>
             <td class="p-3 font-bold text-red-600">${r.salah}</td>
             <td class="p-3 font-extrabold text-blue-700">${r.nilai}</td>
-            <td class="p-3 no-print">${buatTombolResetDanHapusPeserta(r.idSesi, r.nisn, r.nama, r.mapel)}</td>
+            <td class="p-3 no-print">${buatTombolResetDanHapusPeserta(r.idSesi, nisnTampil, r.nama, r.mapel)}</td>
           </tr>
         `;
       });
@@ -2146,7 +2128,7 @@
         <body>
           <table border="1" cellspacing="0" cellpadding="6">
             <tr><th colspan="8" style="font-size:14pt;background:#e2e8f0;">REKAP NILAI PER SISWA (SEMUA MATA PELAJARAN) - SMKS MUHAMMADIYAH 15 SINUNUKAN</th></tr>
-            <tr><td colspan="2"><b>Nama Siswa</b></td><td colspan="2">${escapeHtmlCell(first.nama)}</td><td colspan="2"><b>NISN</b></td><td colspan="2">'${escapeHtmlCell(first.nisn)}</td></tr>
+            <tr><td colspan="2"><b>Nama Siswa</b></td><td colspan="2">${escapeHtmlCell(first.nama)}</td><td colspan="2"><b>NISN</b></td><td colspan="2">'${escapeHtmlCell(normNisnClient(first.nisn))}</td></tr>
             <tr><td colspan="2"><b>Kelas</b></td><td colspan="2">${escapeHtmlCell(first.kelas)}</td><td colspan="2"><b>Rata-Rata Nilai</b></td><td colspan="2"><b>${rataRata}</b></td></tr>
             <tr><td colspan="8"></td></tr>
             <tr style="background:#cbd5e1;font-weight:bold;">
@@ -2188,7 +2170,7 @@
       const rataRata = (totalNilai / rows.length).toFixed(2);
 
       document.getElementById('pdf-siswa-nama').innerText = first.nama || '-';
-      document.getElementById('pdf-siswa-nisn').innerText = first.nisn || '-';
+      document.getElementById('pdf-siswa-nisn').innerText = normNisnClient(first.nisn) || '-';
       document.getElementById('pdf-siswa-kelas').innerText = first.kelas || '-';
       document.getElementById('pdf-siswa-rata').innerText = rataRata;
 
@@ -2235,7 +2217,7 @@
       rows.forEach((r, idx) => {
         lines.push([
           idx + 1,
-          `"${String(r.nisn || '').replace(/"/g, '""')}"`,
+          `"${String(normNisnClient(r.nisn) || '').replace(/"/g, '""')}"`,
           `"${String(r.nama || '').replace(/"/g, '""')}"`,
           `"${String(r.kelas || '').replace(/"/g, '""')}"`,
           `"${String(r.mapel || '').replace(/"/g, '""')}"`,
@@ -2270,35 +2252,38 @@
     }
 
     function aksiResetSiswa(idSesi, nisn, mapel) {
-      if (confirm(`Reset Sesi untuk NISN ${nisn} (${mapel})? Akses ujian dibuka kembali dan jawaban sebelumnya tetap tersimpan.`)) {
+      const nisnClean = normNisnClient(nisn);
+      if (confirm(`Reset Sesi untuk NISN ${nisnClean} (${mapel})? Akses ujian dibuka kembali dan jawaban sebelumnya tetap tersimpan.`)) {
         google.script.run.withSuccessHandler(res => {
-          hapusBlokirLokalNisn(nisn);
+          hapusBlokirLokalNisn(nisnClean);
           if (res && res.nisn) hapusBlokirLokalNisn(res.nisn);
           alert(res.message || 'Reset Sesi berhasil.');
           loadStaffData();
-        }).resetSesiSiswa(idSesi, nisn, mapel);
+        }).resetSesiSiswa(idSesi, nisnClean, mapel);
       }
     }
 
     function aksiResetPengerjaanUlang(idSesi, nisn, mapel) {
-      if (confirm(`Reset Keseluruhan untuk NISN ${nisn} (${mapel})? Semua jawaban sebelumnya, nilai, dan posisi soal akan direset ke awal.`)) {
+      const nisnClean = normNisnClient(nisn);
+      if (confirm(`Reset Keseluruhan untuk NISN ${nisnClean} (${mapel})? Semua jawaban sebelumnya, nilai, dan posisi soal akan direset ke awal.`)) {
         google.script.run.withSuccessHandler(res => {
-          hapusBlokirLokalNisn(nisn);
+          hapusBlokirLokalNisn(nisnClean);
           if (res && res.nisn) hapusBlokirLokalNisn(res.nisn);
           alert(res.message || 'Reset Keseluruhan berhasil.');
           loadStaffData();
-        }).resetPengerjaanUlangSiswa(idSesi, nisn, mapel);
+        }).resetPengerjaanUlangSiswa(idSesi, nisnClean, mapel);
       }
     }
 
     function aksiHapusPeserta(idSesi, nisn, nama, mapel) {
-      if (confirm(`Hapus data sesi peserta didik "${nama || nisn}" (NISN: ${nisn} - ${mapel}) dari daftar ujian?`)) {
+      const nisnClean = normNisnClient(nisn);
+      if (confirm(`Hapus data sesi peserta didik "${nama || nisnClean}" (NISN: ${nisnClean} - ${mapel}) dari daftar ujian?`)) {
         google.script.run.withSuccessHandler(res => {
-          hapusBlokirLokalNisn(nisn);
+          hapusBlokirLokalNisn(nisnClean);
           if (res && res.nisn) hapusBlokirLokalNisn(res.nisn);
           alert(res.message || 'Peserta didik berhasil dihapus.');
           loadStaffData();
-        }).hapusPesertaUjian(idSesi, nisn, mapel);
+        }).hapusPesertaUjian(idSesi, nisnClean, mapel);
       }
     }
 
