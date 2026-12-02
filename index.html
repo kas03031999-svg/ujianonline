@@ -12,6 +12,25 @@
     @media print {
       .no-print { display: none !important; }
       body { background: #fff !important; }
+      body.print-kartu-siswa #view-staff > header,
+      body.print-kartu-siswa #staff-nav-bar,
+      body.print-kartu-siswa main > div:not(#modal-cetak-siswa) {
+        display: none !important;
+      }
+      body.print-kartu-siswa #modal-cetak-siswa {
+        position: static !important;
+        inset: auto !important;
+        background: #fff !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      body.print-kartu-siswa #kartu-cetak-box {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+      }
     }
   </style>
 </head>
@@ -34,6 +53,87 @@
       <button type="button" id="btn-keluar-dq" onclick="tutupModalDiskualifikasiDanKeluar()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 rounded-xl shadow-lg transition">
         <i class="fas fa-sign-out-alt mr-2"></i> KELUAR KE HALAMAN LOGIN
       </button>
+    </div>
+  </div>
+
+  <!-- MODAL CETAK RAPOR / SEMUA NILAI MATA PELAJARAN PER SISWA -->
+  <div id="modal-cetak-siswa" class="hidden fixed inset-0 z-50 bg-slate-950/75 overflow-y-auto p-4 flex items-start justify-center">
+    <div id="kartu-cetak-box" class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full p-7 border border-slate-200 my-6 space-y-5">
+      <div class="flex flex-wrap justify-between items-center gap-3 border-b pb-4 no-print">
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="text-xs font-bold uppercase text-slate-600">Pilih Siswa:</label>
+          <select id="select-siswa-cetak" onchange="renderKartuNilaiSiswa(this.value)" class="px-3 py-2 rounded-lg border bg-white text-xs font-bold text-slate-800 min-w-[230px]"></select>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" onclick="cetakKartuSiswaSekarang()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-xs font-bold shadow">
+            <i class="fas fa-print mr-1"></i> Cetak / Simpan PDF
+          </button>
+          <button type="button" onclick="tutupModalCetakSiswa()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-3.5 py-2 rounded-lg text-xs font-bold">
+            Tutup
+          </button>
+        </div>
+      </div>
+
+      <!-- KOP & IDENTITAS SISWA -->
+      <div class="border-b-2 border-slate-800 pb-4 text-center space-y-1">
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Majelis Pendidikan Dasar Menengah dan Pendidikan Nonformal</p>
+        <h2 class="text-lg font-black uppercase text-slate-900">SMKS MUHAMMADIYAH 15 SINUNUKAN</h2>
+        <p class="text-xs text-slate-600">NPSN: 69753199 • Sinunukan, Kab. Mandailing Natal, Sumatera Utara</p>
+        <div class="pt-2">
+          <span class="inline-block px-3 py-1 rounded bg-slate-900 text-white text-xs font-bold uppercase tracking-wide">
+            Laporan Hasil Ujian (CBT) Semua Mata Pelajaran
+          </span>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border text-xs">
+        <div class="space-y-1">
+          <div><span class="text-slate-500 inline-block w-28">Nama Peserta</span>: <b id="cetak-nama-siswa" class="text-slate-900">-</b></div>
+          <div><span class="text-slate-500 inline-block w-28">NISN</span>: <b id="cetak-nisn-siswa" class="font-mono text-slate-900">-</b></div>
+        </div>
+        <div class="space-y-1">
+          <div><span class="text-slate-500 inline-block w-28">Kelas</span>: <b id="cetak-kelas-siswa" class="text-slate-900">-</b></div>
+          <div><span class="text-slate-500 inline-block w-28">Tanggal Cetak</span>: <b id="cetak-tanggal" class="text-slate-900">-</b></div>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse border border-slate-300">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700">
+              <th class="p-2.5 border border-slate-300 text-center w-10">No</th>
+              <th class="p-2.5 border border-slate-300">Mata Pelajaran</th>
+              <th class="p-2.5 border border-slate-300 text-center">Status</th>
+              <th class="p-2.5 border border-slate-300 text-center">Benar</th>
+              <th class="p-2.5 border border-slate-300 text-center">Salah</th>
+              <th class="p-2.5 border border-slate-300 text-center">Total Soal</th>
+              <th class="p-2.5 border border-slate-300 text-center">Nilai Akhir</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-cetak-per-siswa"></tbody>
+          <tfoot>
+            <tr class="bg-slate-100 font-bold">
+              <td colspan="6" class="p-2.5 border border-slate-300 text-right uppercase">Rata-Rata Nilai</td>
+              <td id="cetak-rata-nilai" class="p-2.5 border border-slate-300 text-center text-sm font-black text-blue-700">0</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="grid grid-cols-2 gap-6 pt-6 text-xs text-center">
+        <div>
+          <p class="text-slate-500">Mengetahui,</p>
+          <p class="font-bold text-slate-800">Kepala SMKS Muhammadiyah 15 Sinunukan</p>
+          <div class="h-14"></div>
+          <p class="font-bold underline text-slate-900">Kuntarsih, S.Pd</p>
+        </div>
+        <div>
+          <p class="text-slate-500">Sinunukan, <span id="cetak-ttd-tanggal">-</span></p>
+          <p class="font-bold text-slate-800">Panitia / Administrator CBT</p>
+          <div class="h-14"></div>
+          <p class="font-bold underline text-slate-900" id="cetak-nama-admin">Administrator Ujian</p>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -286,7 +386,6 @@
             <span id="info-jumlah-sesi" class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg">0 peserta</span>
           </div>
 
-          <!-- FILTER MAPEL, KELAS, CARI SISWA & JUMLAH TAMPILAN -->
           <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 my-4 p-3 rounded-xl bg-slate-50 border border-slate-200">
             <div>
               <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Filter Mata Pelajaran</label>
@@ -315,7 +414,6 @@
             </div>
           </div>
 
-          <!-- BILAH AKSI CEKLIS MASSAL -->
           <div class="flex flex-wrap justify-between items-center gap-2 mb-3 px-3 py-2.5 rounded-xl bg-blue-50 border border-blue-200">
             <div class="flex items-center gap-2 text-xs font-bold text-blue-900">
               <i class="fas fa-check-square text-blue-600"></i>
@@ -538,23 +636,69 @@
 
       <!-- PANEL ADMIN -->
       <div id="panel-admin" class="hidden space-y-6">
-        <div class="max-w-lg bg-white rounded-xl shadow p-6 border space-y-4 no-print">
-          <h3 class="font-bold text-base text-slate-800"><i class="fas fa-plus-circle text-emerald-600 mr-1"></i> Tambah Jadwal Ujian Baru</h3>
-          <div>
-            <label class="text-xs font-bold">Mata Pelajaran</label>
-            <select id="adm-mapel" class="w-full p-2.5 border rounded mt-1 bg-white font-semibold"></select>
+        <div class="grid md:grid-cols-2 gap-6 no-print">
+          <!-- TAMBAH JADWAL BARU -->
+          <div class="bg-white rounded-xl shadow p-6 border space-y-4">
+            <h3 class="font-bold text-base text-slate-800"><i class="fas fa-plus-circle text-emerald-600 mr-1"></i> Tambah Jadwal Ujian Baru</h3>
+            <div>
+              <label class="text-xs font-bold">Mata Pelajaran</label>
+              <select id="adm-mapel" class="w-full p-2.5 border rounded mt-1 bg-white font-semibold"></select>
+            </div>
+            <div>
+              <label class="text-xs font-bold">Kelas</label>
+              <select id="adm-kelas" class="w-full p-2.5 border rounded mt-1 bg-white font-semibold"></select>
+            </div>
+            <div>
+              <label class="text-xs font-bold">Durasi (Menit)</label>
+              <input type="number" id="adm-durasi" value="60" class="w-full p-2.5 border rounded mt-1">
+            </div>
+            <button type="button" onclick="buatJadwalBaru()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-lg">Simpan Jadwal</button>
           </div>
-          <div>
-            <label class="text-xs font-bold">Kelas</label>
-            <select id="adm-kelas" class="w-full p-2.5 border rounded mt-1 bg-white font-semibold"></select>
+
+          <!-- PENGATURAN BOBOT NILAI PG & ESSAY -->
+          <div class="bg-white rounded-xl shadow p-6 border space-y-4">
+            <div class="flex justify-between items-start gap-2">
+              <div>
+                <h3 class="font-bold text-base text-slate-800"><i class="fas fa-sliders-h text-blue-600 mr-1"></i> Pengaturan Bobot Nilai PG & Esai</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Nilai akhir otomatis diskalakan ke <b>0–100</b> berdasarkan bobot tiap tipe soal.</p>
+              </div>
+              <span id="badge-info-bobot" class="text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-1 rounded-lg">PG: 1 | Esai: 1</span>
+            </div>
+
+            <div>
+              <label class="text-xs font-bold">Berlaku Untuk Mata Pelajaran</label>
+              <select id="bobot-mapel" onchange="muatFormBobotMapel()" class="w-full p-2.5 border rounded mt-1 bg-white font-semibold">
+                <option value="DEFAULT">Default Semua Mata Pelajaran</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs font-bold text-emerald-800">Bobot 1 Soal Pilihan Ganda</label>
+                <input type="number" id="inp-bobot-pg" step="0.5" min="0" value="1" oninput="updateSimulasiBobot()" class="w-full p-2.5 border rounded mt-1 font-bold text-slate-800">
+              </div>
+              <div>
+                <label class="text-xs font-bold text-purple-800">Bobot 1 Soal Esai</label>
+                <input type="number" id="inp-bobot-esai" step="0.5" min="0" value="1" oninput="updateSimulasiBobot()" class="w-full p-2.5 border rounded mt-1 font-bold text-slate-800">
+              </div>
+            </div>
+
+            <div id="simulasi-bobot-info" class="p-3 rounded-lg bg-slate-50 border text-xs text-slate-600">
+              Rumus: <code>Nilai = (Skor Diperoleh / Skor Maksimal) × 100</code>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="simpanPengaturanBobot()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded-lg text-xs shadow">
+                <i class="fas fa-save mr-1"></i> Simpan Pengaturan Bobot
+              </button>
+              <button type="button" onclick="hitungUlangNilaiRekap()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-3.5 rounded-lg text-xs shadow" title="Hitung ulang nilai peserta yang sudah selesai sesuai bobot baru">
+                <i class="fas fa-calculator mr-1"></i> Hitung Ulang Nilai
+              </button>
+            </div>
           </div>
-          <div>
-            <label class="text-xs font-bold">Durasi (Menit)</label>
-            <input type="number" id="adm-durasi" value="60" class="w-full p-2.5 border rounded mt-1">
-          </div>
-          <button type="button" onclick="buatJadwalBaru()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-lg">Simpan Jadwal</button>
         </div>
 
+        <!-- REKAP HASIL UJIAN & KONTROL PESERTA -->
         <div class="bg-white rounded-xl shadow p-6 border space-y-4">
           <div class="flex flex-wrap justify-between items-start gap-3 border-b pb-3">
             <div>
@@ -574,6 +718,9 @@
                 <option value="50">Tampil: 50</option>
                 <option value="100">Tampil: 100</option>
               </select>
+              <button type="button" onclick="bukaModalCetakSiswa('')" class="bg-amber-600 hover:bg-amber-700 text-white px-3.5 py-2 rounded-lg text-xs font-bold shadow">
+                <i class="fas fa-user-graduate mr-1"></i> Cetak Per Siswa
+              </button>
               <button type="button" onclick="downloadHasilAdminCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-lg text-xs font-bold shadow">
                 <i class="fas fa-download mr-1"></i> Download CSV
               </button>
@@ -662,6 +809,7 @@
     const EXAM_SESSION_KEY = 'CBT_MUH15_SB_EXAM';
     const PORTAL_SESSION_KEY = 'CBT_MUH15_SB_PORTAL';
     const BLOCKED_NISN_KEY = 'CBT_MUH15_SB_BLOCKED';
+    const BOBOT_STORAGE_KEY = 'CBT_MUH15_BOBOT_NILAI';
     const DAFTAR_MAPEL_BAKU = [
       'PAI', 'PPKN', 'Bahasa Indonesia', 'Matematika', 'Bahasa Inggris',
       'IPAS', 'Sejarah', 'PJOK', 'Koding', 'Informatika',
@@ -743,6 +891,209 @@
       return out;
     }
 
+    // PENGATURAN BOBOT NILAI PG & ESSAY
+    function ambilSemuaPengaturanBobot() {
+      try {
+        const raw = localStorage.getItem(BOBOT_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        if (!parsed.DEFAULT) parsed.DEFAULT = { pg: 1, esai: 1 };
+        return parsed;
+      } catch (e) {
+        return { DEFAULT: { pg: 1, esai: 1 } };
+      }
+    }
+
+    function getBobotUntukMapel(mapel) {
+      const semua = ambilSemuaPengaturanBobot();
+      const key = normUpper(mapel);
+      const foundKey = Object.keys(semua).find(k => normUpper(k) === key);
+      const item = (foundKey && semua[foundKey]) || semua.DEFAULT || { pg: 1, esai: 1 };
+      return {
+        pg: Math.max(0, Number(item.pg) || 0),
+        esai: Math.max(0, Number(item.esai) || 0)
+      };
+    }
+
+    function muatFormBobotMapel() {
+      const target = document.getElementById('bobot-mapel')?.value || 'DEFAULT';
+      const semua = ambilSemuaPengaturanBobot();
+      const bobot = semua[target] || semua.DEFAULT || { pg: 1, esai: 1 };
+      document.getElementById('inp-bobot-pg').value = bobot.pg;
+      document.getElementById('inp-bobot-esai').value = bobot.esai;
+      updateSimulasiBobot();
+    }
+
+    function updateSimulasiBobot() {
+      const pg = Math.max(0, Number(document.getElementById('inp-bobot-pg')?.value) || 0);
+      const esai = Math.max(0, Number(document.getElementById('inp-bobot-esai')?.value) || 0);
+      const badge = document.getElementById('badge-info-bobot');
+      if (badge) badge.innerText = `PG: ${pg} | Esai: ${esai}`;
+      const sim = document.getElementById('simulasi-bobot-info');
+      if (sim) {
+        const contohMax = (20 * pg) + (5 * esai);
+        sim.innerHTML = `Contoh 20 soal PG (bobot <b>${pg}</b>) + 5 soal Esai (bobot <b>${esai}</b>) = Total Skor Maksimal <b>${contohMax}</b> → dikonversi ke skala <b>100</b>.`;
+      }
+    }
+
+    function simpanPengaturanBobot() {
+      const target = document.getElementById('bobot-mapel')?.value || 'DEFAULT';
+      const pg = Math.max(0, Number(document.getElementById('inp-bobot-pg')?.value) || 0);
+      const esai = Math.max(0, Number(document.getElementById('inp-bobot-esai')?.value) || 0);
+      if (pg === 0 && esai === 0) {
+        alert('Minimal salah satu bobot (PG atau Esai) harus lebih dari 0.');
+        return;
+      }
+      const semua = ambilSemuaPengaturanBobot();
+      semua[target] = { pg, esai };
+      try {
+        localStorage.setItem(BOBOT_STORAGE_KEY, JSON.stringify(semua));
+      } catch (e) {}
+      updateSimulasiBobot();
+      alert(`Pengaturan bobot untuk "${target === 'DEFAULT' ? 'Default Semua Mapel' : target}" disimpan (PG = ${pg}, Esai = ${esai}).`);
+    }
+
+    function hitungSkorBerbobot(daftarSoal, jawabanMap, mapel) {
+      const bobot = getBobotUntukMapel(mapel);
+      let benar = 0;
+      let salah = 0;
+      let skorDiperoleh = 0;
+      let skorMaksimal = 0;
+
+      daftarSoal.forEach(item => {
+        const jwb = jawabanMap ? jawabanMap[item.id] : '';
+        if (isSoalEsai(item)) {
+          skorMaksimal += bobot.esai;
+          if (normStr(jwb) !== '') {
+            benar++;
+            skorDiperoleh += bobot.esai;
+          } else {
+            salah++;
+          }
+        } else {
+          skorMaksimal += bobot.pg;
+          if (normStr(item.kunci) && normUpper(jwb) === normUpper(item.kunci)) {
+            benar++;
+            skorDiperoleh += bobot.pg;
+          } else {
+            salah++;
+          }
+        }
+      });
+
+      const nilai = skorMaksimal > 0 ? Math.round((skorDiperoleh / skorMaksimal) * 100) : 0;
+      return { benar, salah, totalSoal: daftarSoal.length, nilai };
+    }
+
+    async function hitungUlangNilaiRekap() {
+      const filterMapel = document.getElementById('bobot-mapel')?.value || 'DEFAULT';
+      const targetSesi = rekapHasilAdminCache.filter(r =>
+        filterMapel === 'DEFAULT' || normUpper(r.mapel) === normUpper(filterMapel)
+      );
+      if (targetSesi.length === 0) {
+        alert('Belum ada data hasil ujian selesai untuk dihitung ulang.');
+        return;
+      }
+      if (!confirm(`Hitung ulang nilai untuk ${targetSesi.length} data hasil ujian menggunakan pengaturan bobot saat ini?`)) return;
+
+      for (const s of targetSesi) {
+        const listSoal = await ambilSoalMapelKelas(s.mapel, s.kelas);
+        if (!listSoal.length) continue;
+        const hasil = hitungSkorBerbobot(listSoal, s.jawaban_json || {}, s.mapel);
+        await db.from('sesi_ujian').update({
+          benar: hasil.benar,
+          salah: hasil.salah,
+          total_soal: hasil.totalSoal,
+          nilai: hasil.nilai
+        }).eq('id_sesi', s.id_sesi);
+      }
+
+      alert('Perhitungan ulang nilai berdasarkan bobot selesai diperbarui!');
+      loadStaffData();
+    }
+
+    // MODAL CETAK PER SISWA (SEMUA NILAI MATA PELAJARAN)
+    function bukaModalCetakSiswa(nisnAwal) {
+      const selectEl = document.getElementById('select-siswa-cetak');
+      const mapSiswa = new Map();
+
+      (semuaSesiMonitoringCache || []).forEach(s => {
+        const key = normNisnKey(s.nisn) || normStr(s.nisn);
+        if (key && !mapSiswa.has(key)) {
+          mapSiswa.set(key, { nisn: normStr(s.nisn), nama: s.nama, kelas: s.kelas });
+        }
+      });
+
+      const daftarSiswa = Array.from(mapSiswa.values()).sort((a, b) =>
+        normStr(a.kelas).localeCompare(normStr(b.kelas)) || normStr(a.nama).localeCompare(normStr(b.nama))
+      );
+
+      if (daftarSiswa.length === 0) {
+        alert('Belum ada data peserta ujian untuk dicetak.');
+        return;
+      }
+
+      selectEl.innerHTML = daftarSiswa.map(sw =>
+        `<option value="${sw.nisn}">${sw.nama} (${sw.kelas} - ${sw.nisn})</option>`
+      ).join('');
+
+      const targetNisn = nisnAwal || daftarSiswa[0].nisn;
+      const foundOpt = daftarSiswa.find(sw => isSameNisn(sw.nisn, targetNisn));
+      selectEl.value = foundOpt ? foundOpt.nisn : daftarSiswa[0].nisn;
+
+      renderKartuNilaiSiswa(selectEl.value);
+      document.getElementById('modal-cetak-siswa').classList.remove('hidden');
+    }
+
+    function tutupModalCetakSiswa() {
+      document.body.classList.remove('print-kartu-siswa');
+      document.getElementById('modal-cetak-siswa').classList.add('hidden');
+    }
+
+    function cetakKartuSiswaSekarang() {
+      document.body.classList.add('print-kartu-siswa');
+      window.print();
+      setTimeout(() => document.body.classList.remove('print-kartu-siswa'), 500);
+    }
+
+    function renderKartuNilaiSiswa(nisnTarget) {
+      const sesiSiswa = (semuaSesiMonitoringCache || []).filter(s => isSameNisn(s.nisn, nisnTarget));
+      const profil = sesiSiswa[0] || { nama: '-', nisn: nisnTarget, kelas: '-' };
+      const tglStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+      document.getElementById('cetak-nama-siswa').innerText = profil.nama || '-';
+      document.getElementById('cetak-nisn-siswa').innerText = profil.nisn || '-';
+      document.getElementById('cetak-kelas-siswa').innerText = profil.kelas || '-';
+      document.getElementById('cetak-tanggal').innerText = tglStr;
+      document.getElementById('cetak-ttd-tanggal').innerText = tglStr;
+      document.getElementById('cetak-nama-admin').innerText = (currentUser && currentUser.nama) || 'Administrator Ujian';
+
+      const tbody = document.getElementById('tbody-cetak-per-siswa');
+      if (sesiSiswa.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="p-3 border border-slate-300 text-center text-slate-400">Belum ada data mata pelajaran.</td></tr>';
+        document.getElementById('cetak-rata-nilai').innerText = '0';
+        return;
+      }
+
+      let totalNilai = 0;
+      tbody.innerHTML = sesiSiswa.map((item, idx) => {
+        const nilaiAngka = Number(item.nilai) || 0;
+        totalNilai += nilaiAngka;
+        return `
+          <tr>
+            <td class="p-2.5 border border-slate-300 text-center">${idx + 1}</td>
+            <td class="p-2.5 border border-slate-300 font-bold">${item.mapel}</td>
+            <td class="p-2.5 border border-slate-300 text-center font-semibold">${item.status}</td>
+            <td class="p-2.5 border border-slate-300 text-center">${Number(item.benar) || 0}</td>
+            <td class="p-2.5 border border-slate-300 text-center">${Number(item.salah) || 0}</td>
+            <td class="p-2.5 border border-slate-300 text-center">${Number(item.total_soal) || 0}</td>
+            <td class="p-2.5 border border-slate-300 text-center font-extrabold text-blue-700">${nilaiAngka}</td>
+          </tr>`;
+      }).join('');
+
+      const rataRata = Math.round((totalNilai / sesiSiswa.length) * 100) / 100;
+      document.getElementById('cetak-rata-nilai').innerText = rataRata;
+    }
+
     function setBlokirLokalNisn(nisn, alasan) {
       const key = normNisnKey(nisn);
       if (!key) return;
@@ -796,7 +1147,6 @@
       try { sessionStorage.removeItem(EXAM_SESSION_KEY); } catch (e) {}
     }
 
-    // QUERY SPESIFIK AGAR RINGAN UNTUK 70-100 SISWA SERENTAK
     async function cariSiswaByNisn(nisn) {
       const variants = getNisnVariants(nisn);
       if (!variants.length) return null;
@@ -1611,17 +1961,7 @@
       if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
       if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
 
-      let benar = 0, salah = 0;
-      const totalSoal = soalData.length;
-      soalData.forEach(item => {
-        const jwb = userAnswers[item.id];
-        if (isSoalEsai(item)) {
-          if (normStr(jwb) !== '') benar++; else salah++;
-        } else {
-          if (normStr(item.kunci) && normUpper(jwb) === normUpper(item.kunci)) benar++; else salah++;
-        }
-      });
-      const nilai = totalSoal > 0 ? Math.round((benar / totalSoal) * 100) : 0;
+      const { benar, salah, totalSoal, nilai } = hitungSkorBerbobot(soalData, userAnswers, activeMapel);
 
       if (activeSesiId) {
         await db.from('sesi_ujian').update({
@@ -1692,7 +2032,6 @@
       renderBankSoalTerfilter();
     }
 
-    // CEKLIS & AKSI MASSAL RESET
     function perbaruiBadgeCeklis() {
       const jumlah = selectedSesiIds.size;
       const elSesi = document.getElementById('jumlah-ceklis-sesi');
@@ -1976,6 +2315,15 @@
         if (prev) el.value = prev;
       });
 
+      const elBobotMapel = document.getElementById('bobot-mapel');
+      if (elBobotMapel) {
+        const prevBobot = elBobotMapel.value || 'DEFAULT';
+        elBobotMapel.innerHTML = '<option value="DEFAULT">Default Semua Mata Pelajaran</option>' +
+          Array.from(mapelSet).map(m => `<option value="${m}">${m}</option>`).join('');
+        elBobotMapel.value = prevBobot;
+        muatFormBobotMapel();
+      }
+
       const opsiSemuaMapel = '<option value="SEMUA">Semua Mata Pelajaran</option>' + Array.from(mapelSet).map(m => `<option value="${m}">${m}</option>`).join('');
       ['admin-filter-mapel', 'filter-mapel-bank-soal', 'filter-mapel-sesi', 'filter-mapel-reset'].forEach(id => {
         const el = document.getElementById(id);
@@ -2076,7 +2424,12 @@
             <td class="p-3 font-bold text-red-600">${r.salah}</td>
             <td class="p-3 font-extrabold text-blue-700">${r.nilai}</td>
             <td class="p-3 no-print">
-              <button type="button" onclick="aksiResetSiswa('${r.id_sesi}', '${r.nisn}')" class="bg-blue-600 text-white px-2.5 py-1 rounded text-xs font-bold">Reset Sesi</button>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="bukaModalCetakSiswa('${r.nisn}')" class="bg-amber-600 hover:bg-amber-700 text-white px-2.5 py-1 rounded text-xs font-bold" title="Cetak semua nilai mata pelajaran siswa ini">
+                  <i class="fas fa-print mr-1"></i> Cetak Siswa
+                </button>
+                <button type="button" onclick="aksiResetSiswa('${r.id_sesi}', '${r.nisn}')" class="bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1 rounded text-xs font-bold">Reset Sesi</button>
+              </div>
             </td>
           </tr>`;
       }).join('') : '<tr><td colspan="11" class="p-4 text-center text-slate-400">Belum ada data hasil ujian yang sesuai filter.</td></tr>';
@@ -2274,6 +2627,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      updateSimulasiBobot();
       pulihkanSesiSaatRefresh();
     });
   </script>
