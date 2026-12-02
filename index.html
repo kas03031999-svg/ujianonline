@@ -86,7 +86,7 @@
 
       <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 mb-5 text-xs text-emerald-900 space-y-1">
         <p class="font-bold text-sm"><i class="fas fa-camera mr-1"></i> Aturan Anti-Curang & Face Tracking</p>
-        <p>Pastikan wajah terlihat jelas di kamera. Dilarang pindah tab, keluar dari mode layar penuh, atau meninggalkan layar. Refresh halaman (F5) menjaga jawaban tetap tersimpan.</p>
+        <p>Pastikan wajah terlihat jelas di kamera. Dilarang pindah tab, keluar dari mode layar penuh, atau meninggalkan layar. Refresh halaman (F5) menjaga jawaban dan sesi tetap tersimpan.</p>
       </div>
 
       <div class="space-y-4">
@@ -275,8 +275,36 @@
         </div>
 
         <div class="bg-white rounded-xl shadow p-5 border">
-          <h3 class="font-bold text-base mb-3 text-slate-800"><i class="fas fa-users-cog text-red-500 mr-1"></i> Monitoring Peserta & Kontrol Reset</h3>
-          <p class="text-xs text-slate-500 mb-3"><b>Reset Sesi:</b> membuka akses ujian kembali & menjaga jawaban lama tersimpan. <b>Reset Keseluruhan:</b> menghapus semua jawaban & mereset ulang dari awal. <b>Hapus Peserta:</b> menghapus data sesi peserta didik.</p>
+          <div class="flex flex-wrap justify-between items-start gap-3 mb-2">
+            <div>
+              <h3 class="font-bold text-base text-slate-800"><i class="fas fa-users-cog text-red-500 mr-1"></i> Monitoring Peserta & Kontrol Reset</h3>
+              <p class="text-xs text-slate-500 mt-0.5"><b>Reset Sesi:</b> membuka akses ujian kembali & menjaga jawaban lama tersimpan. <b>Reset Keseluruhan:</b> menghapus semua jawaban & mereset ulang dari awal. <b>Hapus Peserta:</b> menghapus data sesi peserta didik.</p>
+            </div>
+            <span id="info-jumlah-sesi" class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg">0 peserta</span>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-3 my-4 p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Filter Kelas</label>
+              <select id="filter-kelas-sesi" onchange="renderMonitoringSesi()" class="w-full px-3 py-2 rounded-lg border bg-white text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="SEMUA">Semua Kelas</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Cari Siswa (Nama / NISN)</label>
+              <input type="text" id="cari-siswa-sesi" oninput="renderMonitoringSesi()" placeholder="Ketik nama atau NISN..." class="w-full px-3 py-2 rounded-lg border bg-white text-xs font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-emerald-500">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Tampilkan Siswa</label>
+              <select id="limit-tampil-sesi" onchange="renderMonitoringSesi()" class="w-full px-3 py-2 rounded-lg border bg-white text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="10" selected>10 Siswa</option>
+                <option value="20">20 Siswa</option>
+                <option value="50">50 Siswa</option>
+                <option value="100">100 Siswa</option>
+              </select>
+            </div>
+          </div>
+
           <div class="overflow-x-auto">
             <table class="w-full text-sm text-left border-collapse">
               <thead>
@@ -405,14 +433,23 @@
         </div>
 
         <div class="bg-white rounded-xl shadow p-6 border space-y-4">
-          <div class="flex flex-wrap justify-between items-center gap-3 border-b pb-3">
+          <div class="flex flex-wrap justify-between items-start gap-3 border-b pb-3">
             <div>
               <h3 class="font-bold text-base text-slate-800"><i class="fas fa-file-excel text-emerald-600 mr-1"></i> Rekap Hasil Ujian & Kontrol Peserta</h3>
-              <p class="text-xs text-slate-500">SMKS Muhammadiyah 15 Sinunukan (NPSN: 69753199)</p>
+              <p class="text-xs text-slate-500">SMKS Muhammadiyah 15 Sinunukan (NPSN: 69753199) • <span id="info-jumlah-rekap">0 data</span></p>
             </div>
             <div class="flex flex-wrap items-center gap-2 no-print">
               <select id="admin-filter-mapel" onchange="renderRekapHasilAdmin()" class="px-3 py-2 border rounded-lg text-xs font-bold bg-white">
                 <option value="SEMUA">Semua Mata Pelajaran</option>
+              </select>
+              <select id="admin-filter-kelas" onchange="renderRekapHasilAdmin()" class="px-3 py-2 border rounded-lg text-xs font-bold bg-white">
+                <option value="SEMUA">Semua Kelas</option>
+              </select>
+              <select id="admin-limit-tampil" onchange="renderRekapHasilAdmin()" class="px-3 py-2 border rounded-lg text-xs font-bold bg-white">
+                <option value="10" selected>Tampil: 10</option>
+                <option value="20">Tampil: 20</option>
+                <option value="50">Tampil: 50</option>
+                <option value="100">Tampil: 100</option>
               </select>
               <button type="button" onclick="downloadHasilAdminCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-lg text-xs font-bold shadow">
                 <i class="fas fa-download mr-1"></i> Download CSV
@@ -521,8 +558,10 @@
     let userAnswers = {};
     let activeMapel = '';
     let activeSesiId = '';
+    let examEndTimestamp = 0;
     let timerInterval = null;
     let sensorTerpasang = false;
+    let semuaSesiMonitoringCache = [];
     let rekapHasilAdminCache = [];
     let bankSoalRekapCache = [];
     let gambarSoalBase64 = '';
@@ -611,9 +650,16 @@
           mapel: activeMapel,
           idSesi: activeSesiId,
           answers: userAnswers,
-          index: currentSoalIdx
+          index: currentSoalIdx,
+          endTimestamp: examEndTimestamp
         }));
       } catch (e) {}
+    }
+    function ambilSessionUjianLokal() {
+      try {
+        const raw = sessionStorage.getItem(EXAM_SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
     }
     function hapusSessionUjianLokal() {
       try { sessionStorage.removeItem(EXAM_SESSION_KEY); } catch (e) {}
@@ -828,6 +874,7 @@
       isReloadingExam = false;
       sudahDidiskualifikasiSesiIni = false;
       dqSedangDiproses = false;
+      examEndTimestamp = 0;
       if (saveDebounceTimer) { clearTimeout(saveDebounceTimer); saveDebounceTimer = null; }
       hentikanFaceTracking();
       hapusSessionUjianLokal();
@@ -1008,6 +1055,43 @@
       renderHasilSiswa(res.hasilList || []);
     }
 
+    function jalankanMasukRuangUjian({ mapel, durasiMenit, existingSesi, isRestored }) {
+      const listSoal = soalData;
+      const savedAnswers = Object.assign({}, (existingSesi && existingSesi.jawaban_json) || {}, userAnswers);
+      const savedIndex = (typeof currentSoalIdx === 'number' && currentSoalIdx >= 0)
+        ? currentSoalIdx
+        : (Number(existingSesi && existingSesi.index_terakhir) || 0);
+
+      activeMapel = mapel;
+      soalData = listSoal;
+      userAnswers = savedAnswers;
+      currentSoalIdx = savedIndex < soalData.length ? savedIndex : 0;
+
+      const durasiDetik = (Number(durasiMenit) || 60) * 60;
+      const savedLocal = ambilSessionUjianLokal();
+      if (isRestored && savedLocal && Number(savedLocal.endTimestamp) > Date.now()) {
+        examEndTimestamp = Number(savedLocal.endTimestamp);
+      } else {
+        examEndTimestamp = Date.now() + durasiDetik * 1000;
+      }
+
+      tampilkanHalaman('view-exam');
+      document.getElementById('exam-mapel').innerText = mapel;
+      document.getElementById('exam-siswa-name').innerText = currentUser.nama;
+
+      sudahDidiskualifikasiSesiIni = false;
+      isExamActive = true;
+      isReloadingExam = false;
+      examStartTimestamp = Date.now();
+      simpanSessionUjianLokal();
+      aktifkanSensorAntiCurang();
+      mulaiFaceTracking();
+
+      const sisaDetik = Math.max(1, Math.floor((examEndTimestamp - Date.now()) / 1000));
+      mulaiTimer(sisaDetik);
+      renderSoal();
+    }
+
     async function mulaiUjian() {
       const mapel = document.getElementById('select-mapel-siswa').value;
       const token = normUpper(document.getElementById('inp-token-siswa').value);
@@ -1066,9 +1150,6 @@
           isSameNisn(r.nisn, currentUser.nisn) && normUpper(r.mapel) === normUpper(mapel)
         );
 
-        let savedAnswers = {};
-        let savedIndex = 0;
-
         if (existing) {
           const st = normUpper(existing.status);
           if (st === 'SELESAI') {
@@ -1084,8 +1165,8 @@
             return;
           }
           activeSesiId = existing.id_sesi;
-          savedAnswers = existing.jawaban_json || {};
-          savedIndex = Number(existing.index_terakhir) || 0;
+          userAnswers = existing.jawaban_json || {};
+          currentSoalIdx = Number(existing.index_terakhir) || 0;
           await db.from('sesi_ujian').update({
             status: 'MENGERJAKAN',
             pelanggaran: '',
@@ -1093,6 +1174,8 @@
           }).eq('id_sesi', existing.id_sesi);
         } else {
           activeSesiId = `SESI_${currentUser.nisn}_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+          userAnswers = {};
+          currentSoalIdx = 0;
           await db.from('sesi_ujian').insert([{
             id_sesi: activeSesiId,
             nisn: currentUser.nisn,
@@ -1111,27 +1194,87 @@
           }]);
         }
 
-        activeMapel = mapel;
         soalData = listSoal;
-        userAnswers = savedAnswers;
-        currentSoalIdx = savedIndex < soalData.length ? savedIndex : 0;
-
-        tampilkanHalaman('view-exam');
-        document.getElementById('exam-mapel').innerText = mapel;
-        document.getElementById('exam-siswa-name').innerText = currentUser.nama;
-
-        sudahDidiskualifikasiSesiIni = false;
-        isExamActive = true;
-        isReloadingExam = false;
-        examStartTimestamp = Date.now();
-        simpanSessionUjianLokal();
-        aktifkanSensorAntiCurang();
-        mulaiFaceTracking();
-        mulaiTimer((Number(cfg.durasi) || 60) * 60);
-        renderSoal();
+        jalankanMasukRuangUjian({
+          mapel,
+          durasiMenit: cfg.durasi || 60,
+          existingSesi: existing,
+          isRestored: false
+        });
       } finally {
         btnMulai.disabled = false;
         btnMulai.innerHTML = '<i class="fas fa-play-circle mr-1"></i> MULAI UJIAN (LAYAR PENUH & FACE TRACKING)';
+      }
+    }
+
+    async function pulihkanSesiSaatRefresh() {
+      const savedExam = ambilSessionUjianLokal();
+      if (savedExam && savedExam.nisn && savedExam.mapel) {
+        isReloadingExam = true;
+        try {
+          const dq = await cekDiskualifikasiServer(savedExam.nisn, savedExam.mapel);
+          if (dq) {
+            kembaliKeLogin(`LOGIN DITOLAK! NISN ${savedExam.nisn} berstatus DISKUALIFIKASI (${dq.pelanggaran}). Hubungi Pengawas/Admin untuk Reset Sesi.`, savedExam.nisn);
+            return;
+          }
+
+          const [{ data: siswaRows }, { data: sesiRows }, { data: cfgRows }] = await Promise.all([
+            db.from('siswa').select('*'),
+            db.from('sesi_ujian').select('*'),
+            db.from('ujian_config').select('*')
+          ]);
+
+          const siswa = (siswaRows || []).find(s => isSameNisn(s.nisn, savedExam.nisn));
+          const sesi = (sesiRows || []).find(r =>
+            isSameNisn(r.nisn, savedExam.nisn) && normUpper(r.mapel) === normUpper(savedExam.mapel)
+          );
+
+          if (siswa && sesi && normUpper(sesi.status) === 'MENGERJAKAN') {
+            currentUser = { nisn: savedExam.nisn, nama: siswa.nama, kelas: siswa.kelas };
+            activeSesiId = sesi.id_sesi;
+            soalData = await ambilSoalMapelKelas(savedExam.mapel, siswa.kelas);
+            if (soalData.length > 0) {
+              userAnswers = Object.assign({}, sesi.jawaban_json || {}, savedExam.answers || {});
+              currentSoalIdx = typeof savedExam.index === 'number'
+                ? savedExam.index
+                : (Number(sesi.index_terakhir) || 0);
+              const cfg = (cfgRows || []).find(c => normUpper(c.mapel) === normUpper(savedExam.mapel));
+              jalankanMasukRuangUjian({
+                mapel: savedExam.mapel,
+                durasiMenit: (cfg && cfg.durasi) || 60,
+                existingSesi: sesi,
+                isRestored: true
+              });
+              return;
+            }
+          }
+        } catch (e) {}
+        isReloadingExam = false;
+      }
+
+      const savedPortal = ambilSesiPortal();
+      if (savedPortal && savedPortal.role && savedPortal.user) {
+        try {
+          if (savedPortal.role === 'SISWA') {
+            const dq = await cekDiskualifikasiServer(savedPortal.user.nisn, '');
+            if (dq) {
+              kembaliKeLogin(`LOGIN DITOLAK! NISN ${savedPortal.user.nisn} berstatus DISKUALIFIKASI (${dq.pelanggaran}).`, savedPortal.user.nisn);
+              return;
+            }
+            currentUser = savedPortal.user;
+            const [ujianList, hasilList] = await Promise.all([
+              ambilJadwalAktifKelas(currentUser.kelas),
+              ambilHasilSiswaSupabase(currentUser.nisn)
+            ]);
+            setupLobbySiswa({ user: currentUser, ujianList, hasilList });
+            return;
+          } else {
+            currentUser = savedPortal.user;
+            activeStaffTab = savedPortal.activeTab || (savedPortal.role === 'GURU' ? 'guru' : 'pengawas');
+            setupDashboardStaff({ role: savedPortal.role, user: currentUser });
+            return;
+          }
+        } catch (e) {}
       }
     }
 
@@ -1295,11 +1438,16 @@
 
     function mulaiTimer(detik) {
       if (timerInterval) clearInterval(timerInterval);
+      let sisa = Math.max(0, Number(detik) || 0);
+      const updateLabel = () => {
+        const m = Math.floor(sisa / 60), d = sisa % 60;
+        document.getElementById('exam-timer').innerText = `${String(m).padStart(2, '0')}:${String(d).padStart(2, '0')}`;
+      };
+      updateLabel();
       timerInterval = setInterval(() => {
-        detik--;
-        const m = Math.floor(detik / 60), s = detik % 60;
-        document.getElementById('exam-timer').innerText = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-        if (detik <= 0) {
+        sisa--;
+        updateLabel();
+        if (sisa <= 0) {
           clearInterval(timerInterval);
           selesaikanUjianOtomatis();
         }
@@ -1317,6 +1465,7 @@
 
       isExamActive = false;
       isReloadingExam = false;
+      examEndTimestamp = 0;
       hentikanFaceTracking();
       hapusSessionUjianLokal();
       hapusSesiPortal();
@@ -1382,6 +1531,7 @@
         document.getElementById('nav-admin').classList.add('hidden');
         if (tabAktif === 'admin') tabAktif = 'guru';
       }
+      simpanSesiPortal({ role: res.role, user: res.user, activeTab: tabAktif });
       switchStaffTab(tabAktif);
       loadStaffData();
     }
@@ -1389,6 +1539,9 @@
     function switchStaffTab(tab) {
       if (currentStaffRole === 'PENGAWAS') tab = 'pengawas';
       activeStaffTab = tab;
+      if (currentUser && currentStaffRole) {
+        simpanSesiPortal({ role: currentStaffRole, user: currentUser, activeTab: activeStaffTab });
+      }
       ['pengawas', 'guru', 'admin'].forEach(t => {
         document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
         document.getElementById('nav-' + t).className = (t === tab)
@@ -1475,6 +1628,51 @@
       loadStaffData();
     }
 
+    function renderMonitoringSesi() {
+      const selKelas = document.getElementById('filter-kelas-sesi');
+      const kelasDipilih = selKelas ? selKelas.value : 'SEMUA';
+      const kataKunci = normUpper(document.getElementById('cari-siswa-sesi')?.value || '');
+      const batasTampil = Number(document.getElementById('limit-tampil-sesi')?.value || 10);
+
+      const tersaring = (semuaSesiMonitoringCache || []).filter(s => {
+        const cocokKelas = (kelasDipilih === 'SEMUA') || (normClass(s.kelas) === normClass(kelasDipilih));
+        const cocokCari = !kataKunci ||
+          normUpper(s.nama).includes(kataKunci) ||
+          normStr(s.nisn).includes(kataKunci);
+        return cocokKelas && cocokCari;
+      });
+
+      const ditampil = tersaring.slice(0, batasTampil);
+      const infoEl = document.getElementById('info-jumlah-sesi');
+      if (infoEl) {
+        infoEl.innerText = `Menampilkan ${ditampil.length} dari ${tersaring.length} peserta (Total: ${semuaSesiMonitoringCache.length})`;
+      }
+
+      const tbodySesi = document.getElementById('tbody-sesi');
+      if (!tbodySesi) return;
+
+      tbodySesi.innerHTML = ditampil.length > 0 ? ditampil.map(s => {
+        const isDQ = normUpper(s.status).includes('DISKUALIFIKASI');
+        return `
+          <tr class="border-b ${isDQ ? 'bg-red-50' : ''}">
+            <td class="p-3 font-mono text-xs">${s.nisn}</td>
+            <td class="p-3 font-bold">${s.nama}</td>
+            <td class="p-3 text-xs">${s.kelas} - ${s.mapel}</td>
+            <td class="p-3"><span class="px-2 py-1 rounded text-xs font-bold ${isDQ ? 'bg-red-600 text-white' : (s.status === 'SELESAI' ? 'bg-blue-100 text-blue-700' : 'bg-emerald-100 text-emerald-700')}">${s.status}</span></td>
+            <td class="p-3 text-xs">${isDQ ? `<span class="text-red-700 font-extrabold">${s.pelanggaran || 'Kecurangan'}</span>` : '-'}</td>
+            <td class="p-3 text-xs font-bold">Soal #${(Number(s.index_terakhir) || 0) + 1}</td>
+            <td class="p-3 font-bold text-blue-700">${s.nilai}</td>
+            <td class="p-3">
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="aksiResetSiswa('${s.id_sesi}', '${s.nisn}')" class="bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1 rounded text-xs font-bold">Reset Sesi</button>
+                <button type="button" onclick="aksiResetPengerjaanUlang('${s.id_sesi}', '${s.nisn}')" class="bg-purple-600 hover:bg-purple-700 text-white px-2.5 py-1 rounded text-xs font-bold">Reset Keseluruhan</button>
+                <button type="button" onclick="aksiHapusPeserta('${s.id_sesi}', '${s.nisn}')" class="bg-red-600 hover:bg-red-700 text-white px-2.5 py-1 rounded text-xs font-bold">Hapus Peserta</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join('') : '<tr><td colspan="8" class="p-4 text-center text-slate-400">Tidak ada data peserta yang sesuai dengan filter.</td></tr>';
+    }
+
     async function loadStaffData() {
       const [{ data: configs }, { data: sesiList }, { data: soalList }, { data: siswaList }] = await Promise.all([
         db.from('ujian_config').select('*'),
@@ -1498,9 +1696,36 @@
       });
 
       const selFilterAdmin = document.getElementById('admin-filter-mapel');
+      const prevFilterAdmin = selFilterAdmin.value;
       const selFilterBank = document.getElementById('filter-mapel-bank-soal');
+      const prevFilterBank = selFilterBank.value;
+
       selFilterAdmin.innerHTML = '<option value="SEMUA">Semua Mata Pelajaran</option>' + Array.from(mapelSet).map(m => `<option value="${m}">${m}</option>`).join('');
+      if (prevFilterAdmin) selFilterAdmin.value = prevFilterAdmin;
+
       selFilterBank.innerHTML = '<option value="SEMUA">Semua Mata Pelajaran</option>' + Array.from(mapelSet).map(m => `<option value="${m}">${m}</option>`).join('');
+      if (prevFilterBank) selFilterBank.value = prevFilterBank;
+
+      const kelasDataSet = new Set();
+      (sesiList || []).forEach(s => { if (normStr(s.kelas)) kelasDataSet.add(normStr(s.kelas)); });
+      (siswaList || []).forEach(s => { if (normStr(s.kelas)) kelasDataSet.add(normStr(s.kelas)); });
+      const daftarKelasUrut = Array.from(kelasDataSet).sort();
+
+      const selFilterKelasSesi = document.getElementById('filter-kelas-sesi');
+      if (selFilterKelasSesi) {
+        const prevKelasSesi = selFilterKelasSesi.value;
+        selFilterKelasSesi.innerHTML = '<option value="SEMUA">Semua Kelas</option>' +
+          daftarKelasUrut.map(k => `<option value="${k}">${k}</option>`).join('');
+        if (prevKelasSesi) selFilterKelasSesi.value = prevKelasSesi;
+      }
+
+      const selFilterKelasAdmin = document.getElementById('admin-filter-kelas');
+      if (selFilterKelasAdmin) {
+        const prevKelasAdmin = selFilterKelasAdmin.value;
+        selFilterKelasAdmin.innerHTML = '<option value="SEMUA">Semua Kelas</option>' +
+          daftarKelasUrut.map(k => `<option value="${k}">${k}</option>`).join('');
+        if (prevKelasAdmin) selFilterKelasAdmin.value = prevKelasAdmin;
+      }
 
       ['guru-kelas-manual', 'guru-kelas-bulk', 'adm-kelas'].forEach(id => {
         const el = document.getElementById(id);
@@ -1529,27 +1754,8 @@
           </tr>`;
       }).join('') : '<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada jadwal ujian.</td></tr>';
 
-      const tbodySesi = document.getElementById('tbody-sesi');
-      tbodySesi.innerHTML = (sesiList && sesiList.length > 0) ? sesiList.map(s => {
-        const isDQ = normUpper(s.status).includes('DISKUALIFIKASI');
-        return `
-          <tr class="border-b ${isDQ ? 'bg-red-50' : ''}">
-            <td class="p-3 font-mono text-xs">${s.nisn}</td>
-            <td class="p-3 font-bold">${s.nama}</td>
-            <td class="p-3 text-xs">${s.kelas} - ${s.mapel}</td>
-            <td class="p-3"><span class="px-2 py-1 rounded text-xs font-bold ${isDQ ? 'bg-red-600 text-white' : (s.status === 'SELESAI' ? 'bg-blue-100 text-blue-700' : 'bg-emerald-100 text-emerald-700')}">${s.status}</span></td>
-            <td class="p-3 text-xs">${isDQ ? `<span class="text-red-700 font-extrabold">${s.pelanggaran || 'Kecurangan'}</span>` : '-'}</td>
-            <td class="p-3 text-xs font-bold">Soal #${(Number(s.index_terakhir) || 0) + 1}</td>
-            <td class="p-3 font-bold text-blue-700">${s.nilai}</td>
-            <td class="p-3">
-              <div class="flex flex-wrap gap-1.5">
-                <button type="button" onclick="aksiResetSiswa('${s.id_sesi}', '${s.nisn}')" class="bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1 rounded text-xs font-bold">Reset Sesi</button>
-                <button type="button" onclick="aksiResetPengerjaanUlang('${s.id_sesi}', '${s.nisn}')" class="bg-purple-600 hover:bg-purple-700 text-white px-2.5 py-1 rounded text-xs font-bold">Reset Keseluruhan</button>
-                <button type="button" onclick="aksiHapusPeserta('${s.id_sesi}', '${s.nisn}')" class="bg-red-600 hover:bg-red-700 text-white px-2.5 py-1 rounded text-xs font-bold">Hapus Peserta</button>
-              </div>
-            </td>
-          </tr>`;
-      }).join('') : '<tr><td colspan="8" class="p-4 text-center text-slate-400">Belum ada peserta ujian aktif.</td></tr>';
+      semuaSesiMonitoringCache = sesiList || [];
+      renderMonitoringSesi();
 
       rekapHasilAdminCache = (sesiList || []).filter(s => s.status === 'SELESAI' || normUpper(s.status).includes('DISKUALIFIKASI'));
       renderRekapHasilAdmin();
@@ -1559,13 +1765,25 @@
     }
 
     function getFilteredHasilAdmin() {
-      const m = document.getElementById('admin-filter-mapel').value;
-      if (!m || m === 'SEMUA') return rekapHasilAdminCache;
-      return rekapHasilAdminCache.filter(r => normStr(r.mapel) === normStr(m));
+      const m = document.getElementById('admin-filter-mapel')?.value || 'SEMUA';
+      const k = document.getElementById('admin-filter-kelas')?.value || 'SEMUA';
+      return rekapHasilAdminCache.filter(r => {
+        const cocokMapel = (!m || m === 'SEMUA') || (normStr(r.mapel) === normStr(m));
+        const cocokKelas = (!k || k === 'SEMUA') || (normClass(r.kelas) === normClass(k));
+        return cocokMapel && cocokKelas;
+      });
     }
 
     function renderRekapHasilAdmin() {
-      const rows = getFilteredHasilAdmin();
+      const tersaring = getFilteredHasilAdmin();
+      const batas = Number(document.getElementById('admin-limit-tampil')?.value || 10);
+      const rows = tersaring.slice(0, batas);
+
+      const infoRekap = document.getElementById('info-jumlah-rekap');
+      if (infoRekap) {
+        infoRekap.innerText = `Menampilkan ${rows.length} dari ${tersaring.length} data hasil (Total: ${rekapHasilAdminCache.length})`;
+      }
+
       const tbody = document.getElementById('tbody-hasil-admin');
       tbody.innerHTML = rows.length > 0 ? rows.map((r, idx) => {
         const isDQ = normUpper(r.status).includes('DISKUALIFIKASI');
@@ -1585,7 +1803,7 @@
               <button type="button" onclick="aksiResetSiswa('${r.id_sesi}', '${r.nisn}')" class="bg-blue-600 text-white px-2.5 py-1 rounded text-xs font-bold">Reset Sesi</button>
             </td>
           </tr>`;
-      }).join('') : '<tr><td colspan="11" class="p-4 text-center text-slate-400">Belum ada data hasil ujian.</td></tr>';
+      }).join('') : '<tr><td colspan="11" class="p-4 text-center text-slate-400">Belum ada data hasil ujian yang sesuai filter.</td></tr>';
     }
 
     function downloadHasilAdminCSV() {
@@ -1775,6 +1993,10 @@
       loadStaffData();
       switchStaffTab('pengawas');
     }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      pulihkanSesiSaatRefresh();
+    });
   </script>
 </body>
 </html>
