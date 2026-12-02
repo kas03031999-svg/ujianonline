@@ -240,9 +240,12 @@
       </div>
     </header>
 
-    <div id="staff-nav-bar" class="bg-white border-b px-6 flex gap-4 overflow-x-auto no-print">
+    <div id="staff-nav-bar" class="bg-white border-b px-6 flex gap-5 overflow-x-auto no-print">
       <button type="button" onclick="switchStaffTab('pengawas')" id="nav-pengawas" class="py-3 text-sm font-bold border-b-2 border-emerald-600 text-emerald-700 whitespace-nowrap">
         <i class="fas fa-user-shield mr-1"></i> Menu Pengawas
+      </button>
+      <button type="button" onclick="switchStaffTab('reset')" id="nav-reset" class="py-3 text-sm font-bold text-slate-500 hover:text-slate-800 whitespace-nowrap">
+        <i class="fas fa-rotate-left mr-1 text-red-600"></i> Menu Khusus Reset
       </button>
       <button type="button" onclick="switchStaffTab('guru')" id="nav-guru" class="py-3 text-sm font-bold text-slate-500 hover:text-slate-800 whitespace-nowrap">
         <i class="fas fa-book mr-1"></i> Bank Soal & Soal Bergambar
@@ -283,7 +286,14 @@
             <span id="info-jumlah-sesi" class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg">0 peserta</span>
           </div>
 
-          <div class="grid sm:grid-cols-3 gap-3 my-4 p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <!-- FILTER MAPEL, KELAS, CARI SISWA & JUMLAH TAMPILAN -->
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 my-4 p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Filter Mata Pelajaran</label>
+              <select id="filter-mapel-sesi" onchange="renderMonitoringSesi()" class="w-full px-3 py-2 rounded-lg border bg-white text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="SEMUA">Semua Mata Pelajaran</option>
+              </select>
+            </div>
             <div>
               <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Filter Kelas</label>
               <select id="filter-kelas-sesi" onchange="renderMonitoringSesi()" class="w-full px-3 py-2 rounded-lg border bg-white text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-emerald-500">
@@ -297,11 +307,30 @@
             <div>
               <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Tampilkan Siswa</label>
               <select id="limit-tampil-sesi" onchange="renderMonitoringSesi()" class="w-full px-3 py-2 rounded-lg border bg-white text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-emerald-500">
-                <option value="10" selected>10 Siswa</option>
+                <option value="10">10 Siswa</option>
                 <option value="20">20 Siswa</option>
-                <option value="50">50 Siswa</option>
+                <option value="50" selected>50 Siswa</option>
                 <option value="100">100 Siswa</option>
               </select>
+            </div>
+          </div>
+
+          <!-- BILAH AKSI CEKLIS MASSAL -->
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-3 px-3 py-2.5 rounded-xl bg-blue-50 border border-blue-200">
+            <div class="flex items-center gap-2 text-xs font-bold text-blue-900">
+              <i class="fas fa-check-square text-blue-600"></i>
+              <span>Terpilih: <span id="jumlah-ceklis-sesi" class="px-2 py-0.5 rounded bg-blue-600 text-white">0</span> siswa</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="aksiMassalSesi('RESET_SESI', 'sesi')" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold">
+                <i class="fas fa-redo mr-1"></i> Reset Sesi Terpilih
+              </button>
+              <button type="button" onclick="aksiMassalSesi('RESET_TOTAL', 'sesi')" class="bg-purple-600 hover:bg-purple-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold">
+                <i class="fas fa-broom mr-1"></i> Reset Keseluruhan Terpilih
+              </button>
+              <button type="button" onclick="aksiMassalSesi('HAPUS', 'sesi')" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold">
+                <i class="fas fa-trash mr-1"></i> Hapus Terpilih
+              </button>
             </div>
           </div>
 
@@ -309,6 +338,9 @@
             <table class="w-full text-sm text-left border-collapse">
               <thead>
                 <tr class="bg-slate-100 text-slate-600 border-b">
+                  <th class="p-3 w-10 text-center">
+                    <input type="checkbox" id="chk-all-sesi" onchange="togglePilihSemuaSesi(this.checked, 'sesi')" title="Pilih semua yang tampil" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                  </th>
                   <th class="p-3">NISN</th>
                   <th class="p-3">Nama Siswa</th>
                   <th class="p-3">Kelas / Mapel</th>
@@ -320,6 +352,97 @@
                 </tr>
               </thead>
               <tbody id="tbody-sesi"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL MENU KHUSUS RESET -->
+      <div id="panel-reset" class="hidden space-y-6 no-print">
+        <div class="bg-white rounded-xl shadow p-6 border space-y-4">
+          <div class="flex flex-wrap justify-between items-start gap-3 border-b pb-3">
+            <div>
+              <h3 class="font-bold text-base text-slate-800">
+                <i class="fas fa-rotate-left text-red-600 mr-1"></i> Menu Khusus Reset Peserta Ujian
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">Ceklis siswa yang terkendala, diskualifikasi, atau butuh mengulang ujian lalu jalankan reset sekali klik.</p>
+            </div>
+            <span id="info-jumlah-reset" class="text-xs font-bold text-slate-700 bg-slate-100 px-3 py-1.5 rounded-lg">0 peserta</span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Filter Status</label>
+              <select id="filter-status-reset" onchange="renderMenuKhususReset()" class="w-full px-3 py-2 rounded-lg border bg-white text-xs font-bold text-slate-800">
+                <option value="BUTUH_RESET">Diskualifikasi & Mengerjakan</option>
+                <option value="DISKUALIFIKASI">Hanya Diskualifikasi</option>
+                <option value="MENGERJAKAN">Hanya Mengerjakan</option>
+                <option value="SELESAI">Hanya Selesai</option>
+                <option value="SEMUA">Semua Status</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Mata Pelajaran</label>
+              <select id="filter-mapel-reset" onchange="renderMenuKhususReset()" class="w-full px-3 py-2 rounded-lg border bg-white text-xs font-bold text-slate-800">
+                <option value="SEMUA">Semua Mapel</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Kelas</label>
+              <select id="filter-kelas-reset" onchange="renderMenuKhususReset()" class="w-full px-3 py-2 rounded-lg border bg-white text-xs font-bold text-slate-800">
+                <option value="SEMUA">Semua Kelas</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Cari Siswa</label>
+              <input type="text" id="cari-siswa-reset" oninput="renderMenuKhususReset()" placeholder="Nama / NISN..." class="w-full px-3 py-2 rounded-lg border bg-white text-xs font-semibold text-slate-800">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Tampilkan</label>
+              <select id="limit-tampil-reset" onchange="renderMenuKhususReset()" class="w-full px-3 py-2 rounded-lg border bg-white text-xs font-bold text-slate-800">
+                <option value="10">10 Siswa</option>
+                <option value="20">20 Siswa</option>
+                <option value="50" selected>50 Siswa</option>
+                <option value="100">100 Siswa</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-between items-center gap-2 px-3 py-2.5 rounded-xl bg-red-50 border border-red-200">
+            <div class="flex items-center gap-2 text-xs font-bold text-red-900">
+              <i class="fas fa-user-check text-red-600"></i>
+              <span>Diceklis untuk Reset: <span id="jumlah-ceklis-reset" class="px-2 py-0.5 rounded bg-red-600 text-white">0</span> siswa</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="aksiMassalSesi('RESET_SESI', 'reset')" class="bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold shadow-sm">
+                <i class="fas fa-redo mr-1"></i> Reset Sesi (Lanjut Jawaban Lama)
+              </button>
+              <button type="button" onclick="aksiMassalSesi('RESET_TOTAL', 'reset')" class="bg-purple-600 hover:bg-purple-700 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold shadow-sm">
+                <i class="fas fa-broom mr-1"></i> Reset Keseluruhan (Ulang dari Nol)
+              </button>
+              <button type="button" onclick="aksiMassalSesi('HAPUS', 'reset')" class="bg-red-600 hover:bg-red-700 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold shadow-sm">
+                <i class="fas fa-trash mr-1"></i> Hapus Peserta
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-600 border-b">
+                  <th class="p-3 w-10 text-center">
+                    <input type="checkbox" id="chk-all-reset" onchange="togglePilihSemuaSesi(this.checked, 'reset')" title="Pilih semua yang tampil" class="w-4 h-4 accent-red-600 cursor-pointer">
+                  </th>
+                  <th class="p-3">NISN</th>
+                  <th class="p-3">Nama Siswa</th>
+                  <th class="p-3">Kelas</th>
+                  <th class="p-3">Mata Pelajaran</th>
+                  <th class="p-3">Status</th>
+                  <th class="p-3">Alasan / Pelanggaran</th>
+                  <th class="p-3">Aksi Cepat</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-khusus-reset"></tbody>
             </table>
           </div>
         </div>
@@ -562,6 +685,7 @@
     let timerInterval = null;
     let sensorTerpasang = false;
     let semuaSesiMonitoringCache = [];
+    let selectedSesiIds = new Set();
     let rekapHasilAdminCache = [];
     let bankSoalRekapCache = [];
     let gambarSoalBase64 = '';
@@ -591,6 +715,13 @@
       const sa = normStr(a), sb = normStr(b);
       if (!sa || !sb) return false;
       return sa === sb || normNisnKey(sa) === normNisnKey(sb);
+    }
+    function getNisnVariants(nisn) {
+      const raw = normStr(nisn);
+      const stripped = normNisnKey(raw);
+      const set = new Set([raw, stripped]);
+      if (stripped && stripped.length < 10) set.add(stripped.padStart(10, '0'));
+      return Array.from(set).filter(Boolean);
     }
     function normUpper(val) {
       return normStr(val).toUpperCase().replace(/\s+/g, ' ');
@@ -665,16 +796,28 @@
       try { sessionStorage.removeItem(EXAM_SESSION_KEY); } catch (e) {}
     }
 
+    // QUERY SPESIFIK AGAR RINGAN UNTUK 70-100 SISWA SERENTAK
+    async function cariSiswaByNisn(nisn) {
+      const variants = getNisnVariants(nisn);
+      if (!variants.length) return null;
+      const { data, error } = await db.from('siswa').select('nisn, password, nama, kelas').in('nisn', variants);
+      if (error) throw error;
+      return (data || []).find(s => isSameNisn(s.nisn, nisn)) || null;
+    }
+
     async function cekDiskualifikasiServer(nisn, mapel) {
-      const { data, error } = await db.from('sesi_ujian').select('nisn, mapel, status, pelanggaran');
+      const variants = getNisnVariants(nisn);
+      if (!variants.length) return null;
+      const { data, error } = await db
+        .from('sesi_ujian')
+        .select('nisn, mapel, status, pelanggaran')
+        .in('nisn', variants)
+        .ilike('status', '%DISKUALIFIKASI%');
       if (error || !data) return null;
       const targetMapel = normUpper(mapel);
       for (const r of data) {
-        const st = normUpper(r.status);
-        if (isSameNisn(r.nisn, nisn) && st.includes('DISKUALIFIKASI')) {
-          if (!targetMapel || !normUpper(r.mapel) || normUpper(r.mapel) === targetMapel) {
-            return { mapel: r.mapel, pelanggaran: r.pelanggaran || 'Kecurangan' };
-          }
+        if (!targetMapel || !normUpper(r.mapel) || normUpper(r.mapel) === targetMapel) {
+          return { mapel: r.mapel, pelanggaran: r.pelanggaran || 'Kecurangan' };
         }
       }
       return null;
@@ -686,7 +829,7 @@
     }
 
     async function ambilSoalMapelKelas(mapel, kelas) {
-      const { data } = await db.from('bank_soal').select('*');
+      const { data } = await db.from('bank_soal').select('*').ilike('mapel', normStr(mapel));
       const target = normUpper(mapel);
       const cocok = [], cadangan = [];
       (data || []).forEach(s => {
@@ -709,17 +852,18 @@
     }
 
     async function flushProgresKeSupabase() {
-      if (!currentUser || !activeMapel || !isExamActive || sudahDidiskualifikasiSesiIni) return;
+      if (!currentUser || !activeMapel || !isExamActive || sudahDidiskualifikasiSesiIni || !activeSesiId) return;
       const ind = document.getElementById('save-indicator');
       if (ind) ind.innerText = 'Menyimpan...';
 
-      const { data: rows } = await db.from('sesi_ujian').select('id_sesi, nisn, mapel, status');
-      const target = (rows || []).find(r =>
-        isSameNisn(r.nisn, currentUser.nisn) && normUpper(r.mapel) === normUpper(activeMapel)
-      );
+      const { data: row, error: fetchErr } = await db
+        .from('sesi_ujian')
+        .select('id_sesi, status')
+        .eq('id_sesi', activeSesiId)
+        .maybeSingle();
 
-      if (!target) return;
-      if (normUpper(target.status).includes('DISKUALIFIKASI')) {
+      if (fetchErr || !row) return;
+      if (normUpper(row.status).includes('DISKUALIFIKASI')) {
         picuDiskualifikasi('Sesi dikunci oleh pengawas');
         return;
       }
@@ -728,7 +872,7 @@
         jawaban_json: userAnswers,
         index_terakhir: Number(currentSoalIdx) || 0,
         waktu_update: new Date().toISOString()
-      }).eq('id_sesi', target.id_sesi);
+      }).eq('id_sesi', activeSesiId);
 
       if (ind) ind.innerText = error ? 'Tersimpan lokal' : 'Tersimpan di server';
     }
@@ -885,6 +1029,7 @@
       currentSoalIdx = 0;
       userAnswers = {};
       activeMapel = '';
+      activeSesiId = '';
       if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
       if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
 
@@ -930,13 +1075,8 @@
 
       try {
         if (currentRole === 'SISWA') {
-          const { data: siswaRows, error } = await db.from('siswa').select('*');
-          if (error) throw error;
-
-          const siswa = (siswaRows || []).find(s =>
-            isSameNisn(s.nisn, u) && (p === normStr(s.password) || p === SCHOOL_NPSN)
-          );
-          if (!siswa) {
+          const siswa = await cariSiswaByNisn(u);
+          if (!siswa || (p !== normStr(siswa.password) && p !== SCHOOL_NPSN)) {
             alertBox.innerText = 'NISN atau Password (NPSN: 69753199) tidak sesuai.';
             alertBox.classList.remove('hidden');
             return;
@@ -951,15 +1091,20 @@
           }
 
           hapusBlokirLokalNisn(siswa.nisn);
-          const nisnFinal = u || siswa.nisn;
+          const nisnFinal = siswa.nisn || u;
           currentUser = { nisn: nisnFinal, nama: siswa.nama, kelas: siswa.kelas };
-          const ujianList = await ambilJadwalAktifKelas(siswa.kelas);
-          const hasilList = await ambilHasilSiswaSupabase(nisnFinal);
+          const [ujianList, hasilList] = await Promise.all([
+            ambilJadwalAktifKelas(siswa.kelas),
+            ambilHasilSiswaSupabase(nisnFinal)
+          ]);
 
           simpanSesiPortal({ role: 'SISWA', user: currentUser, ujianList, hasilList });
           setupLobbySiswa({ user: currentUser, ujianList, hasilList });
         } else {
-          const { data: staffRows, error } = await db.from('users').select('*');
+          const { data: staffRows, error } = await db
+            .from('users')
+            .select('username, password, nama, role')
+            .ilike('username', u);
           if (error) throw error;
 
           const staff = (staffRows || []).find(st =>
@@ -988,9 +1133,14 @@
     }
 
     async function ambilHasilSiswaSupabase(nisn) {
-      const { data } = await db.from('sesi_ujian').select('*');
+      const variants = getNisnVariants(nisn);
+      if (!variants.length) return [];
+      const { data } = await db
+        .from('sesi_ujian')
+        .select('mapel, status, benar, salah, total_soal, nilai')
+        .in('nisn', variants);
       return (data || [])
-        .filter(r => isSameNisn(r.nisn, nisn) && (normUpper(r.status) === 'SELESAI' || normUpper(r.status).includes('DISKUALIFIKASI')))
+        .filter(r => normUpper(r.status) === 'SELESAI' || normUpper(r.status).includes('DISKUALIFIKASI'))
         .map(r => ({
           mapel: r.mapel,
           status: normUpper(r.status).includes('DISKUALIFIKASI') ? 'DISKUALIFIKASI' : 'SELESAI',
@@ -1112,15 +1262,12 @@
       btnMulai.innerText = 'MEMUAT SOAL...';
 
       try {
-        const dq = await cekDiskualifikasiServer(currentUser.nisn, mapel);
-        if (dq) {
-          alertBox.innerText = `AKSES DITOLAK! Status Anda DISKUALIFIKASI (${dq.pelanggaran}). Hubungi Pengawas/Admin untuk Reset Sesi.`;
-          alertBox.classList.remove('hidden');
-          if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
-          return;
-        }
+        const variants = getNisnVariants(currentUser.nisn);
+        const [{ data: cfgRows }, { data: sesiRows }] = await Promise.all([
+          db.from('ujian_config').select('*').ilike('mapel', normStr(mapel)),
+          db.from('sesi_ujian').select('*').in('nisn', variants).ilike('mapel', normStr(mapel))
+        ]);
 
-        const { data: cfgRows } = await db.from('ujian_config').select('*');
         const cfg = (cfgRows || []).find(c =>
           normUpper(c.mapel) === normUpper(mapel) && isClassMatch(c.kelas, currentUser.kelas)
         );
@@ -1137,19 +1284,7 @@
           return;
         }
 
-        const listSoal = await ambilSoalMapelKelas(mapel, currentUser.kelas);
-        if (listSoal.length === 0) {
-          alertBox.innerText = 'Bank soal untuk mata pelajaran ini masih kosong.';
-          alertBox.classList.remove('hidden');
-          if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
-          return;
-        }
-
-        const { data: sesiRows } = await db.from('sesi_ujian').select('*');
-        const existing = (sesiRows || []).find(r =>
-          isSameNisn(r.nisn, currentUser.nisn) && normUpper(r.mapel) === normUpper(mapel)
-        );
-
+        const existing = (sesiRows || []).find(r => normUpper(r.mapel) === normUpper(mapel));
         if (existing) {
           const st = normUpper(existing.status);
           if (st === 'SELESAI') {
@@ -1159,11 +1294,22 @@
             return;
           }
           if (st.includes('DISKUALIFIKASI')) {
-            alertBox.innerText = `Anda berstatus DISKUALIFIKASI (${existing.pelanggaran || 'Kecurangan'}). Hubungi Pengawas untuk Reset Sesi.`;
+            alertBox.innerText = `AKSES DITOLAK! Status Anda DISKUALIFIKASI (${existing.pelanggaran || 'Kecurangan'}). Hubungi Pengawas untuk Reset Sesi.`;
             alertBox.classList.remove('hidden');
             if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
             return;
           }
+        }
+
+        const listSoal = await ambilSoalMapelKelas(mapel, currentUser.kelas);
+        if (listSoal.length === 0) {
+          alertBox.innerText = 'Bank soal untuk mata pelajaran ini masih kosong.';
+          alertBox.classList.remove('hidden');
+          if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+          return;
+        }
+
+        if (existing) {
           activeSesiId = existing.id_sesi;
           userAnswers = existing.jawaban_json || {};
           currentSoalIdx = Number(existing.index_terakhir) || 0;
@@ -1212,25 +1358,21 @@
       if (savedExam && savedExam.nisn && savedExam.mapel) {
         isReloadingExam = true;
         try {
-          const dq = await cekDiskualifikasiServer(savedExam.nisn, savedExam.mapel);
-          if (dq) {
-            kembaliKeLogin(`LOGIN DITOLAK! NISN ${savedExam.nisn} berstatus DISKUALIFIKASI (${dq.pelanggaran}). Hubungi Pengawas/Admin untuk Reset Sesi.`, savedExam.nisn);
+          const variants = getNisnVariants(savedExam.nisn);
+          const [siswa, { data: sesiRows }, { data: cfgRows }] = await Promise.all([
+            cariSiswaByNisn(savedExam.nisn),
+            db.from('sesi_ujian').select('*').in('nisn', variants).ilike('mapel', normStr(savedExam.mapel)),
+            db.from('ujian_config').select('*').ilike('mapel', normStr(savedExam.mapel))
+          ]);
+
+          const sesi = (sesiRows || []).find(r => normUpper(r.mapel) === normUpper(savedExam.mapel));
+          if (sesi && normUpper(sesi.status).includes('DISKUALIFIKASI')) {
+            kembaliKeLogin(`LOGIN DITOLAK! NISN ${savedExam.nisn} berstatus DISKUALIFIKASI (${sesi.pelanggaran || 'Kecurangan'}). Hubungi Pengawas/Admin untuk Reset Sesi.`, savedExam.nisn);
             return;
           }
 
-          const [{ data: siswaRows }, { data: sesiRows }, { data: cfgRows }] = await Promise.all([
-            db.from('siswa').select('*'),
-            db.from('sesi_ujian').select('*'),
-            db.from('ujian_config').select('*')
-          ]);
-
-          const siswa = (siswaRows || []).find(s => isSameNisn(s.nisn, savedExam.nisn));
-          const sesi = (sesiRows || []).find(r =>
-            isSameNisn(r.nisn, savedExam.nisn) && normUpper(r.mapel) === normUpper(savedExam.mapel)
-          );
-
           if (siswa && sesi && normUpper(sesi.status) === 'MENGERJAKAN') {
-            currentUser = { nisn: savedExam.nisn, nama: siswa.nama, kelas: siswa.kelas };
+            currentUser = { nisn: siswa.nisn || savedExam.nisn, nama: siswa.nama, kelas: siswa.kelas };
             activeSesiId = sesi.id_sesi;
             soalData = await ambilSoalMapelKelas(savedExam.mapel, siswa.kelas);
             if (soalData.length > 0) {
@@ -1324,7 +1466,6 @@
       if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
 
       const nisn = currentUser ? currentUser.nisn : '';
-      const mapel = activeMapel;
       const ket = 'Kecurangan: ' + alasan;
       setBlokirLokalNisn(nisn, ket);
 
@@ -1337,16 +1478,14 @@
       document.getElementById('modal-diskualifikasi').classList.remove('hidden');
 
       try {
-        const { data: rows } = await db.from('sesi_ujian').select('*');
-        const target = (rows || []).find(r => isSameNisn(r.nisn, nisn) && normUpper(r.mapel) === normUpper(mapel));
-        if (target) {
+        if (activeSesiId) {
           await db.from('sesi_ujian').update({
             status: 'DISKUALIFIKASI',
             pelanggaran: ket,
-            jawaban_json: Object.assign({}, target.jawaban_json || {}, userAnswers),
+            jawaban_json: userAnswers,
             index_terakhir: currentSoalIdx,
             waktu_update: new Date().toISOString()
-          }).eq('id_sesi', target.id_sesi);
+          }).eq('id_sesi', activeSesiId);
         }
       } finally {
         dqSedangDiproses = false;
@@ -1484,9 +1623,7 @@
       });
       const nilai = totalSoal > 0 ? Math.round((benar / totalSoal) * 100) : 0;
 
-      const { data: rows } = await db.from('sesi_ujian').select('*');
-      const target = (rows || []).find(r => isSameNisn(r.nisn, currentUser.nisn) && normUpper(r.mapel) === normUpper(activeMapel));
-      if (target) {
+      if (activeSesiId) {
         await db.from('sesi_ujian').update({
           status: 'SELESAI',
           pelanggaran: '',
@@ -1497,7 +1634,7 @@
           total_soal: totalSoal,
           nilai,
           waktu_update: new Date().toISOString()
-        }).eq('id_sesi', target.id_sesi);
+        }).eq('id_sesi', activeSesiId);
       }
 
       tampilkanMenuApresiasi(activeMapel, benar, salah, nilai);
@@ -1519,6 +1656,7 @@
       document.getElementById('staff-name').innerText = res.user.nama;
 
       document.getElementById('nav-pengawas').classList.remove('hidden');
+      document.getElementById('nav-reset').classList.remove('hidden');
       document.getElementById('nav-guru').classList.remove('hidden');
       document.getElementById('nav-admin').classList.remove('hidden');
 
@@ -1526,7 +1664,7 @@
       if (res.role === 'PENGAWAS') {
         document.getElementById('nav-guru').classList.add('hidden');
         document.getElementById('nav-admin').classList.add('hidden');
-        tabAktif = 'pengawas';
+        if (tabAktif === 'guru' || tabAktif === 'admin') tabAktif = 'pengawas';
       } else if (res.role === 'GURU') {
         document.getElementById('nav-admin').classList.add('hidden');
         if (tabAktif === 'admin') tabAktif = 'guru';
@@ -1537,19 +1675,96 @@
     }
 
     function switchStaffTab(tab) {
-      if (currentStaffRole === 'PENGAWAS') tab = 'pengawas';
+      if (currentStaffRole === 'PENGAWAS' && (tab === 'guru' || tab === 'admin')) tab = 'pengawas';
       activeStaffTab = tab;
       if (currentUser && currentStaffRole) {
         simpanSesiPortal({ role: currentStaffRole, user: currentUser, activeTab: activeStaffTab });
       }
-      ['pengawas', 'guru', 'admin'].forEach(t => {
+      ['pengawas', 'reset', 'guru', 'admin'].forEach(t => {
         document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
         document.getElementById('nav-' + t).className = (t === tab)
           ? 'py-3 text-sm font-bold border-b-2 border-emerald-600 text-emerald-700 whitespace-nowrap'
           : 'py-3 text-sm font-bold text-slate-500 hover:text-slate-800 whitespace-nowrap';
       });
       pindahkanWadahBankSoalKeTab(tab);
+      if (tab === 'reset') renderMenuKhususReset();
+      if (tab === 'pengawas') renderMonitoringSesi();
       renderBankSoalTerfilter();
+    }
+
+    // CEKLIS & AKSI MASSAL RESET
+    function perbaruiBadgeCeklis() {
+      const jumlah = selectedSesiIds.size;
+      const elSesi = document.getElementById('jumlah-ceklis-sesi');
+      const elReset = document.getElementById('jumlah-ceklis-reset');
+      if (elSesi) elSesi.innerText = jumlah;
+      if (elReset) elReset.innerText = jumlah;
+    }
+
+    function togglePilihSatuSesi(idSesi, checked) {
+      if (checked) selectedSesiIds.add(idSesi);
+      else selectedSesiIds.delete(idSesi);
+      perbaruiBadgeCeklis();
+      sinkronkanCheckboxHeader();
+    }
+
+    function sinkronkanCheckboxHeader() {
+      ['sesi', 'reset'].forEach(mode => {
+        const boxes = Array.from(document.querySelectorAll(`.chk-item-${mode}`));
+        const headerBox = document.getElementById(`chk-all-${mode}`);
+        if (!headerBox) return;
+        headerBox.checked = boxes.length > 0 && boxes.every(b => b.checked);
+      });
+    }
+
+    function togglePilihSemuaSesi(checked, mode) {
+      const boxes = document.querySelectorAll(`.chk-item-${mode}`);
+      boxes.forEach(cb => {
+        cb.checked = checked;
+        const id = cb.getAttribute('data-id');
+        if (id) {
+          if (checked) selectedSesiIds.add(id);
+          else selectedSesiIds.delete(id);
+        }
+      });
+      perbaruiBadgeCeklis();
+    }
+
+    async function aksiMassalSesi(jenis, mode) {
+      const targetIds = Array.from(selectedSesiIds);
+      if (targetIds.length === 0) {
+        alert('Centang minimal 1 siswa pada kotak ceklis terlebih dahulu.');
+        return;
+      }
+
+      const labelAksi = jenis === 'RESET_SESI'
+        ? 'Reset Sesi (buka akses & pertahankan jawaban)'
+        : jenis === 'RESET_TOTAL'
+          ? 'Reset Keseluruhan (hapus semua jawaban & ulang dari nol)'
+          : 'Hapus Peserta';
+
+      if (!confirm(`Yakin menjalankan "${labelAksi}" untuk ${targetIds.length} siswa terpilih?`)) return;
+
+      const terpilihObj = semuaSesiMonitoringCache.filter(s => selectedSesiIds.has(s.id_sesi));
+      terpilihObj.forEach(s => hapusBlokirLokalNisn(s.nisn));
+
+      if (jenis === 'RESET_SESI') {
+        await db.from('sesi_ujian')
+          .update({ status: 'MENGERJAKAN', pelanggaran: '', waktu_update: new Date().toISOString() })
+          .in('id_sesi', targetIds);
+      } else if (jenis === 'RESET_TOTAL') {
+        await db.from('sesi_ujian')
+          .update({ status: 'MENGERJAKAN', pelanggaran: '', jawaban_json: {}, index_terakhir: 0, benar: 0, salah: 0, nilai: 0, waktu_update: new Date().toISOString() })
+          .in('id_sesi', targetIds);
+      } else if (jenis === 'HAPUS') {
+        await db.from('sesi_ujian')
+          .delete()
+          .in('id_sesi', targetIds);
+      }
+
+      selectedSesiIds.clear();
+      perbaruiBadgeCeklis();
+      loadStaffData();
     }
 
     function toggleFormEsaiManual() {
@@ -1629,17 +1844,18 @@
     }
 
     function renderMonitoringSesi() {
-      const selKelas = document.getElementById('filter-kelas-sesi');
-      const kelasDipilih = selKelas ? selKelas.value : 'SEMUA';
+      const mapelDipilih = document.getElementById('filter-mapel-sesi')?.value || 'SEMUA';
+      const kelasDipilih = document.getElementById('filter-kelas-sesi')?.value || 'SEMUA';
       const kataKunci = normUpper(document.getElementById('cari-siswa-sesi')?.value || '');
-      const batasTampil = Number(document.getElementById('limit-tampil-sesi')?.value || 10);
+      const batasTampil = Number(document.getElementById('limit-tampil-sesi')?.value || 50);
 
       const tersaring = (semuaSesiMonitoringCache || []).filter(s => {
+        const cocokMapel = (mapelDipilih === 'SEMUA') || (normUpper(s.mapel) === normUpper(mapelDipilih));
         const cocokKelas = (kelasDipilih === 'SEMUA') || (normClass(s.kelas) === normClass(kelasDipilih));
         const cocokCari = !kataKunci ||
           normUpper(s.nama).includes(kataKunci) ||
           normStr(s.nisn).includes(kataKunci);
-        return cocokKelas && cocokCari;
+        return cocokMapel && cocokKelas && cocokCari;
       });
 
       const ditampil = tersaring.slice(0, batasTampil);
@@ -1653,8 +1869,12 @@
 
       tbodySesi.innerHTML = ditampil.length > 0 ? ditampil.map(s => {
         const isDQ = normUpper(s.status).includes('DISKUALIFIKASI');
+        const isChecked = selectedSesiIds.has(s.id_sesi) ? 'checked' : '';
         return `
           <tr class="border-b ${isDQ ? 'bg-red-50' : ''}">
+            <td class="p-3 text-center">
+              <input type="checkbox" data-id="${s.id_sesi}" ${isChecked} onchange="togglePilihSatuSesi('${s.id_sesi}', this.checked)" class="chk-item-sesi w-4 h-4 accent-emerald-600 cursor-pointer">
+            </td>
             <td class="p-3 font-mono text-xs">${s.nisn}</td>
             <td class="p-3 font-bold">${s.nama}</td>
             <td class="p-3 text-xs">${s.kelas} - ${s.mapel}</td>
@@ -1670,7 +1890,67 @@
               </div>
             </td>
           </tr>`;
-      }).join('') : '<tr><td colspan="8" class="p-4 text-center text-slate-400">Tidak ada data peserta yang sesuai dengan filter.</td></tr>';
+      }).join('') : '<tr><td colspan="9" class="p-4 text-center text-slate-400">Tidak ada data peserta yang sesuai dengan filter.</td></tr>';
+
+      perbaruiBadgeCeklis();
+      sinkronkanCheckboxHeader();
+    }
+
+    function renderMenuKhususReset() {
+      const statusDipilih = document.getElementById('filter-status-reset')?.value || 'BUTUH_RESET';
+      const mapelDipilih = document.getElementById('filter-mapel-reset')?.value || 'SEMUA';
+      const kelasDipilih = document.getElementById('filter-kelas-reset')?.value || 'SEMUA';
+      const kataKunci = normUpper(document.getElementById('cari-siswa-reset')?.value || '');
+      const batasTampil = Number(document.getElementById('limit-tampil-reset')?.value || 50);
+
+      const tersaring = (semuaSesiMonitoringCache || []).filter(s => {
+        const st = normUpper(s.status);
+        let cocokStatus = true;
+        if (statusDipilih === 'BUTUH_RESET') cocokStatus = st.includes('DISKUALIFIKASI') || st === 'MENGERJAKAN';
+        else if (statusDipilih === 'DISKUALIFIKASI') cocokStatus = st.includes('DISKUALIFIKASI');
+        else if (statusDipilih === 'MENGERJAKAN') cocokStatus = st === 'MENGERJAKAN';
+        else if (statusDipilih === 'SELESAI') cocokStatus = st === 'SELESAI';
+
+        const cocokMapel = (mapelDipilih === 'SEMUA') || (normUpper(s.mapel) === normUpper(mapelDipilih));
+        const cocokKelas = (kelasDipilih === 'SEMUA') || (normClass(s.kelas) === normClass(kelasDipilih));
+        const cocokCari = !kataKunci ||
+          normUpper(s.nama).includes(kataKunci) ||
+          normStr(s.nisn).includes(kataKunci);
+        return cocokStatus && cocokMapel && cocokKelas && cocokCari;
+      });
+
+      const ditampil = tersaring.slice(0, batasTampil);
+      const infoEl = document.getElementById('info-jumlah-reset');
+      if (infoEl) infoEl.innerText = `Menampilkan ${ditampil.length} dari ${tersaring.length} peserta`;
+
+      const tbody = document.getElementById('tbody-khusus-reset');
+      if (!tbody) return;
+
+      tbody.innerHTML = ditampil.length > 0 ? ditampil.map(s => {
+        const isDQ = normUpper(s.status).includes('DISKUALIFIKASI');
+        const isChecked = selectedSesiIds.has(s.id_sesi) ? 'checked' : '';
+        return `
+          <tr class="border-b ${isDQ ? 'bg-red-50' : 'hover:bg-slate-50'}">
+            <td class="p-3 text-center">
+              <input type="checkbox" data-id="${s.id_sesi}" ${isChecked} onchange="togglePilihSatuSesi('${s.id_sesi}', this.checked)" class="chk-item-reset w-4 h-4 accent-red-600 cursor-pointer">
+            </td>
+            <td class="p-3 font-mono text-xs">${s.nisn}</td>
+            <td class="p-3 font-bold">${s.nama}</td>
+            <td class="p-3 text-xs font-semibold">${s.kelas}</td>
+            <td class="p-3 text-xs font-semibold">${s.mapel}</td>
+            <td class="p-3"><span class="px-2 py-1 rounded text-xs font-bold ${isDQ ? 'bg-red-600 text-white' : (s.status === 'SELESAI' ? 'bg-blue-100 text-blue-700' : 'bg-emerald-100 text-emerald-700')}">${s.status}</span></td>
+            <td class="p-3 text-xs">${isDQ ? `<span class="text-red-700 font-bold">${s.pelanggaran || 'Kecurangan'}</span>` : '-'}</td>
+            <td class="p-3">
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="aksiResetSiswa('${s.id_sesi}', '${s.nisn}')" class="bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1 rounded text-xs font-bold">Reset Sesi</button>
+                <button type="button" onclick="aksiResetPengerjaanUlang('${s.id_sesi}', '${s.nisn}')" class="bg-purple-600 hover:bg-purple-700 text-white px-2.5 py-1 rounded text-xs font-bold">Reset Keseluruhan</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join('') : '<tr><td colspan="8" class="p-4 text-center text-slate-400">Tidak ada peserta pada kategori ini.</td></tr>';
+
+      perbaruiBadgeCeklis();
+      sinkronkanCheckboxHeader();
     }
 
     async function loadStaffData() {
@@ -1684,6 +1964,7 @@
       const mapelSet = new Set(DAFTAR_MAPEL_BAKU);
       (configs || []).forEach(c => { if (c.mapel) mapelSet.add(c.mapel); });
       (soalList || []).forEach(s => { if (s.mapel) mapelSet.add(s.mapel); });
+      (sesiList || []).forEach(s => { if (s.mapel) mapelSet.add(s.mapel); });
 
       const kelasSet = new Set(['Semua Kelas', 'X', 'XI', 'XII', 'X AKL', 'XI AKL', 'XII AKL']);
       (siswaList || []).forEach(s => { if (s.kelas) kelasSet.add(s.kelas); });
@@ -1695,37 +1976,28 @@
         if (prev) el.value = prev;
       });
 
-      const selFilterAdmin = document.getElementById('admin-filter-mapel');
-      const prevFilterAdmin = selFilterAdmin.value;
-      const selFilterBank = document.getElementById('filter-mapel-bank-soal');
-      const prevFilterBank = selFilterBank.value;
-
-      selFilterAdmin.innerHTML = '<option value="SEMUA">Semua Mata Pelajaran</option>' + Array.from(mapelSet).map(m => `<option value="${m}">${m}</option>`).join('');
-      if (prevFilterAdmin) selFilterAdmin.value = prevFilterAdmin;
-
-      selFilterBank.innerHTML = '<option value="SEMUA">Semua Mata Pelajaran</option>' + Array.from(mapelSet).map(m => `<option value="${m}">${m}</option>`).join('');
-      if (prevFilterBank) selFilterBank.value = prevFilterBank;
+      const opsiSemuaMapel = '<option value="SEMUA">Semua Mata Pelajaran</option>' + Array.from(mapelSet).map(m => `<option value="${m}">${m}</option>`).join('');
+      ['admin-filter-mapel', 'filter-mapel-bank-soal', 'filter-mapel-sesi', 'filter-mapel-reset'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const prev = el.value;
+        el.innerHTML = opsiSemuaMapel;
+        if (prev) el.value = prev;
+      });
 
       const kelasDataSet = new Set();
       (sesiList || []).forEach(s => { if (normStr(s.kelas)) kelasDataSet.add(normStr(s.kelas)); });
       (siswaList || []).forEach(s => { if (normStr(s.kelas)) kelasDataSet.add(normStr(s.kelas)); });
       const daftarKelasUrut = Array.from(kelasDataSet).sort();
+      const opsiSemuaKelas = '<option value="SEMUA">Semua Kelas</option>' + daftarKelasUrut.map(k => `<option value="${k}">${k}</option>`).join('');
 
-      const selFilterKelasSesi = document.getElementById('filter-kelas-sesi');
-      if (selFilterKelasSesi) {
-        const prevKelasSesi = selFilterKelasSesi.value;
-        selFilterKelasSesi.innerHTML = '<option value="SEMUA">Semua Kelas</option>' +
-          daftarKelasUrut.map(k => `<option value="${k}">${k}</option>`).join('');
-        if (prevKelasSesi) selFilterKelasSesi.value = prevKelasSesi;
-      }
-
-      const selFilterKelasAdmin = document.getElementById('admin-filter-kelas');
-      if (selFilterKelasAdmin) {
-        const prevKelasAdmin = selFilterKelasAdmin.value;
-        selFilterKelasAdmin.innerHTML = '<option value="SEMUA">Semua Kelas</option>' +
-          daftarKelasUrut.map(k => `<option value="${k}">${k}</option>`).join('');
-        if (prevKelasAdmin) selFilterKelasAdmin.value = prevKelasAdmin;
-      }
+      ['filter-kelas-sesi', 'filter-kelas-reset', 'admin-filter-kelas'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const prev = el.value;
+        el.innerHTML = opsiSemuaKelas;
+        if (prev) el.value = prev;
+      });
 
       ['guru-kelas-manual', 'guru-kelas-bulk', 'adm-kelas'].forEach(id => {
         const el = document.getElementById(id);
@@ -1755,7 +2027,11 @@
       }).join('') : '<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada jadwal ujian.</td></tr>';
 
       semuaSesiMonitoringCache = sesiList || [];
+      const validIds = new Set(semuaSesiMonitoringCache.map(s => s.id_sesi));
+      selectedSesiIds.forEach(id => { if (!validIds.has(id)) selectedSesiIds.delete(id); });
+
       renderMonitoringSesi();
+      renderMenuKhususReset();
 
       rekapHasilAdminCache = (sesiList || []).filter(s => s.status === 'SELESAI' || normUpper(s.status).includes('DISKUALIFIKASI'));
       renderRekapHasilAdmin();
@@ -1838,18 +2114,21 @@
       if (!confirm('Reset Sesi (jawaban lama tetap tersimpan)?')) return;
       await db.from('sesi_ujian').update({ status: 'MENGERJAKAN', pelanggaran: '', waktu_update: new Date().toISOString() }).eq('id_sesi', idSesi);
       hapusBlokirLokalNisn(nisn);
+      selectedSesiIds.delete(idSesi);
       loadStaffData();
     }
     async function aksiResetPengerjaanUlang(idSesi, nisn) {
       if (!confirm('Reset Keseluruhan (semua jawaban dihapus)?')) return;
       await db.from('sesi_ujian').update({ status: 'MENGERJAKAN', pelanggaran: '', jawaban_json: {}, index_terakhir: 0, benar: 0, salah: 0, nilai: 0, waktu_update: new Date().toISOString() }).eq('id_sesi', idSesi);
       hapusBlokirLokalNisn(nisn);
+      selectedSesiIds.delete(idSesi);
       loadStaffData();
     }
     async function aksiHapusPeserta(idSesi, nisn) {
       if (!confirm('Hapus data peserta ini?')) return;
       await db.from('sesi_ujian').delete().eq('id_sesi', idSesi);
       hapusBlokirLokalNisn(nisn);
+      selectedSesiIds.delete(idSesi);
       loadStaffData();
     }
 
