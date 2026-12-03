@@ -21,7 +21,7 @@
 <body class="bg-slate-50 text-slate-800 antialiased">
 
   <!-- TOP BAR INFO, TANGGAL, JAM & JADWAL SHOLAT -->
-  <div id="top-bar" style="background-color: var(--tema-gelap);" class="text-emerald-100 text-xs py-2 px-4 border-b border-white/10 transition-colors">
+  <div id="top-bar" style="background-color: var(--tema-gelap);" class="text-white/90 text-xs py-2 px-4 border-b border-white/10 transition-colors">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex flex-wrap items-center gap-4">
         <span><i class="fas fa-id-card mr-1.5" style="color: var(--tema-aksen);"></i>NPSN: <strong id="top-npsn">69753199</strong></span>
@@ -97,11 +97,11 @@
     <!-- BACKGROUND KHUSUS HALAMAN (DIATUR DI ADMIN WEB) -->
     <div id="hero-bg-layer" class="absolute inset-0 z-0 pointer-events-none"></div>
     <!-- OVERLAY GRADASI TEMA -->
-    <div id="hero-bg-overlay" style="background: linear-gradient(90deg, rgba(2,44,34,0.78) 0%, rgba(2,44,34,0.52) 55%, rgba(2,44,34,0.65) 100%);" class="absolute inset-0 z-[1] pointer-events-none"></div>
+    <div id="hero-bg-overlay" style="background: linear-gradient(90deg, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.42) 55%, rgba(0,0,0,0.55) 100%);" class="absolute inset-0 z-[1] pointer-events-none"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16 relative z-10 grid lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-7 space-y-5">
-        <span id="hero-badge" style="color: var(--tema-aksen);" class="inline-flex items-center gap-2 bg-black/30 border border-white/20 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow">
+        <span id="hero-badge" style="color: var(--tema-aksen);" class="inline-flex items-center gap-2 bg-black/35 border border-white/20 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow">
           <i class="fas fa-award"></i> Sekolah Menengah Kejuruan Swasta • NPSN 69753199
         </span>
 
@@ -912,12 +912,21 @@
       webConfig.bgUrl = document.getElementById('cfg-bg-url').value.trim();
 
       localStorage.setItem('smkm15_web_config', JSON.stringify(webConfig));
-      try {
-        await db.from('web_pengaturan').upsert([{ id: 'UTAMA', data_json: webConfig, diperbarui_pada: new Date().toISOString() }]);
-      } catch (e) {}
-
       terapkanTemaDanBgKeHalaman();
-      alert('Tema warna dan background khusus berhasil diterapkan!');
+
+      try {
+        const { error } = await db
+          .from('web_pengaturan')
+          .upsert([{ id: 'UTAMA', data_json: webConfig, diperbarui_pada: new Date().toISOString() }]);
+
+        if (error) {
+          alert('Tema tersimpan di browser ini, tetapi gagal simpan ke Supabase: ' + error.message + '\nPastikan tabel web_pengaturan sudah dibuat.');
+          return;
+        }
+        alert('Tema warna & background berhasil disimpan ke Supabase dan aktif di semua perangkat!');
+      } catch (e) {
+        alert('Tema tersimpan di browser ini, tetapi koneksi ke Supabase gagal: ' + (e.message || e));
+      }
     }
 
     function terapkanPengaturanWebKeHalaman() {
@@ -1017,7 +1026,12 @@
 
       localStorage.setItem('smkm15_web_config', JSON.stringify(webConfig));
       try {
-        await db.from('web_pengaturan').upsert([{ id: 'UTAMA', data_json: webConfig, diperbarui_pada: new Date().toISOString() }]);
+        const { error } = await db.from('web_pengaturan').upsert([{ id: 'UTAMA', data_json: webConfig, diperbarui_pada: new Date().toISOString() }]);
+        if (error) {
+          alert('Tersimpan lokal, namun gagal simpan ke Supabase: ' + error.message);
+          terapkanPengaturanWebKeHalaman();
+          return;
+        }
       } catch (e) {}
 
       terapkanPengaturanWebKeHalaman();
