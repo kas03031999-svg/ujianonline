@@ -199,10 +199,10 @@
               <div class="text-[11px] uppercase tracking-wider text-teal-200 font-bold flex items-center gap-1">
                 <i class="fas fa-mosque"></i> Jadwal Sholat Hari Ini
               </div>
-              <div id="prayer-location-label" class="text-xs font-bold text-white mt-0.5">Mendeteksi lokasi...</div>
+              <div id="prayer-location-label" class="text-xs font-bold text-white mt-0.5">Menyesuaikan lokasi...</div>
             </div>
-            <button type="button" onclick="muatJadwalSholatOtomatis(true)" title="Perbarui Lokasi &amp; Jadwal Sholat" class="bg-white/15 hover:bg-white/25 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold">
-              <i class="fas fa-location-crosshairs"></i>
+            <button type="button" onclick="muatJadwalSholatOtomatis()" title="Perbarui Jadwal Sholat" class="bg-white/15 hover:bg-white/25 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold">
+              <i class="fas fa-rotate-right"></i>
             </button>
           </div>
 
@@ -766,7 +766,7 @@
               <h3 class="font-bold text-base text-slate-800">
                 <i class="fas fa-photo-film text-emerald-600 mr-1"></i> Pengaturan Slideshow &amp; Jadwal Sholat (Halaman Login)
               </h3>
-              <p class="text-xs text-slate-500">Atur foto sekolah, siswa, dan kegiatan yang berganti otomatis di sisi kiri serta lokasi jadwal sholat di sisi kanan.</p>
+              <p class="text-xs text-slate-500">Atur foto sekolah, siswa, dan kegiatan yang berganti otomatis di sisi kiri serta mode lokasi jadwal sholat di sisi kanan.</p>
             </div>
             <button type="button" onclick="resetPengaturanLoginMedia()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-3 py-1.5 rounded-lg text-xs font-bold">
               <i class="fas fa-rotate-left mr-1"></i> Reset Bawaan
@@ -829,7 +829,7 @@
               <div>
                 <label class="text-[11px] font-bold text-slate-600">Mode Penentuan Lokasi</label>
                 <select id="adm-prayer-mode" onchange="toggleFormKoordinatManual()" class="w-full p-2 border rounded text-xs font-bold bg-white mt-0.5">
-                  <option value="AUTO">Otomatis Lokasi Perangkat (GPS / Fallback Sinunukan)</option>
+                  <option value="AUTO">Otomatis Sesuai Lokasi Siswa (Tanpa Popup Izin / Fallback Sinunukan)</option>
                   <option value="MANUAL">Kustom Kota / Koordinat Manual</option>
                 </select>
               </div>
@@ -866,7 +866,7 @@
               </button>
 
               <p class="text-[11px] text-slate-500 leading-relaxed">
-                Pada mode <b>Otomatis</b>, sistem meminta izin lokasi browser (GPS) dan otomatis menyesuaikan waktu sholat ke posisi pengguna; bila izin lokasi ditolak/tidak tersedia, sistem memakai koordinat default <b>Sinunukan, Mandailing Natal</b>.
+                Pada mode <b>Otomatis</b>, sistem langsung menyesuaikan jadwal sholat berdasarkan lokasi jaringan masing-masing siswa <b>tanpa memunculkan popup izin GPS</b>; bila offline/diblokir, sistem memakai koordinat default <b>Sinunukan, Mandailing Natal</b>.
               </p>
             </div>
           </div>
@@ -1107,7 +1107,6 @@
       return out;
     }
 
-    // JAM, SLIDESHOW OTOMATIS & JADWAL SHOLAT HALAMAN LOGIN
     function mulaiJamHalamanLogin() {
       if (clockInterval) clearInterval(clockInterval);
       const tick = () => {
@@ -1309,7 +1308,7 @@
 
       const cfg = { mode, label, lat, lng, method };
       try { localStorage.setItem(PRAYER_STORAGE_KEY, JSON.stringify(cfg)); } catch (e) {}
-      muatJadwalSholatOtomatis(true);
+      muatJadwalSholatOtomatis();
       alert('Pengaturan jadwal sholat disimpan.');
     }
 
@@ -1322,7 +1321,7 @@
       slideIndexAktif = 0;
       renderSlideshowLogin();
       muatFormSholatAdmin();
-      muatJadwalSholatOtomatis(true);
+      muatJadwalSholatOtomatis();
     }
 
     function bersihkanJamSholat(raw) {
@@ -1372,16 +1371,48 @@
       prayerCountdownInterval = setInterval(update, 1000);
     }
 
-    async function ambilNamaLokasiDariKoordinat(lat, lng) {
-      try {
-        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=10`);
-        if (!res.ok) return null;
-        const data = await res.json();
-        const addr = data.address || {};
-        return addr.city || addr.town || addr.county || addr.state_district || addr.state || null;
-      } catch (e) {
-        return null;
+    async function ambilLokasiOtomatisTanpaIzin() {
+      const endpoints = [
+        async () => {
+          const res = await fetch('https://ipapi.co/json/');
+          if (!res.ok) return null;
+          const d = await res.json();
+          if (typeof d.latitude === 'number' && typeof d.longitude === 'number') {
+            return {
+              lat: d.latitude,
+              lng: d.longitude,
+              label: [d.city, d.region].filter(Boolean).join(', ') || 'Lokasi Jaringan'
+            };
+          }
+          return null;
+        },
+        async () => {
+          const res = await fetch('https://ipwho.is/');
+          if (!res.ok) return null;
+          const d = await res.json();
+          if (d && d.success && typeof d.latitude === 'number' && typeof d.longitude === 'number') {
+            return {
+              lat: d.latitude,
+              lng: d.longitude,
+              label: [d.city, d.region].filter(Boolean).join(', ') || 'Lokasi Jaringan'
+            };
+          }
+          return null;
+        }
+      ];
+
+      for (const fn of endpoints) {
+        try {
+          const loc = await fn();
+          if (loc) return loc;
+        } catch (e) {}
       }
+
+      return {
+        lat: DEFAULT_PRAYER_CFG.lat,
+        lng: DEFAULT_PRAYER_CFG.lng,
+        label: DEFAULT_PRAYER_CFG.label
+      };
     }
 
     async function fetchJadwalSholatAladhan(lat, lng, method, labelLokasi) {
@@ -1426,7 +1457,7 @@
       }
     }
 
-    function muatJadwalSholatOtomatis(forceAskGeo) {
+    async function muatJadwalSholatOtomatis() {
       const cfg = ambilPengaturanSholat();
       const locLabelEl = document.getElementById('prayer-location-label');
 
@@ -1435,26 +1466,11 @@
         return;
       }
 
-      if (navigator.geolocation && (forceAskGeo || true)) {
-        if (locLabelEl) locLabelEl.innerText = 'Mendeteksi lokasi GPS...';
-        navigator.geolocation.getCurrentPosition(
-          async pos => {
-            const lat = pos.coords.latitude;
-            const lng = pos.coords.longitude;
-            const namaKota = await ambilNamaLokasiDariKoordinat(lat, lng);
-            fetchJadwalSholatAladhan(lat, lng, cfg.method, namaKota || `Lokasi GPS (${lat.toFixed(2)}, ${lng.toFixed(2)})`);
-          },
-          () => {
-            fetchJadwalSholatAladhan(DEFAULT_PRAYER_CFG.lat, DEFAULT_PRAYER_CFG.lng, cfg.method, DEFAULT_PRAYER_CFG.label);
-          },
-          { enableHighAccuracy: false, timeout: 6000, maximumAge: 600000 }
-        );
-      } else {
-        fetchJadwalSholatAladhan(DEFAULT_PRAYER_CFG.lat, DEFAULT_PRAYER_CFG.lng, cfg.method, DEFAULT_PRAYER_CFG.label);
-      }
+      if (locLabelEl) locLabelEl.innerText = 'Menyesuaikan lokasi...';
+      const loc = await ambilLokasiOtomatisTanpaIzin();
+      fetchJadwalSholatAladhan(loc.lat, loc.lng, cfg.method, loc.label);
     }
 
-    // PENGATURAN BOBOT NILAI PG & ESSAY
     function ambilSemuaPengaturanBobot() {
       try {
         const raw = localStorage.getItem(BOBOT_STORAGE_KEY);
@@ -1574,7 +1590,6 @@
       loadStaffData();
     }
 
-    // CETAK EXCEL PER KELAS (SEMUA SISWA & SEMUA NILAI MATA PELAJARAN)
     function escapeHtmlExcel(val) {
       return String(val === null || typeof val === 'undefined' ? '' : val)
         .replace(/&/g, '&amp;')
@@ -1635,11 +1650,7 @@
         a.kelas.localeCompare(b.kelas) || a.nama.localeCompare(b.nama)
       );
 
-      const headerCols = [
-        'No', 'NISN', 'Nama Siswa', 'Kelas',
-        ...mapelOrder,
-        'Rata-Rata'
-      ];
+      const headerCols = ['No', 'NISN', 'Nama Siswa', 'Kelas', ...mapelOrder, 'Rata-Rata'];
 
       const bodyRowsHtml = daftarSiswa.map((sw, idx) => {
         const angkaNilai = [];
@@ -1701,7 +1712,6 @@
       a.click();
     }
 
-    // MODAL CETAK PER SISWA (SEMUA NILAI MATA PELAJARAN)
     function bukaModalCetakSiswa(nisnAwal) {
       const selectEl = document.getElementById('select-siswa-cetak');
       const mapSiswa = new Map();
@@ -2021,7 +2031,7 @@
       if (idHalaman === 'view-login') {
         mulaiJamHalamanLogin();
         renderSlideshowLogin();
-        muatJadwalSholatOtomatis(false);
+        muatJadwalSholatOtomatis();
       }
     }
 
@@ -3329,7 +3339,7 @@
       mulaiJamHalamanLogin();
       renderSlideshowLogin();
       muatFormSholatAdmin();
-      muatJadwalSholatOtomatis(false);
+      muatJadwalSholatOtomatis();
       updateSimulasiBobot();
       pulihkanSesiSaatRefresh();
     });
