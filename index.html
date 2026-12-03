@@ -10,27 +10,32 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    :root {
+      --tema-utama: #065f46;
+      --tema-gelap: #022c22;
+      --tema-aksen: #fbbf24;
+    }
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
 
   <!-- TOP BAR INFO, TANGGAL, JAM & JADWAL SHOLAT -->
-  <div class="bg-emerald-950 text-emerald-100 text-xs py-2 px-4 border-b border-emerald-900">
+  <div id="top-bar" style="background-color: var(--tema-gelap);" class="text-emerald-100 text-xs py-2 px-4 border-b border-white/10 transition-colors">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex flex-wrap items-center gap-4">
-        <span><i class="fas fa-id-card text-amber-400 mr-1.5"></i>NPSN: <strong id="top-npsn">69753199</strong></span>
-        <span class="hidden sm:inline"><i class="fas fa-map-marker-alt text-amber-400 mr-1.5"></i><span id="top-lokasi">Sinunukan, Mandailing Natal, Sumut</span></span>
+        <span><i class="fas fa-id-card mr-1.5" style="color: var(--tema-aksen);"></i>NPSN: <strong id="top-npsn">69753199</strong></span>
+        <span class="hidden sm:inline"><i class="fas fa-map-marker-alt mr-1.5" style="color: var(--tema-aksen);"></i><span id="top-lokasi">Sinunukan, Mandailing Natal, Sumut</span></span>
       </div>
 
       <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-        <span id="top-date" class="bg-emerald-900/70 border border-emerald-800 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-emerald-100">
+        <span id="top-date" class="bg-black/25 border border-white/15 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-white">
           Memuat tanggal...
         </span>
-        <span id="top-clock" class="bg-emerald-900/90 border border-emerald-700 px-2.5 py-0.5 rounded-full font-mono text-[11px] font-bold text-white">
+        <span id="top-clock" class="bg-black/35 border border-white/20 px-2.5 py-0.5 rounded-full font-mono text-[11px] font-bold text-white">
           --:--:-- WIB
         </span>
-        <span id="top-prayer-info" class="bg-emerald-900/90 border border-emerald-700 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-amber-300">
+        <span id="top-prayer-info" class="bg-black/35 border border-white/20 px-2.5 py-0.5 rounded-full text-[11px] font-semibold" style="color: var(--tema-aksen);">
           <i class="fas fa-mosque mr-1"></i> Memuat sholat...
         </span>
       </div>
@@ -41,14 +46,14 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
       <a href="#beranda" class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-700 to-teal-800 text-white flex items-center justify-center text-xl shadow-md">
+        <div id="nav-logo-box" style="background: linear-gradient(135deg, var(--tema-utama), var(--tema-gelap));" class="w-11 h-11 rounded-xl text-white flex items-center justify-center text-xl shadow-md">
           <i class="fas fa-school"></i>
         </div>
         <div>
-          <div id="nav-nama-sekolah" class="text-sm sm:text-base font-extrabold text-emerald-950 leading-tight tracking-tight">
+          <div id="nav-nama-sekolah" style="color: var(--tema-gelap);" class="text-sm sm:text-base font-extrabold leading-tight tracking-tight">
             SMKS MUHAMMADIYAH 15 SINUNUKAN
           </div>
-          <div id="nav-tagline" class="text-[11px] font-semibold text-emerald-700">
+          <div id="nav-tagline" style="color: var(--tema-utama);" class="text-[11px] font-semibold">
             Unggul • Islami • Siap Kerja &amp; Wirausaha
           </div>
         </div>
@@ -56,18 +61,18 @@
 
       <!-- MENU DESKTOP -->
       <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-700">
-        <a href="#beranda" class="hover:text-emerald-700 transition">Beranda</a>
-        <a href="#profil" class="hover:text-emerald-700 transition">Profil</a>
-        <a href="#jurusan" class="hover:text-emerald-700 transition">Kompetensi Keahlian</a>
-        <a href="#layanan" class="hover:text-emerald-700 transition">Layanan Digital</a>
-        <a href="#gtk" class="hover:text-emerald-700 transition">Tenaga Pendidik</a>
-        <a href="#kontak" class="hover:text-emerald-700 transition">PPDB &amp; Kontak</a>
+        <a href="#beranda" class="hover:opacity-75 transition">Beranda</a>
+        <a href="#profil" class="hover:opacity-75 transition">Profil</a>
+        <a href="#jurusan" class="hover:opacity-75 transition">Kompetensi Keahlian</a>
+        <a href="#layanan" class="hover:opacity-75 transition">Layanan Digital</a>
+        <a href="#gtk" class="hover:opacity-75 transition">Tenaga Pendidik</a>
+        <a href="#kontak" class="hover:opacity-75 transition">PPDB &amp; Kontak</a>
       </nav>
 
       <!-- TOMBOL PORTAL CBT -->
       <div class="flex items-center gap-2">
-        <a id="nav-btn-cbt" href="cbt.html" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shadow-md hover:shadow-lg transition flex items-center gap-2">
-          <i class="fas fa-laptop-code text-amber-300"></i>
+        <a id="nav-btn-cbt" href="cbt.html" style="background-color: var(--tema-utama);" class="hover:opacity-95 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shadow-md hover:shadow-lg transition flex items-center gap-2">
+          <i class="fas fa-laptop-code" style="color: var(--tema-aksen);"></i>
           <span>Portal CBT</span>
         </a>
         <button type="button" onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-xl border border-slate-200 text-slate-700 flex items-center justify-center">
@@ -78,58 +83,54 @@
 
     <!-- MENU MOBILE -->
     <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-2 text-sm font-bold text-slate-700">
-      <a href="#beranda" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-emerald-700">Beranda</a>
-      <a href="#profil" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-emerald-700">Profil Sekolah</a>
-      <a href="#jurusan" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-emerald-700">Kompetensi Keahlian (AKL)</a>
-      <a href="#layanan" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-emerald-700">Layanan Digital &amp; CBT</a>
-      <a href="#gtk" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-emerald-700">Tenaga Pendidik</a>
-      <a href="#kontak" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-emerald-700">PPDB &amp; Kontak</a>
+      <a href="#beranda" onclick="toggleMobileMenu()" class="block py-1.5">Beranda</a>
+      <a href="#profil" onclick="toggleMobileMenu()" class="block py-1.5">Profil Sekolah</a>
+      <a href="#jurusan" onclick="toggleMobileMenu()" class="block py-1.5">Kompetensi Keahlian (AKL)</a>
+      <a href="#layanan" onclick="toggleMobileMenu()" class="block py-1.5">Layanan Digital &amp; CBT</a>
+      <a href="#gtk" onclick="toggleMobileMenu()" class="block py-1.5">Tenaga Pendidik</a>
+      <a href="#kontak" onclick="toggleMobileMenu()" class="block py-1.5">PPDB &amp; Kontak</a>
     </div>
   </header>
 
-  <!-- HERO SECTION DENGAN BACKGROUND JELAS & KOTAK SLIDESHOW FOTO/VIDEO DI AREA KIRI BAWAH -->
-  <section id="beranda" class="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white">
-    <!-- BACKGROUND UTAMA HALAMAN (LEBIH JELAS & TAJAM) -->
-    <div id="hero-bg-layer" class="absolute inset-0 z-0 pointer-events-none">
-      <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=85" alt="Lingkungan Sekolah" class="w-full h-full object-cover opacity-60">
-    </div>
-    <!-- OVERLAY RINGAN AGAR BACKGROUND TETAP TERLIHAT JELAS DAN TEKS TETAP TERBACA -->
-    <div class="absolute inset-0 z-[1] bg-gradient-to-r from-emerald-950/70 via-emerald-950/45 to-teal-950/55 pointer-events-none"></div>
+  <!-- HERO SECTION DENGAN BACKGROUND KHUSUS & KOTAK SLIDESHOW FOTO/VIDEO -->
+  <section id="beranda" style="background: linear-gradient(135deg, var(--tema-gelap), var(--tema-utama));" class="relative overflow-hidden text-white transition-colors">
+    <!-- BACKGROUND KHUSUS HALAMAN (DIATUR DI ADMIN WEB) -->
+    <div id="hero-bg-layer" class="absolute inset-0 z-0 pointer-events-none"></div>
+    <!-- OVERLAY GRADASI TEMA -->
+    <div id="hero-bg-overlay" style="background: linear-gradient(90deg, rgba(2,44,34,0.78) 0%, rgba(2,44,34,0.52) 55%, rgba(2,44,34,0.65) 100%);" class="absolute inset-0 z-[1] pointer-events-none"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16 relative z-10 grid lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-7 space-y-5">
-        <span id="hero-badge" class="inline-flex items-center gap-2 bg-emerald-900/85 border border-emerald-400/50 text-amber-300 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow">
+        <span id="hero-badge" style="color: var(--tema-aksen);" class="inline-flex items-center gap-2 bg-black/30 border border-white/20 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow">
           <i class="fas fa-award"></i> Sekolah Menengah Kejuruan Swasta • NPSN 69753199
         </span>
 
         <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight drop-shadow-md">
-          Mencetak Generasi Vokasi <span class="text-amber-400">Kompeten, Berakhlak Islami,</span> &amp; Melek Teknologi
+          Mencetak Generasi Vokasi <span style="color: var(--tema-aksen);">Kompeten, Berakhlak Islami,</span> &amp; Melek Teknologi
         </h1>
 
-        <p id="hero-desc" class="text-sm text-emerald-50 leading-relaxed max-w-2xl drop-shadow">
+        <p id="hero-desc" class="text-sm text-white/90 leading-relaxed max-w-2xl drop-shadow">
           Selamat datang di portal resmi SMKS Muhammadiyah 15 Sinunukan. Kami menghadirkan pendidikan kejuruan berbasis praktik industri, ekosistem pembelajaran digital, serta sistem evaluasi Computer-Based Test (CBT) terintegrasi.
         </p>
 
-        <!-- KOTAK SLIDESHOW FOTO & VIDEO KEGIATAN (SEUKURAN AREA CORETAN HIJAU) -->
-        <div class="relative w-full h-48 sm:h-56 rounded-2xl overflow-hidden border-2 border-emerald-400/70 bg-emerald-950 shadow-2xl">
-          <!-- MEDIA FOTO / VIDEO AKTIF DI DALAM KOTAK SLIDESHOW -->
+        <!-- KOTAK SLIDESHOW FOTO & VIDEO KEGIATAN -->
+        <div class="relative w-full h-48 sm:h-56 rounded-2xl overflow-hidden border-2 border-white/30 bg-black/40 shadow-2xl">
           <div id="hero-slideshow-layer" class="absolute inset-0 w-full h-full"></div>
-          <!-- GRADASI BAWAH AGAR TEKS JUDUL KEGIATAN JELAS -->
-          <div class="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-emerald-950/95 via-emerald-950/70 to-transparent p-3.5 flex items-end justify-between gap-3">
+          <div class="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/90 via-black/65 to-transparent p-3.5 flex items-end justify-between gap-3">
             <div class="min-w-0">
               <div class="flex items-center gap-2">
-                <span id="slide-badge-tipe" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-400 text-emerald-950 shrink-0">FOTO</span>
+                <span id="slide-badge-tipe" style="background-color: var(--tema-aksen);" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded text-slate-950 shrink-0">FOTO</span>
                 <span id="slide-judul" class="text-xs sm:text-sm font-extrabold text-white truncate">Kegiatan Harian SMKS Muhammadiyah 15 Sinunukan</span>
               </div>
-              <p id="slide-ket" class="text-[11px] text-emerald-200 truncate mt-0.5">SMKS MUHAMMADIYAH 15 SINUNUKAN</p>
+              <p id="slide-ket" class="text-[11px] text-white/80 truncate mt-0.5">SMKS MUHAMMADIYAH 15 SINUNUKAN</p>
             </div>
 
             <div class="flex items-center gap-1.5 shrink-0">
               <div id="slide-dots" class="hidden sm:flex items-center gap-1 mr-1"></div>
-              <button type="button" onclick="gantiSlide(-1)" aria-label="Slide sebelumnya" class="w-8 h-8 rounded-lg bg-emerald-900/90 hover:bg-amber-400 hover:text-emerald-950 border border-emerald-500/40 text-white flex items-center justify-center text-xs transition">
+              <button type="button" onclick="gantiSlide(-1)" aria-label="Slide sebelumnya" class="w-8 h-8 rounded-lg bg-black/60 hover:bg-white hover:text-slate-900 border border-white/25 text-white flex items-center justify-center text-xs transition">
                 <i class="fas fa-chevron-left"></i>
               </button>
-              <button type="button" onclick="gantiSlide(1)" aria-label="Slide berikutnya" class="w-8 h-8 rounded-lg bg-emerald-900/90 hover:bg-amber-400 hover:text-emerald-950 border border-emerald-500/40 text-white flex items-center justify-center text-xs transition">
+              <button type="button" onclick="gantiSlide(1)" aria-label="Slide berikutnya" class="w-8 h-8 rounded-lg bg-black/60 hover:bg-white hover:text-slate-900 border border-white/25 text-white flex items-center justify-center text-xs transition">
                 <i class="fas fa-chevron-right"></i>
               </button>
             </div>
@@ -137,97 +138,97 @@
         </div>
 
         <div class="flex flex-wrap gap-3 pt-1">
-          <a id="hero-cta-cbt" href="cbt.html" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold px-5 py-3 rounded-xl shadow-lg transition text-xs sm:text-sm flex items-center gap-2">
+          <a id="hero-cta-cbt" href="cbt.html" style="background-color: var(--tema-aksen);" class="hover:opacity-95 text-slate-950 font-extrabold px-5 py-3 rounded-xl shadow-lg transition text-xs sm:text-sm flex items-center gap-2">
             <i class="fas fa-play-circle"></i> Masuk Ujian Online (CBT)
           </a>
-          <a href="#layanan" class="bg-emerald-950/70 hover:bg-emerald-900/90 border border-white/25 text-white font-bold px-5 py-3 rounded-xl transition text-xs sm:text-sm flex items-center gap-2">
+          <a href="#layanan" class="bg-black/35 hover:bg-black/50 border border-white/25 text-white font-bold px-5 py-3 rounded-xl transition text-xs sm:text-sm flex items-center gap-2">
             <i class="fas fa-grid-2"></i> Layanan Akademik Digital
           </a>
         </div>
 
         <!-- STATISTIK SINGKAT -->
-        <div class="grid grid-cols-3 gap-4 pt-3 border-t border-emerald-700/70 max-w-lg">
+        <div class="grid grid-cols-3 gap-4 pt-3 border-t border-white/20 max-w-lg">
           <div>
-            <div id="stat-1-val" class="text-xl sm:text-2xl font-extrabold text-amber-400 drop-shadow">AKL</div>
-            <div id="stat-1-lbl" class="text-xs text-emerald-100">Kompetensi Keahlian</div>
+            <div id="stat-1-val" style="color: var(--tema-aksen);" class="text-xl sm:text-2xl font-extrabold drop-shadow">AKL</div>
+            <div id="stat-1-lbl" class="text-xs text-white/85">Kompetensi Keahlian</div>
           </div>
           <div>
-            <div id="stat-2-val" class="text-xl sm:text-2xl font-extrabold text-amber-400 drop-shadow">100%</div>
-            <div id="stat-2-lbl" class="text-xs text-emerald-100">Ujian Berbasis CBT</div>
+            <div id="stat-2-val" style="color: var(--tema-aksen);" class="text-xl sm:text-2xl font-extrabold drop-shadow">100%</div>
+            <div id="stat-2-lbl" class="text-xs text-white/85">Ujian Berbasis CBT</div>
           </div>
           <div>
-            <div id="stat-3-val" class="text-xl sm:text-2xl font-extrabold text-amber-400 drop-shadow">PKL</div>
-            <div id="stat-3-lbl" class="text-xs text-emerald-100">Mitra Dunia Usaha</div>
+            <div id="stat-3-val" style="color: var(--tema-aksen);" class="text-xl sm:text-2xl font-extrabold drop-shadow">PKL</div>
+            <div id="stat-3-lbl" class="text-xs text-white/85">Mitra Dunia Usaha</div>
           </div>
         </div>
       </div>
 
       <!-- KARTU AKSES CEPAT + WIDGET KECIL WAKTU, TANGGAL & SHOLAT -->
       <div class="lg:col-span-5">
-        <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl border border-emerald-200 space-y-4">
+        <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-4">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
             <div>
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+              <span style="color: var(--tema-utama);" class="text-[11px] font-extrabold uppercase tracking-wider bg-slate-100 px-2.5 py-1 rounded-full">
                 Akses Cepat Sistem Sekolah
               </span>
               <h2 class="text-lg font-extrabold text-slate-900 mt-1.5">Portal Terpadu Siswa &amp; Guru</h2>
             </div>
-            <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">
+            <div style="color: var(--tema-utama);" class="w-11 h-11 rounded-2xl bg-slate-100 flex items-center justify-center text-lg">
               <i class="fas fa-rocket"></i>
             </div>
           </div>
 
           <!-- WIDGET MINI WAKTU, TANGGAL & JADWAL SHOLAT -->
-          <div class="rounded-2xl bg-emerald-50/80 border border-emerald-200 p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between gap-2 border-b border-emerald-200/70 pb-2">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-2">
               <div>
-                <div id="hero-date" class="text-[11px] font-bold text-emerald-900">Memuat tanggal...</div>
-                <div id="widget-lokasi" class="text-[10px] text-emerald-700 font-semibold"><i class="fas fa-map-marker-alt mr-1"></i>Sinunukan, Mandailing Natal</div>
+                <div id="hero-date" style="color: var(--tema-gelap);" class="text-[11px] font-bold">Memuat tanggal...</div>
+                <div id="widget-lokasi" style="color: var(--tema-utama);" class="text-[10px] font-semibold"><i class="fas fa-map-marker-alt mr-1"></i>Sinunukan, Mandailing Natal</div>
               </div>
-              <div id="hero-clock" class="font-mono text-sm font-extrabold text-emerald-950 bg-white px-2.5 py-1 rounded-lg border border-emerald-200 shadow-xs">
+              <div id="hero-clock" style="color: var(--tema-gelap);" class="font-mono text-sm font-extrabold bg-white px-2.5 py-1 rounded-lg border border-slate-200 shadow-xs">
                 --:--:--
               </div>
             </div>
 
             <div class="grid grid-cols-5 gap-1.5 text-center">
-              <div class="bg-white rounded-lg py-1.5 px-1 border border-emerald-100">
+              <div class="bg-white rounded-lg py-1.5 px-1 border border-slate-200">
                 <div class="text-[10px] font-bold text-slate-500">Subuh</div>
-                <div id="sholat-subuh" class="font-mono text-[11px] font-extrabold text-emerald-800">--:--</div>
+                <div id="sholat-subuh" style="color: var(--tema-utama);" class="font-mono text-[11px] font-extrabold">--:--</div>
               </div>
-              <div class="bg-white rounded-lg py-1.5 px-1 border border-emerald-100">
+              <div class="bg-white rounded-lg py-1.5 px-1 border border-slate-200">
                 <div class="text-[10px] font-bold text-slate-500">Dzuhur</div>
-                <div id="sholat-dzuhur" class="font-mono text-[11px] font-extrabold text-emerald-800">--:--</div>
+                <div id="sholat-dzuhur" style="color: var(--tema-utama);" class="font-mono text-[11px] font-extrabold">--:--</div>
               </div>
-              <div class="bg-white rounded-lg py-1.5 px-1 border border-emerald-100">
+              <div class="bg-white rounded-lg py-1.5 px-1 border border-slate-200">
                 <div class="text-[10px] font-bold text-slate-500">Ashar</div>
-                <div id="sholat-ashar" class="font-mono text-[11px] font-extrabold text-emerald-800">--:--</div>
+                <div id="sholat-ashar" style="color: var(--tema-utama);" class="font-mono text-[11px] font-extrabold">--:--</div>
               </div>
-              <div class="bg-white rounded-lg py-1.5 px-1 border border-emerald-100">
+              <div class="bg-white rounded-lg py-1.5 px-1 border border-slate-200">
                 <div class="text-[10px] font-bold text-slate-500">Maghrib</div>
-                <div id="sholat-maghrib" class="font-mono text-[11px] font-extrabold text-emerald-800">--:--</div>
+                <div id="sholat-maghrib" style="color: var(--tema-utama);" class="font-mono text-[11px] font-extrabold">--:--</div>
               </div>
-              <div class="bg-white rounded-lg py-1.5 px-1 border border-emerald-100">
+              <div class="bg-white rounded-lg py-1.5 px-1 border border-slate-200">
                 <div class="text-[10px] font-bold text-slate-500">Isya</div>
-                <div id="sholat-isya" class="font-mono text-[11px] font-extrabold text-emerald-800">--:--</div>
+                <div id="sholat-isya" style="color: var(--tema-utama);" class="font-mono text-[11px] font-extrabold">--:--</div>
               </div>
             </div>
           </div>
 
           <div class="space-y-2.5">
-            <a id="quick-link-cbt" href="cbt.html" class="group flex items-center justify-between p-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-700 border border-emerald-200 transition">
+            <a id="quick-link-cbt" href="cbt.html" class="group flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 hover:bg-slate-900 border border-slate-200 transition">
               <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-emerald-700 group-hover:bg-white text-white group-hover:text-emerald-800 flex items-center justify-center font-bold transition">
+                <div style="background-color: var(--tema-utama);" class="w-10 h-10 rounded-xl text-white flex items-center justify-center font-bold transition">
                   <i class="fas fa-desktop"></i>
                 </div>
                 <div>
-                  <div class="font-extrabold text-sm text-emerald-950 group-hover:text-white">Portal Ujian Online (CBT)</div>
-                  <div class="text-xs text-slate-600 group-hover:text-emerald-100">Login NISN Siswa, Pengawas &amp; Bank Soal</div>
+                  <div class="font-extrabold text-sm text-slate-900 group-hover:text-white">Portal Ujian Online (CBT)</div>
+                  <div class="text-xs text-slate-500 group-hover:text-slate-300">Login NISN Siswa, Pengawas &amp; Bank Soal</div>
                 </div>
               </div>
-              <i class="fas fa-arrow-right text-emerald-700 group-hover:text-white"></i>
+              <i class="fas fa-arrow-right text-slate-400 group-hover:text-white"></i>
             </a>
 
-            <a id="quick-link-kelulusan" href="kelulusan.html" class="group flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 hover:bg-slate-800 border border-slate-200 transition">
+            <a id="quick-link-kelulusan" href="kelulusan.html" class="group flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 hover:bg-slate-900 border border-slate-200 transition">
               <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold">
                   <i class="fas fa-graduation-cap"></i>
@@ -240,17 +241,17 @@
               <i class="fas fa-arrow-right text-slate-400 group-hover:text-white"></i>
             </a>
 
-            <a href="#kontak" class="group flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 hover:bg-amber-500 border border-slate-200 transition">
+            <a href="#kontak" class="group flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 hover:bg-slate-900 border border-slate-200 transition">
               <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-amber-500 group-hover:bg-white text-white group-hover:text-amber-600 flex items-center justify-center font-bold transition">
+                <div style="background-color: var(--tema-aksen);" class="w-10 h-10 rounded-xl text-slate-950 flex items-center justify-center font-bold transition">
                   <i class="fas fa-user-plus"></i>
                 </div>
                 <div>
-                  <div class="font-extrabold text-sm text-slate-900 group-hover:text-emerald-950">Pendaftaran Peserta Didik Baru</div>
-                  <div class="text-xs text-slate-500 group-hover:text-emerald-950">Informasi PPDB Tahun Ajaran Berjalan</div>
+                  <div class="font-extrabold text-sm text-slate-900 group-hover:text-white">Pendaftaran Peserta Didik Baru</div>
+                  <div class="text-xs text-slate-500 group-hover:text-slate-300">Informasi PPDB Tahun Ajaran Berjalan</div>
                 </div>
               </div>
-              <i class="fas fa-arrow-right text-slate-400 group-hover:text-emerald-950"></i>
+              <i class="fas fa-arrow-right text-slate-400 group-hover:text-white"></i>
             </a>
           </div>
         </div>
@@ -262,21 +263,21 @@
   <section id="profil" class="py-16 md:py-20 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-5">
-        <div class="bg-gradient-to-br from-emerald-800 to-teal-900 rounded-3xl p-7 text-white shadow-xl space-y-5">
+        <div id="kepsek-card" style="background: linear-gradient(135deg, var(--tema-utama), var(--tema-gelap));" class="rounded-3xl p-7 text-white shadow-xl space-y-5">
           <div class="flex items-center gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-amber-400 text-emerald-950 flex items-center justify-center text-2xl font-extrabold shadow">
+            <div style="background-color: var(--tema-aksen);" class="w-16 h-16 rounded-2xl text-slate-950 flex items-center justify-center text-2xl font-extrabold shadow">
               <i class="fas fa-user-tie"></i>
             </div>
             <div>
-              <span class="text-[11px] uppercase tracking-wider font-bold text-amber-300">Kepala Sekolah</span>
+              <span style="color: var(--tema-aksen);" class="text-[11px] uppercase tracking-wider font-bold">Kepala Sekolah</span>
               <h3 id="kepsek-nama" class="text-lg font-extrabold">Kuntarsih, S.Pd.</h3>
-              <p id="kepsek-sekolah" class="text-xs text-emerald-200">SMKS Muhammadiyah 15 Sinunukan</p>
+              <p id="kepsek-sekolah" class="text-xs text-white/80">SMKS Muhammadiyah 15 Sinunukan</p>
             </div>
           </div>
-          <blockquote id="kepsek-quote" class="text-sm text-emerald-50 italic leading-relaxed border-l-4 border-amber-400 pl-4">
+          <blockquote id="kepsek-quote" style="border-color: var(--tema-aksen);" class="text-sm text-white/95 italic leading-relaxed border-l-4 pl-4">
             "Kami berkomitmen menghadirkan layanan pendidikan vokasi yang adaptif terhadap perkembangan teknologi digital tanpa meninggalkan nilai-nilai keislaman dan karakter disiplin bagi setiap peserta didik di Sinunukan."
           </blockquote>
-          <div class="pt-2 text-xs text-emerald-200 flex items-center justify-between border-t border-emerald-700/70">
+          <div class="pt-2 text-xs text-white/80 flex items-center justify-between border-t border-white/15">
             <span id="kepsek-npsn">NPSN: 69753199</span>
             <span id="kepsek-daerah">Mandailing Natal • Sumatera Utara</span>
           </div>
@@ -284,7 +285,7 @@
       </div>
 
       <div class="lg:col-span-7 space-y-5">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
+        <span style="color: var(--tema-utama);" class="text-xs font-extrabold uppercase tracking-wider bg-slate-100 px-3 py-1 rounded-full">
           Tentang Sekolah
         </span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
@@ -295,13 +296,13 @@
         </p>
         <div class="grid sm:grid-cols-2 gap-4 pt-2">
           <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
-            <div class="font-extrabold text-sm text-emerald-800"><i class="fas fa-bullseye mr-1.5 text-emerald-600"></i> Visi Sekolah</div>
+            <div style="color: var(--tema-utama);" class="font-extrabold text-sm"><i class="fas fa-bullseye mr-1.5"></i> Visi Sekolah</div>
             <p id="profil-visi" class="text-xs text-slate-600 leading-relaxed">
               Terwujudnya tamatan yang berakhlak mulia, kompeten dalam bidang keuangan dan teknologi digital, mandiri, serta berdaya saing di dunia kerja maupun wirausaha.
             </p>
           </div>
           <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
-            <div class="font-extrabold text-sm text-emerald-800"><i class="fas fa-check-circle mr-1.5 text-emerald-600"></i> Misi Utama</div>
+            <div style="color: var(--tema-utama);" class="font-extrabold text-sm"><i class="fas fa-check-circle mr-1.5"></i> Misi Utama</div>
             <ul id="profil-misi-list" class="text-xs text-slate-600 space-y-1 list-disc list-inside">
               <li>Menanamkan nilai Al-Islam dan Kemuhammadiyahan.</li>
               <li>Menyelenggarakan pembelajaran &amp; CBT berbasis digital.</li>
@@ -317,7 +318,7 @@
   <section id="jurusan" class="py-16 md:py-20 bg-slate-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
       <div class="text-center max-w-2xl mx-auto space-y-2">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
+        <span style="color: var(--tema-utama);" class="text-xs font-extrabold uppercase tracking-wider bg-white border px-3 py-1 rounded-full">
           Program Keahlian
         </span>
         <h2 id="jurusan-judul" class="text-2xl sm:text-3xl font-extrabold text-slate-900">
@@ -330,7 +331,7 @@
 
       <div class="grid md:grid-cols-3 gap-6">
         <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition space-y-3">
-          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">
+          <div style="color: var(--tema-utama);" class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-xl">
             <i class="fas fa-calculator"></i>
           </div>
           <h3 class="font-extrabold text-base text-slate-900">Akuntansi Dasar &amp; Keuangan</h3>
@@ -367,7 +368,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div class="space-y-2">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
+          <span style="color: var(--tema-utama);" class="text-xs font-extrabold uppercase tracking-wider bg-slate-100 px-3 py-1 rounded-full">
             Ekosistem Digital
           </span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
@@ -377,21 +378,21 @@
             Seluruh layanan ujian, pembelajaran jarak jauh, hingga administrasi kelulusan terintegrasi dalam satu pintu untuk memudahkan siswa, guru, dan orang tua.
           </p>
         </div>
-        <a id="layanan-btn-cbt" href="cbt.html" class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow self-start">
+        <a id="layanan-btn-cbt" href="cbt.html" style="background-color: var(--tema-utama);" class="inline-flex items-center gap-2 hover:opacity-95 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow self-start">
           <i class="fas fa-external-link-alt"></i> Buka Aplikasi CBT
         </a>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="rounded-2xl border-2 border-emerald-600 bg-emerald-50/40 p-5 flex flex-col justify-between space-y-4">
+        <div style="border-color: var(--tema-utama);" class="rounded-2xl border-2 bg-slate-50/60 p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
-            <span class="inline-block text-[10px] font-extrabold uppercase bg-emerald-700 text-white px-2.5 py-0.5 rounded-full">Utama</span>
+            <span style="background-color: var(--tema-utama);" class="inline-block text-[10px] font-extrabold uppercase text-white px-2.5 py-0.5 rounded-full">Utama</span>
             <h3 class="font-extrabold text-base text-slate-900">Portal CBT Sekolah</h3>
             <p class="text-xs text-slate-600 leading-relaxed">
               Pelaksanaan PTS, PAS, dan ujian sekolah berbasis komputer/HP dengan login NISN, token ujian, serta pengawasan real-time.
             </p>
           </div>
-          <a id="card-link-cbt" href="cbt.html" class="w-full text-center bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-2.5 rounded-xl transition">
+          <a id="card-link-cbt" href="cbt.html" style="background-color: var(--tema-utama);" class="w-full text-center hover:opacity-95 text-white text-xs font-bold py-2.5 rounded-xl transition">
             Buka Portal CBT &rarr;
           </a>
         </div>
@@ -430,7 +431,7 @@
               Pengumuman kelulusan siswa kelas XII secara daring dilengkapi verifikasi NISN dan unduhan Surat Keterangan Lulus.
             </p>
           </div>
-          <a id="card-link-kelulusan" href="kelulusan.html" class="w-full text-center bg-white hover:bg-amber-500 border border-slate-300 hover:border-amber-500 text-slate-800 hover:text-emerald-950 text-xs font-bold py-2.5 rounded-xl transition">
+          <a id="card-link-kelulusan" href="kelulusan.html" class="w-full text-center bg-white hover:bg-amber-500 border border-slate-300 hover:border-amber-500 text-slate-800 hover:text-slate-950 text-xs font-bold py-2.5 rounded-xl transition">
             Buka Portal Kelulusan &rarr;
           </a>
         </div>
@@ -442,7 +443,7 @@
   <section id="gtk" class="py-16 md:py-20 bg-slate-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
       <div class="text-center max-w-2xl mx-auto space-y-2">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
+        <span style="color: var(--tema-utama);" class="text-xs font-extrabold uppercase tracking-wider bg-white border px-3 py-1 rounded-full">
           SDM Pendidik
         </span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
@@ -458,26 +459,26 @@
   </section>
 
   <!-- PPDB & KONTAK SEKOLAH -->
-  <section id="kontak" class="py-16 md:py-20 bg-emerald-950 text-white">
+  <section id="kontak" style="background-color: var(--tema-gelap);" class="py-16 md:py-20 text-white transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-7 space-y-4">
-        <span class="inline-block text-xs font-extrabold uppercase tracking-wider bg-amber-400 text-emerald-950 px-3 py-1 rounded-full">
+        <span style="background-color: var(--tema-aksen);" class="inline-block text-xs font-extrabold uppercase tracking-wider text-slate-950 px-3 py-1 rounded-full">
           Penerimaan Peserta Didik Baru (PPDB)
         </span>
         <h2 class="text-2xl sm:text-3xl font-extrabold">
           Bergabung Bersama SMKS Muhammadiyah 15 Sinunukan
         </h2>
-        <p class="text-sm text-emerald-100 leading-relaxed max-w-2xl">
+        <p class="text-sm text-white/85 leading-relaxed max-w-2xl">
           Siapkan masa depan karier dan wirausaha Anda di bidang Akuntansi &amp; Keuangan Lembaga dengan lingkungan belajar religius, fasilitas praktik memadai, dan sistem ujian modern.
         </p>
         <div class="grid sm:grid-cols-2 gap-4 pt-2 text-xs">
-          <div class="bg-emerald-900/70 border border-emerald-800 p-4 rounded-2xl space-y-1">
-            <div class="font-bold text-amber-300"><i class="fas fa-map-pin mr-1.5"></i> Alamat Kampus</div>
-            <p id="kontak-alamat" class="text-emerald-100">Jl. Pendidikan Sinunukan, Kec. Sinunukan, Kab. Mandailing Natal, Sumatera Utara</p>
+          <div class="bg-black/25 border border-white/15 p-4 rounded-2xl space-y-1">
+            <div style="color: var(--tema-aksen);" class="font-bold"><i class="fas fa-map-pin mr-1.5"></i> Alamat Kampus</div>
+            <p id="kontak-alamat" class="text-white/90">Jl. Pendidikan Sinunukan, Kec. Sinunukan, Kab. Mandailing Natal, Sumatera Utara</p>
           </div>
-          <div class="bg-emerald-900/70 border border-emerald-800 p-4 rounded-2xl space-y-1">
-            <div class="font-bold text-amber-300"><i class="fas fa-clock mr-1.5"></i> Jam Layanan Sekolah</div>
-            <p id="kontak-jam" class="text-emerald-100">Senin – Sabtu: 07.30 – 14.00 WIB</p>
+          <div class="bg-black/25 border border-white/15 p-4 rounded-2xl space-y-1">
+            <div style="color: var(--tema-aksen);" class="font-bold"><i class="fas fa-clock mr-1.5"></i> Jam Layanan Sekolah</div>
+            <p id="kontak-jam" class="text-white/90">Senin – Sabtu: 07.30 – 14.00 WIB</p>
           </div>
         </div>
       </div>
@@ -487,21 +488,21 @@
         <form onsubmit="kirimPesanPPDB(event)" class="space-y-3">
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Nama Calon Siswa / Wali</label>
-            <input type="text" id="ppdb-nama" required placeholder="Masukkan nama lengkap" class="w-full px-3.5 py-2 border rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-600">
+            <input type="text" id="ppdb-nama" required placeholder="Masukkan nama lengkap" class="w-full px-3.5 py-2 border rounded-xl text-sm outline-none focus:ring-2 focus:ring-slate-400">
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Asal Sekolah (SMP/MTs)</label>
-            <input type="text" id="ppdb-asal" required placeholder="Contoh: SMPN 1 Sinunukan" class="w-full px-3.5 py-2 border rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-600">
+            <input type="text" id="ppdb-asal" required placeholder="Contoh: SMPN 1 Sinunukan" class="w-full px-3.5 py-2 border rounded-xl text-sm outline-none focus:ring-2 focus:ring-slate-400">
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Nomor WhatsApp Aktif</label>
-            <input type="tel" id="ppdb-wa" required placeholder="08xxxxxxxxxx" class="w-full px-3.5 py-2 border rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-600">
+            <input type="tel" id="ppdb-wa" required placeholder="08xxxxxxxxxx" class="w-full px-3.5 py-2 border rounded-xl text-sm outline-none focus:ring-2 focus:ring-slate-400">
           </div>
-          <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold py-2.5 rounded-xl text-sm shadow transition">
+          <button type="submit" style="background-color: var(--tema-utama);" class="w-full hover:opacity-95 text-white font-extrabold py-2.5 rounded-xl text-sm shadow transition">
             <i class="fas fa-paper-plane mr-1.5"></i> Kirim Data Pendaftaran Awal
           </button>
         </form>
-        <div id="ppdb-feedback" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-semibold"></div>
+        <div id="ppdb-feedback" class="hidden p-3 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 text-xs font-semibold"></div>
       </div>
     </div>
   </section>
@@ -525,7 +526,7 @@
     </div>
   </footer>
 
-  <!-- MODAL ADMIN WEB LOGIN (PENGATURAN WEB UTAMA, GURU & SLIDESHOW) -->
+  <!-- MODAL ADMIN WEB LOGIN -->
   <div id="modal-admin-slideshow" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white text-slate-800 rounded-3xl max-w-4xl w-full p-6 shadow-2xl border space-y-5 my-auto max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b pb-3.5">
@@ -559,6 +560,7 @@
             <button type="button" onclick="setTabAdminWeb('KONTEN')" id="tab-adm-konten" class="px-3 py-1 rounded-lg font-extrabold bg-emerald-700 text-white">1. Profil, Hero &amp; Link</button>
             <button type="button" onclick="setTabAdminWeb('GTK')" id="tab-adm-gtk" class="px-3 py-1 rounded-lg font-extrabold bg-white text-slate-700 border">2. Daftar Guru</button>
             <button type="button" onclick="setTabAdminWeb('SLIDE')" id="tab-adm-slide" class="px-3 py-1 rounded-lg font-extrabold bg-white text-slate-700 border">3. Slideshow Foto/Video</button>
+            <button type="button" onclick="setTabAdminWeb('TEMA')" id="tab-adm-tema" class="px-3 py-1 rounded-lg font-extrabold bg-white text-slate-700 border">4. Tema &amp; Background</button>
             <button type="button" onclick="logoutAdminWeb()" class="text-red-600 font-bold hover:underline ml-2">Keluar</button>
           </div>
         </div>
@@ -586,7 +588,7 @@
               <input type="text" id="cfg-hero-title" class="w-full px-3 py-2 border rounded-xl text-xs">
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Frasa Sorotan Kuning (Hero)</label>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Frasa Sorotan Warna (Hero)</label>
               <input type="text" id="cfg-hero-highlight" class="w-full px-3 py-2 border rounded-xl text-xs">
             </div>
           </div>
@@ -647,7 +649,7 @@
           </button>
         </div>
 
-        <!-- TAB 2: KELOLA DAFTAR PIMPINAN & DEWAN GURU (TAMBAH, EDIT & HAPUS) -->
+        <!-- TAB 2: KELOLA DAFTAR PIMPINAN & DEWAN GURU -->
         <div id="panel-adm-gtk" class="hidden space-y-4">
           <div class="grid sm:grid-cols-3 gap-3">
             <input type="text" id="adm-gtk-nama" placeholder="Nama Guru / Pimpinan" class="px-3 py-2 border rounded-xl text-xs">
@@ -659,7 +661,7 @@
           <div id="adm-daftar-gtk" class="space-y-2 max-h-60 overflow-y-auto"></div>
         </div>
 
-        <!-- TAB 3: KELOLA SLIDESHOW FOTO / VIDEO KEGIATAN (UPLOAD & URL) -->
+        <!-- TAB 3: KELOLA SLIDESHOW FOTO / VIDEO KEGIATAN -->
         <div id="panel-adm-slide" class="hidden space-y-4">
           <div class="border rounded-2xl p-4 space-y-3 bg-slate-50/70">
             <h4 class="font-extrabold text-xs uppercase tracking-wider text-slate-700">Tambah / Simpan Item Slideshow Kegiatan</h4>
@@ -688,6 +690,67 @@
           </div>
           <div class="space-y-2 max-h-60 overflow-y-auto" id="admin-daftar-slide"></div>
         </div>
+
+        <!-- TAB 4: PILIHAN WARNA WEBSITE (MODERN, KLASIK, DLL) & BACKGROUND KHUSUS -->
+        <div id="panel-adm-tema" class="hidden space-y-4">
+          <div class="border rounded-2xl p-4 bg-slate-50 space-y-3">
+            <h4 class="font-extrabold text-xs uppercase tracking-wider text-slate-700">Pilihan Gaya &amp; Warna Website</h4>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Preset Gaya Website</label>
+                <select id="cfg-tema-preset" onchange="terapkanPresetWarnaKeForm()" class="w-full px-3 py-2 border rounded-xl text-xs font-extrabold bg-white">
+                  <option value="modern">Modern — Emerald &amp; Gold</option>
+                  <option value="klasik">Klasik — Navy &amp; Warm Gold</option>
+                  <option value="elegan">Elegan — Slate &amp; Teal</option>
+                  <option value="maroon">Tegas — Maroon &amp; Amber</option>
+                  <option value="kustom">Kustom Bebas (Pilih Warna Sendiri)</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Warna Utama</label>
+                  <input type="color" id="cfg-warna-utama" value="#065f46" onchange="tandaiKustomWarna()" class="w-full h-9 rounded-lg border cursor-pointer">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Warna Gelap</label>
+                  <input type="color" id="cfg-warna-gelap" value="#022c22" onchange="tandaiKustomWarna()" class="w-full h-9 rounded-lg border cursor-pointer">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Warna Aksen</label>
+                  <input type="color" id="cfg-warna-aksen" value="#fbbf24" onchange="tandaiKustomWarna()" class="w-full h-9 rounded-lg border cursor-pointer">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="border rounded-2xl p-4 bg-slate-50 space-y-3">
+            <h4 class="font-extrabold text-xs uppercase tracking-wider text-slate-700">Background Khusus Bagian Beranda (Hero)</h4>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Mode Background Khusus</label>
+                <select id="cfg-bg-mode" class="w-full px-3 py-2 border rounded-xl text-xs font-extrabold bg-white">
+                  <option value="gradasi">Polos Gradasi Tema (Tanpa Gambar)</option>
+                  <option value="gambar">Gambar Khusus (Upload / URL Foto)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Upload Gambar Background Khusus</label>
+                <input type="file" id="bg-file-input" accept="image/*" onchange="prosesUploadBgKhusus(this)" class="block w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-extrabold file:bg-emerald-50 file:text-emerald-800">
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">URL Gambar Background Khusus (Kosongkan jika pakai gradasi)</label>
+              <input type="text" id="cfg-bg-url" placeholder="https://... atau hasil upload" class="w-full px-3 py-2 border rounded-xl text-xs bg-white">
+            </div>
+            <div id="bg-upload-status" class="text-[11px] font-semibold text-slate-500">
+              Jika mode "Polos Gradasi Tema" dipilih, tidak akan ada gambar yang berisiko gagal dimuat.
+            </div>
+          </div>
+
+          <button type="button" onclick="simpanTemaDanBackground()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-2.5 rounded-xl text-xs font-extrabold">
+            <i class="fas fa-paint-brush mr-1"></i> Terapkan &amp; Simpan Tema dan Background
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -696,6 +759,13 @@
     const SUPABASE_URL = 'https://mtovmaxaccfoetqoeitp.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_3hfrPtczCsCiRMaFt_IlBg_Qfdnkf0P';
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const PRESET_WARNA = {
+      modern: { utama: '#065f46', gelap: '#022c22', aksen: '#fbbf24' },
+      klasik: { utama: '#1e3a8a', gelap: '#0f172a', aksen: '#f59e0b' },
+      elegan: { utama: '#0f766e', gelap: '#1e293b', aksen: '#38bdf8' },
+      maroon: { utama: '#881337', gelap: '#4c0519', aksen: '#fbbf24' }
+    };
 
     const WEB_CONFIG_DEFAULT = {
       namaSekolah: 'SMKS MUHAMMADIYAH 15 SINUNUKAN',
@@ -715,6 +785,12 @@
       visi: 'Terwujudnya tamatan yang berakhlak mulia, kompeten dalam bidang keuangan dan teknologi digital, mandiri, serta berdaya saing di dunia kerja maupun wirausaha.',
       alamat: 'Jl. Pendidikan Sinunukan, Kec. Sinunukan, Kab. Mandailing Natal, Sumatera Utara',
       jamLayanan: 'Senin – Sabtu: 07.30 – 14.00 WIB',
+      temaPreset: 'modern',
+      warnaUtama: '#065f46',
+      warnaGelap: '#022c22',
+      warnaAksen: '#fbbf24',
+      bgMode: 'gradasi',
+      bgUrl: '',
       gtk: [
         { nama: 'Kuntarsih, S.Pd.', jabatan: 'Kepala Sekolah & Guru Matematika, Koding, Informatika' },
         { nama: 'Kasmir, S.Pd., Gr.', jabatan: 'Guru Bahasa Inggris & Koordinator Sistem Digital / CBT' },
@@ -761,6 +837,89 @@
       document.getElementById('mobile-menu').classList.toggle('hidden');
     }
 
+    function terapkanTemaDanBgKeHalaman() {
+      const root = document.documentElement;
+      root.style.setProperty('--tema-utama', webConfig.warnaUtama || '#065f46');
+      root.style.setProperty('--tema-gelap', webConfig.warnaGelap || '#022c22');
+      root.style.setProperty('--tema-aksen', webConfig.warnaAksen || '#fbbf24');
+
+      const bgLayer = document.getElementById('hero-bg-layer');
+      if (bgLayer) {
+        if (webConfig.bgMode === 'gambar' && webConfig.bgUrl) {
+          bgLayer.innerHTML = `<img src="${webConfig.bgUrl}" alt="Background Khusus" class="w-full h-full object-cover opacity-70" onerror="this.remove()">`;
+        } else {
+          bgLayer.innerHTML = `<div class="w-full h-full opacity-15 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:22px_22px]"></div>`;
+        }
+      }
+    }
+
+    function terapkanPresetWarnaKeForm() {
+      const preset = document.getElementById('cfg-tema-preset').value;
+      if (PRESET_WARNA[preset]) {
+        document.getElementById('cfg-warna-utama').value = PRESET_WARNA[preset].utama;
+        document.getElementById('cfg-warna-gelap').value = PRESET_WARNA[preset].gelap;
+        document.getElementById('cfg-warna-aksen').value = PRESET_WARNA[preset].aksen;
+      }
+    }
+
+    function tandaiKustomWarna() {
+      const sel = document.getElementById('cfg-tema-preset');
+      if (sel) sel.value = 'kustom';
+    }
+
+    async function prosesUploadBgKhusus(inputEl) {
+      const file = inputEl?.files?.[0];
+      const statusEl = document.getElementById('bg-upload-status');
+      const urlInput = document.getElementById('cfg-bg-url');
+      const modeSelect = document.getElementById('cfg-bg-mode');
+      if (!file) return;
+
+      if (modeSelect) modeSelect.value = 'gambar';
+      if (statusEl) statusEl.innerText = `Mengunggah background ${file.name}...`;
+
+      const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+      const pathFile = `background/${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
+
+      try {
+        const { error } = await db.storage.from('media-sekolah').upload(pathFile, file, { cacheControl: '3600', upsert: false });
+        if (error) throw error;
+        const { data: pub } = db.storage.from('media-sekolah').getPublicUrl(pathFile);
+        if (pub?.publicUrl && urlInput) {
+          urlInput.value = pub.publicUrl;
+          if (statusEl) statusEl.innerHTML = `<span class="text-emerald-700 font-bold"><i class="fas fa-check-circle mr-1"></i> Background terunggah. Klik "Terapkan & Simpan Tema dan Background".</span>`;
+          return;
+        }
+      } catch (e) {
+        if (file.size <= 1500000) {
+          const reader = new FileReader();
+          reader.onload = () => {
+            if (urlInput) urlInput.value = reader.result;
+            if (statusEl) statusEl.innerHTML = `<span class="text-amber-700 font-bold">Background lokal siap diterapkan.</span>`;
+          };
+          reader.readAsDataURL(file);
+          return;
+        }
+        if (statusEl) statusEl.innerHTML = `<span class="text-red-600 font-bold">Gagal upload: pastikan bucket "media-sekolah" tersedia atau masukkan URL gambar.</span>`;
+      }
+    }
+
+    async function simpanTemaDanBackground() {
+      webConfig.temaPreset = document.getElementById('cfg-tema-preset').value || 'modern';
+      webConfig.warnaUtama = document.getElementById('cfg-warna-utama').value || '#065f46';
+      webConfig.warnaGelap = document.getElementById('cfg-warna-gelap').value || '#022c22';
+      webConfig.warnaAksen = document.getElementById('cfg-warna-aksen').value || '#fbbf24';
+      webConfig.bgMode = document.getElementById('cfg-bg-mode').value || 'gradasi';
+      webConfig.bgUrl = document.getElementById('cfg-bg-url').value.trim();
+
+      localStorage.setItem('smkm15_web_config', JSON.stringify(webConfig));
+      try {
+        await db.from('web_pengaturan').upsert([{ id: 'UTAMA', data_json: webConfig, diperbarui_pada: new Date().toISOString() }]);
+      } catch (e) {}
+
+      terapkanTemaDanBgKeHalaman();
+      alert('Tema warna dan background khusus berhasil diterapkan!');
+    }
+
     function terapkanPengaturanWebKeHalaman() {
       document.title = `${webConfig.namaSekolah} — Sekolah Pusat Keunggulan Vokasi`;
       if (document.getElementById('top-npsn')) document.getElementById('top-npsn').innerText = webConfig.npsn;
@@ -769,7 +928,7 @@
       if (document.getElementById('nav-tagline')) document.getElementById('nav-tagline').innerText = webConfig.tagline;
       if (document.getElementById('hero-badge')) document.getElementById('hero-badge').innerHTML = `<i class="fas fa-award"></i> Sekolah Menengah Kejuruan Swasta • NPSN ${webConfig.npsn}`;
       if (document.getElementById('hero-title')) {
-        document.getElementById('hero-title').innerHTML = `${webConfig.heroTitlePrefix} <span class="text-amber-400">${webConfig.heroHighlight}</span> ${webConfig.heroTitleSuffix}`;
+        document.getElementById('hero-title').innerHTML = `${webConfig.heroTitlePrefix} <span style="color: var(--tema-aksen);">${webConfig.heroHighlight}</span> ${webConfig.heroTitleSuffix}`;
       }
       if (document.getElementById('hero-desc')) document.getElementById('hero-desc').innerText = webConfig.heroDesc;
       if (document.getElementById('kepsek-nama')) document.getElementById('kepsek-nama').innerText = webConfig.kepsekNama;
@@ -791,6 +950,7 @@
       if (document.getElementById('quick-link-kelulusan') && webConfig.linkKelulusan) document.getElementById('quick-link-kelulusan').setAttribute('href', webConfig.linkKelulusan);
       if (document.getElementById('card-link-kelulusan') && webConfig.linkKelulusan) document.getElementById('card-link-kelulusan').setAttribute('href', webConfig.linkKelulusan);
 
+      terapkanTemaDanBgKeHalaman();
       renderDaftarGTK();
     }
 
@@ -827,6 +987,14 @@
       document.getElementById('cfg-kepsek-quote').value = webConfig.kepsekQuote || '';
       document.getElementById('cfg-visi').value = webConfig.visi || '';
       document.getElementById('cfg-alamat').value = webConfig.alamat || '';
+
+      document.getElementById('cfg-tema-preset').value = webConfig.temaPreset || 'modern';
+      document.getElementById('cfg-warna-utama').value = webConfig.warnaUtama || '#065f46';
+      document.getElementById('cfg-warna-gelap').value = webConfig.warnaGelap || '#022c22';
+      document.getElementById('cfg-warna-aksen').value = webConfig.warnaAksen || '#fbbf24';
+      document.getElementById('cfg-bg-mode').value = webConfig.bgMode || 'gradasi';
+      document.getElementById('cfg-bg-url').value = webConfig.bgUrl || '';
+
       renderDaftarAdminGTK();
     }
 
@@ -923,10 +1091,14 @@
       document.getElementById('panel-adm-konten').classList.toggle('hidden', tab !== 'KONTEN');
       document.getElementById('panel-adm-gtk').classList.toggle('hidden', tab !== 'GTK');
       document.getElementById('panel-adm-slide').classList.toggle('hidden', tab !== 'SLIDE');
+      document.getElementById('panel-adm-tema').classList.toggle('hidden', tab !== 'TEMA');
 
-      document.getElementById('tab-adm-konten').className = tab === 'KONTEN' ? 'px-3 py-1 rounded-lg font-extrabold bg-emerald-700 text-white' : 'px-3 py-1 rounded-lg font-extrabold bg-white text-slate-700 border';
-      document.getElementById('tab-adm-gtk').className = tab === 'GTK' ? 'px-3 py-1 rounded-lg font-extrabold bg-emerald-700 text-white' : 'px-3 py-1 rounded-lg font-extrabold bg-white text-slate-700 border';
-      document.getElementById('tab-adm-slide').className = tab === 'SLIDE' ? 'px-3 py-1 rounded-lg font-extrabold bg-emerald-700 text-white' : 'px-3 py-1 rounded-lg font-extrabold bg-white text-slate-700 border';
+      const aktifClass = 'px-3 py-1 rounded-lg font-extrabold bg-emerald-700 text-white';
+      const biasaClass = 'px-3 py-1 rounded-lg font-extrabold bg-white text-slate-700 border';
+      document.getElementById('tab-adm-konten').className = tab === 'KONTEN' ? aktifClass : biasaClass;
+      document.getElementById('tab-adm-gtk').className = tab === 'GTK' ? aktifClass : biasaClass;
+      document.getElementById('tab-adm-slide').className = tab === 'SLIDE' ? aktifClass : biasaClass;
+      document.getElementById('tab-adm-tema').className = tab === 'TEMA' ? aktifClass : biasaClass;
     }
 
     async function prosesUploadMediaSlide(inputEl) {
@@ -945,10 +1117,7 @@
       const pathFile = `slideshow/${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
 
       try {
-        const { error } = await db.storage.from('media-sekolah').upload(pathFile, file, {
-          cacheControl: '3600',
-          upsert: false
-        });
+        const { error } = await db.storage.from('media-sekolah').upload(pathFile, file, { cacheControl: '3600', upsert: false });
         if (error) throw error;
 
         const { data: pub } = db.storage.from('media-sekolah').getPublicUrl(pathFile);
@@ -984,7 +1153,7 @@
         return;
       }
       dotsEl.innerHTML = aktifList.map((_, i) => `
-        <button type="button" onclick="tampilkanSlide(${i})" aria-label="Slide ${i + 1}" class="h-1.5 rounded-full transition-all ${i === aktifIdx ? 'w-4 bg-amber-400' : 'w-1.5 bg-white/40 hover:bg-white/70'}"></button>
+        <button type="button" onclick="tampilkanSlide(${i})" aria-label="Slide ${i + 1}" class="h-1.5 rounded-full transition-all ${i === aktifIdx ? 'w-4 bg-white' : 'w-1.5 bg-white/40 hover:bg-white/70'}"></button>
       `).join('');
     }
 
@@ -993,7 +1162,7 @@
       if (!layer) return;
 
       if (!item || !item.url_media) {
-        layer.innerHTML = '<div class="w-full h-full flex items-center justify-center text-xs text-emerald-200">Belum ada media slideshow aktif</div>';
+        layer.innerHTML = '<div class="w-full h-full flex items-center justify-center text-xs text-white/80">Belum ada media slideshow aktif</div>';
         renderDotsSlide([], 0);
         return;
       }
@@ -1006,7 +1175,7 @@
           layer.innerHTML = `<video class="w-full h-full object-cover" src="${item.url_media}" autoplay muted loop playsinline controls></video>`;
         }
       } else {
-        layer.innerHTML = `<img src="${item.url_media}" alt="${item.judul_kegiatan || 'Kegiatan Sekolah'}" class="w-full h-full object-cover transition-all duration-500" onerror="this.style.display='none'">`;
+        layer.innerHTML = `<img src="${item.url_media}" alt="${item.judul_kegiatan || 'Kegiatan Sekolah'}" class="w-full h-full object-cover transition-all duration-500" onerror="this.remove()">`;
       }
 
       const badge = document.getElementById('slide-badge-tipe');
@@ -1208,7 +1377,7 @@
       const list = webConfig.gtk || [];
       grid.innerHTML = list.map(g => `
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center gap-3.5">
-          <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center font-extrabold text-sm shrink-0">
+          <div style="color: var(--tema-utama);" class="w-11 h-11 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center font-extrabold text-sm shrink-0">
             ${g.nama.charAt(0)}
           </div>
           <div class="min-w-0">
