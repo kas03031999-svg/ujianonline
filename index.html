@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SMKS Muhammadiyah 15 Sinunukan — Sekolah Pusat Keunggulan Vokasi</title>
+  <title id="page-title">SMKS Muhammadiyah 15 Sinunukan — Sekolah Pusat Keunggulan Vokasi</title>
   <meta name="description" content="Website Resmi SMKS Muhammadiyah 15 Sinunukan (NPSN: 69753199), Mandailing Natal, Sumatera Utara. Kompetensi Keahlian Akuntansi dan Keuangan Lembaga (AKL)." />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
@@ -18,8 +19,8 @@
   <div class="bg-emerald-950 text-emerald-100 text-xs py-2 px-4 border-b border-emerald-900">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex flex-wrap items-center gap-4">
-        <span><i class="fas fa-id-card text-amber-400 mr-1.5"></i>NPSN: <strong>69753199</strong></span>
-        <span class="hidden sm:inline"><i class="fas fa-map-marker-alt text-amber-400 mr-1.5"></i>Sinunukan, Mandailing Natal, Sumut</span>
+        <span><i class="fas fa-id-card text-amber-400 mr-1.5"></i>NPSN: <strong id="top-npsn">69753199</strong></span>
+        <span class="hidden sm:inline"><i class="fas fa-map-marker-alt text-amber-400 mr-1.5"></i><span id="top-lokasi">Sinunukan, Mandailing Natal, Sumut</span></span>
       </div>
 
       <div class="flex flex-wrap items-center gap-2 sm:gap-3">
@@ -44,10 +45,10 @@
           <i class="fas fa-school"></i>
         </div>
         <div>
-          <div class="text-sm sm:text-base font-extrabold text-emerald-950 leading-tight tracking-tight">
+          <div id="nav-nama-sekolah" class="text-sm sm:text-base font-extrabold text-emerald-950 leading-tight tracking-tight">
             SMKS MUHAMMADIYAH 15 SINUNUKAN
           </div>
-          <div class="text-[11px] font-semibold text-emerald-700">
+          <div id="nav-tagline" class="text-[11px] font-semibold text-emerald-700">
             Unggul • Islami • Siap Kerja &amp; Wirausaha
           </div>
         </div>
@@ -65,7 +66,7 @@
 
       <!-- TOMBOL PORTAL CBT -->
       <div class="flex items-center gap-2">
-        <a href="cbt.html" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shadow-md hover:shadow-lg transition flex items-center gap-2">
+        <a id="nav-btn-cbt" href="cbt.html" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shadow-md hover:shadow-lg transition flex items-center gap-2">
           <i class="fas fa-laptop-code text-amber-300"></i>
           <span>Portal CBT</span>
         </a>
@@ -86,42 +87,66 @@
     </div>
   </header>
 
-  <!-- HERO SECTION -->
+  <!-- HERO SECTION DENGAN SLIDESHOW FOTO & VIDEO DI BELAKANG AREA KIRI -->
   <section id="beranda" class="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white">
-    <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]"></div>
+    <div id="hero-slideshow-layer" class="absolute inset-0 z-0 pointer-events-none"></div>
+    <div class="absolute inset-0 z-[1] bg-gradient-to-r from-emerald-950/90 via-emerald-950/75 to-teal-950/80 pointer-events-none"></div>
+
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-7 space-y-6">
-        <span class="inline-flex items-center gap-2 bg-emerald-800/80 border border-emerald-600/70 text-amber-300 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full">
+        <span id="hero-badge" class="inline-flex items-center gap-2 bg-emerald-800/85 border border-emerald-500/60 text-amber-300 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full">
           <i class="fas fa-award"></i> Sekolah Menengah Kejuruan Swasta • NPSN 69753199
         </span>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+
+        <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight drop-shadow">
           Mencetak Generasi Vokasi <span class="text-amber-400">Kompeten, Berakhlak Islami,</span> &amp; Melek Teknologi
         </h1>
-        <p class="text-sm sm:text-base text-emerald-100 leading-relaxed max-w-2xl">
-          Selamat datang di portal resmi <strong>SMKS Muhammadiyah 15 Sinunukan</strong>. Kami menghadirkan pendidikan kejuruan berbasis praktik industri, ekosistem pembelajaran digital, serta sistem evaluasi Computer-Based Test (CBT) terintegrasi.
+
+        <p id="hero-desc" class="text-sm sm:text-base text-emerald-100 leading-relaxed max-w-2xl drop-shadow">
+          Selamat datang di portal resmi SMKS Muhammadiyah 15 Sinunukan. Kami menghadirkan pendidikan kejuruan berbasis praktik industri, ekosistem pembelajaran digital, serta sistem evaluasi Computer-Based Test (CBT) terintegrasi.
         </p>
-        <div class="flex flex-wrap gap-3 pt-2">
-          <a href="cbt.html" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold px-6 py-3.5 rounded-xl shadow-lg transition text-sm flex items-center gap-2">
+
+        <!-- CAPTION SLIDESHOW KEGIATAN + KONTROL SLIDE -->
+        <div class="bg-emerald-950/75 border border-emerald-700/70 backdrop-blur-xs rounded-2xl p-3.5 max-w-xl flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span id="slide-badge-tipe" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-400 text-emerald-950">FOTO</span>
+              <span id="slide-judul" class="text-xs font-extrabold text-white truncate">Kegiatan Sekolah</span>
+            </div>
+            <p id="slide-ket" class="text-[11px] text-emerald-200 truncate mt-0.5">Dokumentasi kegiatan SMKS Muhammadiyah 15 Sinunukan</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="gantiSlide(-1)" aria-label="Slide sebelumnya" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xs transition">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button type="button" onclick="gantiSlide(1)" aria-label="Slide berikutnya" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xs transition">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a id="hero-cta-cbt" href="cbt.html" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold px-6 py-3.5 rounded-xl shadow-lg transition text-sm flex items-center gap-2">
             <i class="fas fa-play-circle"></i> Masuk Ujian Online (CBT)
           </a>
-          <a href="#layanan" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold px-6 py-3.5 rounded-xl transition text-sm flex items-center gap-2">
+          <a href="#layanan" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold px-6 py-3.5 rounded-xl transition text-sm flex items-center gap-2">
             <i class="fas fa-grid-2"></i> Layanan Akademik Digital
           </a>
         </div>
 
         <!-- STATISTIK SINGKAT -->
-        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-emerald-800/80 max-w-lg">
+        <div class="grid grid-cols-3 gap-4 pt-5 border-t border-emerald-800/80 max-w-lg">
           <div>
-            <div class="text-2xl font-extrabold text-amber-400">AKL</div>
-            <div class="text-xs text-emerald-200">Kompetensi Keahlian</div>
+            <div id="stat-1-val" class="text-2xl font-extrabold text-amber-400">AKL</div>
+            <div id="stat-1-lbl" class="text-xs text-emerald-200">Kompetensi Keahlian</div>
           </div>
           <div>
-            <div class="text-2xl font-extrabold text-amber-400">100%</div>
-            <div class="text-xs text-emerald-200">Ujian Berbasis CBT</div>
+            <div id="stat-2-val" class="text-2xl font-extrabold text-amber-400">100%</div>
+            <div id="stat-2-lbl" class="text-xs text-emerald-200">Ujian Berbasis CBT</div>
           </div>
           <div>
-            <div class="text-2xl font-extrabold text-amber-400">PKL</div>
-            <div class="text-xs text-emerald-200">Mitra Dunia Usaha</div>
+            <div id="stat-3-val" class="text-2xl font-extrabold text-amber-400">PKL</div>
+            <div id="stat-3-lbl" class="text-xs text-emerald-200">Mitra Dunia Usaha</div>
           </div>
         </div>
       </div>
@@ -146,7 +171,7 @@
             <div class="flex items-center justify-between gap-2 border-b border-emerald-200/70 pb-2">
               <div>
                 <div id="hero-date" class="text-[11px] font-bold text-emerald-900">Memuat tanggal...</div>
-                <div class="text-[10px] text-emerald-700 font-semibold"><i class="fas fa-map-marker-alt mr-1"></i>Sinunukan, Mandailing Natal</div>
+                <div id="widget-lokasi" class="text-[10px] text-emerald-700 font-semibold"><i class="fas fa-map-marker-alt mr-1"></i>Sinunukan, Mandailing Natal</div>
               </div>
               <div id="hero-clock" class="font-mono text-sm font-extrabold text-emerald-950 bg-white px-2.5 py-1 rounded-lg border border-emerald-200 shadow-xs">
                 --:--:--
@@ -178,7 +203,7 @@
           </div>
 
           <div class="space-y-2.5">
-            <a href="cbt.html" class="group flex items-center justify-between p-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-700 border border-emerald-200 transition">
+            <a id="quick-link-cbt" href="cbt.html" class="group flex items-center justify-between p-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-700 border border-emerald-200 transition">
               <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-emerald-700 group-hover:bg-white text-white group-hover:text-emerald-800 flex items-center justify-center font-bold transition">
                   <i class="fas fa-desktop"></i>
@@ -191,7 +216,7 @@
               <i class="fas fa-arrow-right text-emerald-700 group-hover:text-white"></i>
             </a>
 
-            <a href="kelulusan.html" class="group flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 hover:bg-slate-800 border border-slate-200 transition">
+            <a id="quick-link-kelulusan" href="kelulusan.html" class="group flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 hover:bg-slate-800 border border-slate-200 transition">
               <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold">
                   <i class="fas fa-graduation-cap"></i>
@@ -233,16 +258,16 @@
             </div>
             <div>
               <span class="text-[11px] uppercase tracking-wider font-bold text-amber-300">Kepala Sekolah</span>
-              <h3 class="text-lg font-extrabold">Kuntarsih, S.Pd.</h3>
-              <p class="text-xs text-emerald-200">SMKS Muhammadiyah 15 Sinunukan</p>
+              <h3 id="kepsek-nama" class="text-lg font-extrabold">Kuntarsih, S.Pd.</h3>
+              <p id="kepsek-sekolah" class="text-xs text-emerald-200">SMKS Muhammadiyah 15 Sinunukan</p>
             </div>
           </div>
-          <blockquote class="text-sm text-emerald-50 italic leading-relaxed border-l-4 border-amber-400 pl-4">
+          <blockquote id="kepsek-quote" class="text-sm text-emerald-50 italic leading-relaxed border-l-4 border-amber-400 pl-4">
             "Kami berkomitmen menghadirkan layanan pendidikan vokasi yang adaptif terhadap perkembangan teknologi digital tanpa meninggalkan nilai-nilai keislaman dan karakter disiplin bagi setiap peserta didik di Sinunukan."
           </blockquote>
           <div class="pt-2 text-xs text-emerald-200 flex items-center justify-between border-t border-emerald-700/70">
-            <span>NPSN: 69753199</span>
-            <span>Mandailing Natal • Sumatera Utara</span>
+            <span id="kepsek-npsn">NPSN: 69753199</span>
+            <span id="kepsek-daerah">Mandailing Natal • Sumatera Utara</span>
           </div>
         </div>
       </div>
@@ -254,19 +279,19 @@
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
           Visi, Misi &amp; Komitmen Mutu Pendidikan
         </h2>
-        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-          <strong>SMKS Muhammadiyah 15 Sinunukan</strong> merupakan amal usaha Muhammadiyah di bidang pendidikan kejuruan yang berlokasi di Kecamatan Sinunukan, Kabupaten Mandailing Natal, Sumatera Utara. Sekolah memadukan kurikulum nasional, praktik administrasi keuangan modern, serta literasi digital.
+        <p id="profil-tentang" class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          SMKS Muhammadiyah 15 Sinunukan merupakan amal usaha Muhammadiyah di bidang pendidikan kejuruan yang berlokasi di Kecamatan Sinunukan, Kabupaten Mandailing Natal, Sumatera Utara. Sekolah memadukan kurikulum nasional, praktik administrasi keuangan modern, serta literasi digital.
         </p>
         <div class="grid sm:grid-cols-2 gap-4 pt-2">
           <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
             <div class="font-extrabold text-sm text-emerald-800"><i class="fas fa-bullseye mr-1.5 text-emerald-600"></i> Visi Sekolah</div>
-            <p class="text-xs text-slate-600 leading-relaxed">
+            <p id="profil-visi" class="text-xs text-slate-600 leading-relaxed">
               Terwujudnya tamatan yang berakhlak mulia, kompeten dalam bidang keuangan dan teknologi digital, mandiri, serta berdaya saing di dunia kerja maupun wirausaha.
             </p>
           </div>
           <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
             <div class="font-extrabold text-sm text-emerald-800"><i class="fas fa-check-circle mr-1.5 text-emerald-600"></i> Misi Utama</div>
-            <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside">
+            <ul id="profil-misi-list" class="text-xs text-slate-600 space-y-1 list-disc list-inside">
               <li>Menanamkan nilai Al-Islam dan Kemuhammadiyahan.</li>
               <li>Menyelenggarakan pembelajaran &amp; CBT berbasis digital.</li>
               <li>Memperkuat kemitraan PKL dengan instansi lokal.</li>
@@ -284,10 +309,10 @@
         <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
           Program Keahlian
         </span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+        <h2 id="jurusan-judul" class="text-2xl sm:text-3xl font-extrabold text-slate-900">
           Akuntansi dan Keuangan Lembaga (AKL)
         </h2>
-        <p class="text-sm text-slate-600">
+        <p id="jurusan-desc" class="text-sm text-slate-600">
           Membekali siswa kelas X, XI, dan XII dengan keahlian pengelolaan siklus akuntansi perusahaan, lembaga keuangan, perpajakan, hingga aplikasi komputer akuntansi.
         </p>
       </div>
@@ -298,7 +323,7 @@
             <i class="fas fa-calculator"></i>
           </div>
           <h3 class="font-extrabold text-base text-slate-900">Akuntansi Dasar &amp; Keuangan</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">
+          <p id="jurusan-pilar-1" class="text-xs text-slate-600 leading-relaxed">
             Penyusunan jurnal umum, buku besar, neraca lajur, laporan laba rugi, arus kas, serta administrasi kas bank sesuai standar akuntansi berlaku.
           </p>
         </div>
@@ -308,7 +333,7 @@
             <i class="fas fa-laptop-file"></i>
           </div>
           <h3 class="font-extrabold text-base text-slate-900">Komputerisasi &amp; Koding</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">
+          <p id="jurusan-pilar-2" class="text-xs text-slate-600 leading-relaxed">
             Penguasaan pengolah angka (spreadsheet), aplikasi akuntansi digital, informatika, serta dasar pemrograman untuk mendukung efisiensi administrasi modern.
           </p>
         </div>
@@ -318,8 +343,8 @@
             <i class="fas fa-handshake"></i>
           </div>
           <h3 class="font-extrabold text-base text-slate-900">Praktik Kerja Lapangan (PKL)</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            Pengalaman kerja langsung bagi siswa di instansi mitra strategis seperti <strong>Kantor Pos Cabang Sinunukan</strong>, <strong>KUD Cahaya Sinunukan</strong>, dan unit usaha lainnya.
+          <p id="jurusan-pilar-3" class="text-xs text-slate-600 leading-relaxed">
+            Pengalaman kerja langsung bagi siswa di instansi mitra strategis seperti Kantor Pos Cabang Sinunukan, KUD Cahaya Sinunukan, dan unit usaha lainnya.
           </p>
         </div>
       </div>
@@ -341,13 +366,12 @@
             Seluruh layanan ujian, pembelajaran jarak jauh, hingga administrasi kelulusan terintegrasi dalam satu pintu untuk memudahkan siswa, guru, dan orang tua.
           </p>
         </div>
-        <a href="cbt.html" class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow self-start">
+        <a id="layanan-btn-cbt" href="cbt.html" class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow self-start">
           <i class="fas fa-external-link-alt"></i> Buka Aplikasi CBT
         </a>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <!-- 1. PORTAL CBT -->
         <div class="rounded-2xl border-2 border-emerald-600 bg-emerald-50/40 p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
             <span class="inline-block text-[10px] font-extrabold uppercase bg-emerald-700 text-white px-2.5 py-0.5 rounded-full">Utama</span>
@@ -356,12 +380,11 @@
               Pelaksanaan PTS, PAS, dan ujian sekolah berbasis komputer/HP dengan login NISN, token ujian, serta pengawasan real-time.
             </p>
           </div>
-          <a href="cbt.html" class="w-full text-center bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-2.5 rounded-xl transition">
+          <a id="card-link-cbt" href="cbt.html" class="w-full text-center bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-2.5 rounded-xl transition">
             Buka Portal CBT &rarr;
           </a>
         </div>
 
-        <!-- 2. PORTAL PJJ & MODUL -->
         <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
             <span class="inline-block text-[10px] font-extrabold uppercase bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full">Pembelajaran</span>
@@ -370,12 +393,11 @@
               Akses materi interaktif mata pelajaran, presensi daring siswa, dan evaluasi mandiri terintegrasi.
             </p>
           </div>
-          <a href="pjj.html" class="w-full text-center bg-white hover:bg-blue-600 border border-slate-300 hover:border-blue-600 text-slate-800 hover:text-white text-xs font-bold py-2.5 rounded-xl transition">
+          <a id="card-link-pjj" href="pjj.html" class="w-full text-center bg-white hover:bg-blue-600 border border-slate-300 hover:border-blue-600 text-slate-800 hover:text-white text-xs font-bold py-2.5 rounded-xl transition">
             Buka Portal PJJ &rarr;
           </a>
         </div>
 
-        <!-- 3. KARTU PELAJAR & UJIAN -->
         <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
             <span class="inline-block text-[10px] font-extrabold uppercase bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-full">Administrasi</span>
@@ -384,12 +406,11 @@
               Penerbitan kartu identitas peserta didik, kartu peserta ujian ber-NISN, dan denah ruang ujian terstandar.
             </p>
           </div>
-          <a href="kartu.html" class="w-full text-center bg-white hover:bg-purple-700 border border-slate-300 hover:border-purple-700 text-slate-800 hover:text-white text-xs font-bold py-2.5 rounded-xl transition">
+          <a id="card-link-kartu" href="kartu.html" class="w-full text-center bg-white hover:bg-purple-700 border border-slate-300 hover:border-purple-700 text-slate-800 hover:text-white text-xs font-bold py-2.5 rounded-xl transition">
             Buka Kartu &amp; Denah &rarr;
           </a>
         </div>
 
-        <!-- 4. PORTAL KELULUSAN & SKL -->
         <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
             <span class="inline-block text-[10px] font-extrabold uppercase bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">Kelulusan</span>
@@ -398,7 +419,7 @@
               Pengumuman kelulusan siswa kelas XII secara daring dilengkapi verifikasi NISN dan unduhan Surat Keterangan Lulus.
             </p>
           </div>
-          <a href="kelulusan.html" class="w-full text-center bg-white hover:bg-amber-500 border border-slate-300 hover:border-amber-500 text-slate-800 hover:text-emerald-950 text-xs font-bold py-2.5 rounded-xl transition">
+          <a id="card-link-kelulusan" href="kelulusan.html" class="w-full text-center bg-white hover:bg-amber-500 border border-slate-300 hover:border-amber-500 text-slate-800 hover:text-emerald-950 text-xs font-bold py-2.5 rounded-xl transition">
             Buka Portal Kelulusan &rarr;
           </a>
         </div>
@@ -441,11 +462,11 @@
         <div class="grid sm:grid-cols-2 gap-4 pt-2 text-xs">
           <div class="bg-emerald-900/70 border border-emerald-800 p-4 rounded-2xl space-y-1">
             <div class="font-bold text-amber-300"><i class="fas fa-map-pin mr-1.5"></i> Alamat Kampus</div>
-            <p class="text-emerald-100">Jl. Pendidikan Sinunukan, Kec. Sinunukan, Kab. Mandailing Natal, Sumatera Utara</p>
+            <p id="kontak-alamat" class="text-emerald-100">Jl. Pendidikan Sinunukan, Kec. Sinunukan, Kab. Mandailing Natal, Sumatera Utara</p>
           </div>
           <div class="bg-emerald-900/70 border border-emerald-800 p-4 rounded-2xl space-y-1">
             <div class="font-bold text-amber-300"><i class="fas fa-clock mr-1.5"></i> Jam Layanan Sekolah</div>
-            <p class="text-emerald-100">Senin – Sabtu: 07.30 – 14.00 WIB</p>
+            <p id="kontak-jam" class="text-emerald-100">Senin – Sabtu: 07.30 – 14.00 WIB</p>
           </div>
         </div>
       </div>
@@ -474,11 +495,11 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
+  <!-- FOOTER + TOMBOL ADMIN WEB LOGIN -->
   <footer class="bg-slate-950 text-slate-400 text-xs py-8 px-4 border-t border-slate-900">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
       <div>
-        <span class="font-bold text-white">SMKS Muhammadiyah 15 Sinunukan</span> • NPSN: 69753199
+        <span id="footer-sekolah" class="font-bold text-white">SMKS Muhammadiyah 15 Sinunukan</span> • <span id="footer-npsn">NPSN: 69753199</span>
       </div>
       <div class="flex flex-wrap items-center gap-4">
         <a href="#beranda" class="hover:text-white">Beranda</a>
@@ -486,31 +507,593 @@
         <a href="pjj.html" class="hover:text-white">Portal PJJ</a>
         <a href="kartu.html" class="hover:text-white">Kartu &amp; Denah</a>
         <a href="kelulusan.html" class="hover:text-white">Kelulusan</a>
+        <button type="button" onclick="bukaModalAdminSlideshow()" class="bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-500/40 px-3 py-1 rounded-lg font-bold transition">
+          <i class="fas fa-user-shield mr-1"></i> Admin Web Login
+        </button>
       </div>
     </div>
   </footer>
 
+  <!-- MODAL ADMIN WEB LOGIN (PENGATURAN WEB UTAMA & SLIDESHOW) -->
+  <div id="modal-admin-slideshow" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white text-slate-800 rounded-3xl max-w-4xl w-full p-6 shadow-2xl border space-y-5 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-3.5">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">Pengaturan Terpadu Web Utama</span>
+          <h3 class="font-extrabold text-lg text-slate-900 mt-1">Admin Web Login — Kelola Seluruh Web &amp; Slideshow</h3>
+        </div>
+        <button type="button" onclick="tutupModalAdminSlideshow()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <!-- FORM LOGIN ADMIN WEB -->
+      <div id="admin-login-box" class="bg-slate-50 border rounded-2xl p-5 space-y-4">
+        <p class="text-xs text-slate-600">Masuk menggunakan akun admin/guru di Supabase (atau sandi default admin: <code class="font-mono font-bold">admin123</code>).</p>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <input type="text" id="adm-web-user" placeholder="Username / Email Admin" class="px-3.5 py-2 border rounded-xl text-xs font-semibold bg-white">
+          <input type="password" id="adm-web-pass" placeholder="Password Admin" class="px-3.5 py-2 border rounded-xl text-xs font-semibold bg-white">
+          <button type="button" onclick="prosesLoginAdminWeb()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold rounded-xl text-xs py-2.5">
+            <i class="fas fa-sign-in-alt mr-1"></i> Login Admin Web
+          </button>
+        </div>
+        <div id="adm-web-login-msg" class="text-xs font-bold text-red-600 hidden"></div>
+      </div>
+
+      <!-- PANEL ADMIN SETELAH LOGIN -->
+      <div id="admin-slideshow-panel" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-50 border border-emerald-200 px-4 py-2.5 rounded-xl text-xs">
+          <span class="font-bold text-emerald-900"><i class="fas fa-check-circle text-emerald-700 mr-1"></i> Terlogin sebagai Admin Web</span>
+          <div class="flex gap-2">
+            <button type="button" onclick="setTabAdminWeb('KONTEN')" id="tab-adm-konten" class="px-3 py-1 rounded-lg font-extrabold bg-emerald-700 text-white">1. Profil, Hero &amp; Link</button>
+            <button type="button" onclick="setTabAdminWeb('GTK')" id="tab-adm-gtk" class="px-3 py-1 rounded-lg font-extrabold bg-white text-slate-700 border">2. Daftar Guru</button>
+            <button type="button" onclick="setTabAdminWeb('SLIDE')" id="tab-adm-slide" class="px-3 py-1 rounded-lg font-extrabold bg-white text-slate-700 border">3. Slideshow Foto/Video</button>
+            <button type="button" onclick="logoutAdminWeb()" class="text-red-600 font-bold hover:underline ml-2">Keluar</button>
+          </div>
+        </div>
+
+        <!-- TAB 1: PENGATURAN KONTEN & LINK WEB UTAMA -->
+        <div id="panel-adm-konten" class="space-y-4">
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Sekolah</label>
+              <input type="text" id="cfg-nama-sekolah" class="w-full px-3 py-2 border rounded-xl text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">NPSN</label>
+              <input type="text" id="cfg-npsn" class="w-full px-3 py-2 border rounded-xl text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Tagline</label>
+              <input type="text" id="cfg-tagline" class="w-full px-3 py-2 border rounded-xl text-xs">
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Judul Utama Hero</label>
+              <input type="text" id="cfg-hero-title" class="w-full px-3 py-2 border rounded-xl text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Frasa Sorotan Kuning (Hero)</label>
+              <input type="text" id="cfg-hero-highlight" class="w-full px-3 py-2 border rounded-xl text-xs">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Deskripsi Hero</label>
+            <textarea id="cfg-hero-desc" rows="2" class="w-full px-3 py-2 border rounded-xl text-xs"></textarea>
+          </div>
+
+          <div class="grid sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Link Portal CBT</label>
+              <input type="text" id="cfg-link-cbt" class="w-full px-3 py-2 border rounded-xl text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Link Portal PJJ</label>
+              <input type="text" id="cfg-link-pjj" class="w-full px-3 py-2 border rounded-xl text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Link Kartu &amp; Denah</label>
+              <input type="text" id="cfg-link-kartu" class="w-full px-3 py-2 border rounded-xl text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Link Kelulusan</label>
+              <input type="text" id="cfg-link-kelulusan" class="w-full px-3 py-2 border rounded-xl text-xs">
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Kepala Sekolah</label>
+              <input type="text" id="cfg-kepsek-nama" class="w-full px-3 py-2 border rounded-xl text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Jam Layanan Sekolah</label>
+              <input type="text" id="cfg-jam-layanan" class="w-full px-3 py-2 border rounded-xl text-xs">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Sambutan Kepala Sekolah</label>
+            <textarea id="cfg-kepsek-quote" rows="2" class="w-full px-3 py-2 border rounded-xl text-xs"></textarea>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Visi Sekolah</label>
+              <textarea id="cfg-visi" rows="2" class="w-full px-3 py-2 border rounded-xl text-xs"></textarea>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Alamat Lengkap Kampus</label>
+              <textarea id="cfg-alamat" rows="2" class="w-full px-3 py-2 border rounded-xl text-xs"></textarea>
+            </div>
+          </div>
+
+          <button type="button" onclick="simpanPengaturanWebUtama()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-2.5 rounded-xl text-xs font-extrabold">
+            <i class="fas fa-save mr-1"></i> Simpan Seluruh Pengaturan Web Utama
+          </button>
+        </div>
+
+        <!-- TAB 2: KELOLA DAFTAR PIMPINAN & DEWAN GURU -->
+        <div id="panel-adm-gtk" class="hidden space-y-4">
+          <div class="grid sm:grid-cols-3 gap-3">
+            <input type="text" id="adm-gtk-nama" placeholder="Nama Guru / Pimpinan" class="px-3 py-2 border rounded-xl text-xs">
+            <input type="text" id="adm-gtk-jabatan" placeholder="Jabatan / Mata Pelajaran" class="px-3 py-2 border rounded-xl text-xs">
+            <button type="button" onclick="tambahItemGTK()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-xl text-xs font-extrabold">
+              <i class="fas fa-plus mr-1"></i> Tambah Guru
+            </button>
+          </div>
+          <div id="adm-daftar-gtk" class="space-y-2 max-h-60 overflow-y-auto"></div>
+        </div>
+
+        <!-- TAB 3: KELOLA SLIDESHOW FOTO / VIDEO KEGIATAN -->
+        <div id="panel-adm-slide" class="hidden space-y-4">
+          <div class="border rounded-2xl p-4 space-y-3 bg-slate-50/70">
+            <h4 class="font-extrabold text-xs uppercase tracking-wider text-slate-700">Tambah / Simpan Item Slideshow Kegiatan</h4>
+            <div class="grid sm:grid-cols-3 gap-3">
+              <select id="slide-tipe-input" class="px-3 py-2 border rounded-xl text-xs font-extrabold bg-white">
+                <option value="FOTO">FOTO (Gambar JPG/PNG/URL)</option>
+                <option value="VIDEO">VIDEO (MP4 / Link YouTube)</option>
+              </select>
+              <input type="text" id="slide-judul-input" placeholder="Nama Kegiatan (misal: KBM / PKL / Lomba)" class="px-3 py-2 border rounded-xl text-xs bg-white">
+              <input type="number" id="slide-urutan-input" value="1" min="1" placeholder="Urutan" class="px-3 py-2 border rounded-xl text-xs bg-white">
+            </div>
+            <input type="text" id="slide-url-input" placeholder="URL Foto (.jpg/.png), URL Video (.mp4), atau link YouTube" class="w-full px-3 py-2 border rounded-xl text-xs bg-white">
+            <input type="text" id="slide-ket-input" placeholder="Keterangan singkat kegiatan..." class="w-full px-3 py-2 border rounded-xl text-xs bg-white">
+            <button type="button" onclick="simpanItemSlideshow()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold">
+              <i class="fas fa-plus-circle mr-1"></i> Simpan ke Slideshow Beranda
+            </button>
+          </div>
+          <div class="space-y-2 max-h-60 overflow-y-auto" id="admin-daftar-slide"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const DATA_GTK = [
-      { nama: 'Kuntarsih, S.Pd.', jabatan: 'Kepala Sekolah & Guru Matematika, Koding, Informatika' },
-      { nama: 'Kasmir, S.Pd., Gr.', jabatan: 'Guru Bahasa Inggris & Koordinator Sistem Digital / CBT' },
-      { nama: 'Fadhilah Fitriah Lubis, S.M., Gr.', jabatan: 'Guru Dasar-Dasar Akuntansi & Kewirausahaan' },
-      { nama: 'Elni M.', jabatan: 'Guru Akuntansi & Kewirausahaan Kelas XII' },
-      { nama: 'Sri Wahyuni', jabatan: 'Guru Akuntansi Kelas XI' },
-      { nama: 'Nur Meito', jabatan: 'Guru Bahasa Indonesia & Sejarah' },
-      { nama: 'Meizarni', jabatan: 'Guru Pendidikan Pancasila (PKN) & PJOK' },
-      { nama: 'Khoirunnisa', jabatan: 'Guru PAI, PIB & Kemuhammadiyahan (KMD)' },
-      { nama: 'Yuni', jabatan: 'Guru Projek IPAS' }
+    const SUPABASE_URL = 'https://mtovmaxaccfoetqoeitp.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_3hfrPtczCsCiRMaFt_IlBg_Qfdnkf0P';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const WEB_CONFIG_DEFAULT = {
+      namaSekolah: 'SMKS MUHAMMADIYAH 15 SINUNUKAN',
+      npsn: '69753199',
+      tagline: 'Unggul • Islami • Siap Kerja & Wirausaha',
+      lokasiSingkat: 'Sinunukan, Mandailing Natal, Sumut',
+      heroTitlePrefix: 'Mencetak Generasi Vokasi',
+      heroHighlight: 'Kompeten, Berakhlak Islami,',
+      heroTitleSuffix: '& Melek Teknologi',
+      heroDesc: 'Selamat datang di portal resmi SMKS Muhammadiyah 15 Sinunukan. Kami menghadirkan pendidikan kejuruan berbasis praktik industri, ekosistem pembelajaran digital, serta sistem evaluasi Computer-Based Test (CBT) terintegrasi.',
+      linkCbt: 'cbt.html',
+      linkPjj: 'pjj.html',
+      linkKartu: 'kartu.html',
+      linkKelulusan: 'kelulusan.html',
+      kepsekNama: 'Kuntarsih, S.Pd.',
+      kepsekQuote: 'Kami berkomitmen menghadirkan layanan pendidikan vokasi yang adaptif terhadap perkembangan teknologi digital tanpa meninggalkan nilai-nilai keislaman dan karakter disiplin bagi setiap peserta didik di Sinunukan.',
+      visi: 'Terwujudnya tamatan yang berakhlak mulia, kompeten dalam bidang keuangan dan teknologi digital, mandiri, serta berdaya saing di dunia kerja maupun wirausaha.',
+      alamat: 'Jl. Pendidikan Sinunukan, Kec. Sinunukan, Kab. Mandailing Natal, Sumatera Utara',
+      jamLayanan: 'Senin – Sabtu: 07.30 – 14.00 WIB',
+      gtk: [
+        { nama: 'Kuntarsih, S.Pd.', jabatan: 'Kepala Sekolah & Guru Matematika, Koding, Informatika' },
+        { nama: 'Kasmir, S.Pd., Gr.', jabatan: 'Guru Bahasa Inggris & Koordinator Sistem Digital / CBT' },
+        { nama: 'Fadhilah Fitriah Lubis, S.M., Gr.', jabatan: 'Guru Dasar-Dasar Akuntansi & Kewirausahaan' },
+        { nama: 'Elni M.', jabatan: 'Guru Akuntansi & Kewirausahaan Kelas XII' },
+        { nama: 'Sri Wahyuni', jabatan: 'Guru Akuntansi Kelas XI' },
+        { nama: 'Nur Meito', jabatan: 'Guru Bahasa Indonesia & Sejarah' },
+        { nama: 'Meizarni', jabatan: 'Guru Pendidikan Pancasila (PKN) & PJOK' },
+        { nama: 'Khoirunnisa', jabatan: 'Guru PAI, PIB & Kemuhammadiyahan (KMD)' },
+        { nama: 'Yuni', jabatan: 'Guru Projek IPAS' }
+      ]
+    };
+
+    let webConfig = JSON.parse(JSON.stringify(WEB_CONFIG_DEFAULT));
+
+    const SLIDE_DEFAULT = [
+      {
+        id: 'SLIDE_1',
+        tipe: 'FOTO',
+        judul_kegiatan: 'Kegiatan Belajar & Praktik Akuntansi',
+        keterangan: 'Pembelajaran interaktif & evaluasi digital SMKS Muhammadiyah 15 Sinunukan',
+        url_media: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1400&q=80',
+        urutan: 1,
+        aktif: true
+      },
+      {
+        id: 'SLIDE_2',
+        tipe: 'FOTO',
+        judul_kegiatan: 'Pengembangan Literasi Digital & CBT',
+        keterangan: 'Persiapan ujian berbasis komputer & penguatan keterampilan siswa',
+        url_media: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=80',
+        urutan: 2,
+        aktif: true
+      }
     ];
+
+    let daftarSlideshow = [...SLIDE_DEFAULT];
+    let indexSlideAktif = 0;
+    let timerSlideOtomatis = null;
+    let isAdminWebLoggedIn = false;
 
     function toggleMobileMenu() {
       document.getElementById('mobile-menu').classList.toggle('hidden');
     }
 
+    function terapkanPengaturanWebKeHalaman() {
+      document.title = `${webConfig.namaSekolah} — Sekolah Pusat Keunggulan Vokasi`;
+      if (document.getElementById('top-npsn')) document.getElementById('top-npsn').innerText = webConfig.npsn;
+      if (document.getElementById('top-lokasi')) document.getElementById('top-lokasi').innerText = webConfig.lokasiSingkat;
+      if (document.getElementById('nav-nama-sekolah')) document.getElementById('nav-nama-sekolah').innerText = webConfig.namaSekolah;
+      if (document.getElementById('nav-tagline')) document.getElementById('nav-tagline').innerText = webConfig.tagline;
+      if (document.getElementById('hero-badge')) document.getElementById('hero-badge').innerHTML = `<i class="fas fa-award"></i> Sekolah Menengah Kejuruan Swasta • NPSN ${webConfig.npsn}`;
+      if (document.getElementById('hero-title')) {
+        document.getElementById('hero-title').innerHTML = `${webConfig.heroTitlePrefix} <span class="text-amber-400">${webConfig.heroHighlight}</span> ${webConfig.heroTitleSuffix}`;
+      }
+      if (document.getElementById('hero-desc')) document.getElementById('hero-desc').innerText = webConfig.heroDesc;
+      if (document.getElementById('kepsek-nama')) document.getElementById('kepsek-nama').innerText = webConfig.kepsekNama;
+      if (document.getElementById('kepsek-sekolah')) document.getElementById('kepsek-sekolah').innerText = webConfig.namaSekolah;
+      if (document.getElementById('kepsek-quote')) document.getElementById('kepsek-quote').innerText = `"${webConfig.kepsekQuote}"`;
+      if (document.getElementById('kepsek-npsn')) document.getElementById('kepsek-npsn').innerText = `NPSN: ${webConfig.npsn}`;
+      if (document.getElementById('profil-visi')) document.getElementById('profil-visi').innerText = webConfig.visi;
+      if (document.getElementById('kontak-alamat')) document.getElementById('kontak-alamat').innerText = webConfig.alamat;
+      if (document.getElementById('kontak-jam')) document.getElementById('kontak-jam').innerText = webConfig.jamLayanan;
+      if (document.getElementById('footer-sekolah')) document.getElementById('footer-sekolah').innerText = webConfig.namaSekolah;
+      if (document.getElementById('footer-npsn')) document.getElementById('footer-npsn').innerText = `NPSN: ${webConfig.npsn}`;
+
+      ['nav-btn-cbt', 'hero-cta-cbt', 'quick-link-cbt', 'layanan-btn-cbt', 'card-link-cbt'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && webConfig.linkCbt) el.setAttribute('href', webConfig.linkCbt);
+      });
+      if (document.getElementById('card-link-pjj') && webConfig.linkPjj) document.getElementById('card-link-pjj').setAttribute('href', webConfig.linkPjj);
+      if (document.getElementById('card-link-kartu') && webConfig.linkKartu) document.getElementById('card-link-kartu').setAttribute('href', webConfig.linkKartu);
+      if (document.getElementById('quick-link-kelulusan') && webConfig.linkKelulusan) document.getElementById('quick-link-kelulusan').setAttribute('href', webConfig.linkKelulusan);
+      if (document.getElementById('card-link-kelulusan') && webConfig.linkKelulusan) document.getElementById('card-link-kelulusan').setAttribute('href', webConfig.linkKelulusan);
+
+      renderDaftarGTK();
+    }
+
+    async function muatPengaturanWebUtama() {
+      try {
+        const { data, error } = await db.from('web_pengaturan').select('data_json').eq('id', 'UTAMA').maybeSingle();
+        if (!error && data && data.data_json) {
+          webConfig = { ...WEB_CONFIG_DEFAULT, ...data.data_json };
+          localStorage.setItem('smkm15_web_config', JSON.stringify(webConfig));
+        } else {
+          const lokal = localStorage.getItem('smkm15_web_config');
+          if (lokal) webConfig = { ...WEB_CONFIG_DEFAULT, ...JSON.parse(lokal) };
+        }
+      } catch (e) {
+        const lokal = localStorage.getItem('smkm15_web_config');
+        if (lokal) webConfig = { ...WEB_CONFIG_DEFAULT, ...JSON.parse(lokal) };
+      }
+      terapkanPengaturanWebKeHalaman();
+    }
+
+    function isiFormPengaturanWeb() {
+      document.getElementById('cfg-nama-sekolah').value = webConfig.namaSekolah || '';
+      document.getElementById('cfg-npsn').value = webConfig.npsn || '';
+      document.getElementById('cfg-tagline').value = webConfig.tagline || '';
+      document.getElementById('cfg-hero-title').value = webConfig.heroTitlePrefix || '';
+      document.getElementById('cfg-hero-highlight').value = webConfig.heroHighlight || '';
+      document.getElementById('cfg-hero-desc').value = webConfig.heroDesc || '';
+      document.getElementById('cfg-link-cbt').value = webConfig.linkCbt || 'cbt.html';
+      document.getElementById('cfg-link-pjj').value = webConfig.linkPjj || 'pjj.html';
+      document.getElementById('cfg-link-kartu').value = webConfig.linkKartu || 'kartu.html';
+      document.getElementById('cfg-link-kelulusan').value = webConfig.linkKelulusan || 'kelulusan.html';
+      document.getElementById('cfg-kepsek-nama').value = webConfig.kepsekNama || '';
+      document.getElementById('cfg-jam-layanan').value = webConfig.jamLayanan || '';
+      document.getElementById('cfg-kepsek-quote').value = webConfig.kepsekQuote || '';
+      document.getElementById('cfg-visi').value = webConfig.visi || '';
+      document.getElementById('cfg-alamat').value = webConfig.alamat || '';
+      renderDaftarAdminGTK();
+    }
+
+    async function simpanPengaturanWebUtama() {
+      webConfig.namaSekolah = document.getElementById('cfg-nama-sekolah').value.trim() || WEB_CONFIG_DEFAULT.namaSekolah;
+      webConfig.npsn = document.getElementById('cfg-npsn').value.trim() || WEB_CONFIG_DEFAULT.npsn;
+      webConfig.tagline = document.getElementById('cfg-tagline').value.trim() || WEB_CONFIG_DEFAULT.tagline;
+      webConfig.heroTitlePrefix = document.getElementById('cfg-hero-title').value.trim() || WEB_CONFIG_DEFAULT.heroTitlePrefix;
+      webConfig.heroHighlight = document.getElementById('cfg-hero-highlight').value.trim() || WEB_CONFIG_DEFAULT.heroHighlight;
+      webConfig.heroDesc = document.getElementById('cfg-hero-desc').value.trim() || WEB_CONFIG_DEFAULT.heroDesc;
+      webConfig.linkCbt = document.getElementById('cfg-link-cbt').value.trim() || 'cbt.html';
+      webConfig.linkPjj = document.getElementById('cfg-link-pjj').value.trim() || 'pjj.html';
+      webConfig.linkKartu = document.getElementById('cfg-link-kartu').value.trim() || 'kartu.html';
+      webConfig.linkKelulusan = document.getElementById('cfg-link-kelulusan').value.trim() || 'kelulusan.html';
+      webConfig.kepsekNama = document.getElementById('cfg-kepsek-nama').value.trim() || WEB_CONFIG_DEFAULT.kepsekNama;
+      webConfig.jamLayanan = document.getElementById('cfg-jam-layanan').value.trim() || WEB_CONFIG_DEFAULT.jamLayanan;
+      webConfig.kepsekQuote = document.getElementById('cfg-kepsek-quote').value.trim() || WEB_CONFIG_DEFAULT.kepsekQuote;
+      webConfig.visi = document.getElementById('cfg-visi').value.trim() || WEB_CONFIG_DEFAULT.visi;
+      webConfig.alamat = document.getElementById('cfg-alamat').value.trim() || WEB_CONFIG_DEFAULT.alamat;
+
+      localStorage.setItem('smkm15_web_config', JSON.stringify(webConfig));
+      try {
+        await db.from('web_pengaturan').upsert([{ id: 'UTAMA', data_json: webConfig, diperbarui_pada: new Date().toISOString() }]);
+      } catch (e) {}
+
+      terapkanPengaturanWebKeHalaman();
+      alert('Seluruh pengaturan web utama berhasil disimpan!');
+    }
+
+    function tambahItemGTK() {
+      const nama = document.getElementById('adm-gtk-nama').value.trim();
+      const jabatan = document.getElementById('adm-gtk-jabatan').value.trim();
+      if (!nama || !jabatan) return alert('Nama dan jabatan guru wajib diisi.');
+      webConfig.gtk = webConfig.gtk || [];
+      webConfig.gtk.push({ nama, jabatan });
+      document.getElementById('adm-gtk-nama').value = '';
+      document.getElementById('adm-gtk-jabatan').value = '';
+      simpanPengaturanWebUtama();
+      renderDaftarAdminGTK();
+    }
+
+    function hapusItemGTK(idx) {
+      webConfig.gtk.splice(idx, 1);
+      simpanPengaturanWebUtama();
+      renderDaftarAdminGTK();
+    }
+
+    function renderDaftarAdminGTK() {
+      const wrap = document.getElementById('adm-daftar-gtk');
+      if (!wrap) return;
+      wrap.innerHTML = (webConfig.gtk || []).map((g, i) => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border bg-slate-50 text-xs">
+          <div><strong>${g.nama}</strong> <span class="text-slate-500">— ${g.jabatan}</span></div>
+          <button type="button" onclick="hapusItemGTK(${i})" class="px-2 py-1 rounded bg-red-100 text-red-700 font-bold"><i class="fas fa-trash"></i></button>
+        </div>
+      `).join('');
+    }
+
+    function setTabAdminWeb(tab) {
+      document.getElementById('panel-adm-konten').classList.toggle('hidden', tab !== 'KONTEN');
+      document.getElementById('panel-adm-gtk').classList.toggle('hidden', tab !== 'GTK');
+      document.getElementById('panel-adm-slide').classList.toggle('hidden', tab !== 'SLIDE');
+
+      document.getElementById('tab-adm-konten').className = tab === 'KONTEN' ? 'px-3 py-1 rounded-lg font-extrabold bg-emerald-700 text-white' : 'px-3 py-1 rounded-lg font-extrabold bg-white text-slate-700 border';
+      document.getElementById('tab-adm-gtk').className = tab === 'GTK' ? 'px-3 py-1 rounded-lg font-extrabold bg-emerald-700 text-white' : 'px-3 py-1 rounded-lg font-extrabold bg-white text-slate-700 border';
+      document.getElementById('tab-adm-slide').className = tab === 'SLIDE' ? 'px-3 py-1 rounded-lg font-extrabold bg-emerald-700 text-white' : 'px-3 py-1 rounded-lg font-extrabold bg-white text-slate-700 border';
+    }
+
+    function ekstrakYoutubeId(url) {
+      const m = String(url || '').match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      return m ? m[1] : null;
+    }
+
+    function renderMediaSlide(item) {
+      const layer = document.getElementById('hero-slideshow-layer');
+      if (!layer) return;
+
+      if (!item || !item.url_media) {
+        layer.innerHTML = '';
+        return;
+      }
+
+      if (item.tipe === 'VIDEO') {
+        const ytId = ekstrakYoutubeId(item.url_media);
+        if (ytId) {
+          layer.innerHTML = `<iframe class="w-full h-full object-cover opacity-55 scale-110" src="https://www.youtube.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&controls=0&modestbranding=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        } else {
+          layer.innerHTML = `<video class="w-full h-full object-cover opacity-55" src="${item.url_media}" autoplay muted loop playsinline></video>`;
+        }
+      } else {
+        layer.innerHTML = `<img src="${item.url_media}" alt="${item.judul_kegiatan || 'Kegiatan Sekolah'}" class="w-full h-full object-cover opacity-55 transition-all duration-700" onerror="this.style.display='none'">`;
+      }
+
+      const badge = document.getElementById('slide-badge-tipe');
+      const judul = document.getElementById('slide-judul');
+      const ket = document.getElementById('slide-ket');
+      if (badge) badge.innerText = item.tipe || 'FOTO';
+      if (judul) judul.innerText = item.judul_kegiatan || 'Kegiatan Sekolah';
+      if (ket) ket.innerText = item.keterangan || '';
+    }
+
+    function tampilkanSlide(idx) {
+      const aktifList = daftarSlideshow.filter(s => s.aktif !== false);
+      if (!aktifList.length) {
+        renderMediaSlide(null);
+        return;
+      }
+      indexSlideAktif = ((idx % aktifList.length) + aktifList.length) % aktifList.length;
+      renderMediaSlide(aktifList[indexSlideAktif]);
+    }
+
+    function gantiSlide(step) {
+      tampilkanSlide(indexSlideAktif + step);
+      mulaiAutoSlide();
+    }
+
+    function mulaiAutoSlide() {
+      if (timerSlideOtomatis) clearInterval(timerSlideOtomatis);
+      timerSlideOtomatis = setInterval(() => {
+        const aktifList = daftarSlideshow.filter(s => s.aktif !== false);
+        if (aktifList.length > 1) {
+          indexSlideAktif = (indexSlideAktif + 1) % aktifList.length;
+          renderMediaSlide(aktifList[indexSlideAktif]);
+        }
+      }, 6500);
+    }
+
+    async function muatSlideshow() {
+      try {
+        const { data, error } = await db.from('hero_slideshow').select('*').order('urutan', { ascending: true });
+        if (!error && Array.isArray(data) && data.length > 0) {
+          daftarSlideshow = data;
+          localStorage.setItem('smkm15_hero_slides', JSON.stringify(daftarSlideshow));
+        } else {
+          const lokal = localStorage.getItem('smkm15_hero_slides');
+          if (lokal) daftarSlideshow = JSON.parse(lokal);
+        }
+      } catch (e) {
+        const lokal = localStorage.getItem('smkm15_hero_slides');
+        if (lokal) daftarSlideshow = JSON.parse(lokal);
+      }
+      tampilkanSlide(0);
+      mulaiAutoSlide();
+      if (isAdminWebLoggedIn) renderDaftarAdminSlide();
+    }
+
+    function bukaModalAdminSlideshow() {
+      document.getElementById('modal-admin-slideshow').classList.remove('hidden');
+      document.getElementById('admin-login-box').classList.toggle('hidden', isAdminWebLoggedIn);
+      document.getElementById('admin-slideshow-panel').classList.toggle('hidden', !isAdminWebLoggedIn);
+      if (isAdminWebLoggedIn) {
+        isiFormPengaturanWeb();
+        renderDaftarAdminSlide();
+      }
+    }
+
+    function tutupModalAdminSlideshow() {
+      document.getElementById('modal-admin-slideshow').classList.add('hidden');
+    }
+
+    async function prosesLoginAdminWeb() {
+      const user = document.getElementById('adm-web-user').value.trim();
+      const pass = document.getElementById('adm-web-pass').value.trim();
+      const msg = document.getElementById('adm-web-login-msg');
+      msg.classList.add('hidden');
+
+      if (!user || !pass) {
+        msg.innerText = 'Masukkan username dan password admin.';
+        msg.classList.remove('hidden');
+        return;
+      }
+
+      let valid = (pass === 'admin123');
+      try {
+        const { data } = await db.from('users').select('*').eq('username', user).maybeSingle();
+        if (data && (data.password === pass || data.pass === pass)) valid = true;
+      } catch (e) {}
+
+      if (!valid) {
+        msg.innerText = 'Login gagal. Periksa kembali akun atau password admin.';
+        msg.classList.remove('hidden');
+        return;
+      }
+
+      isAdminWebLoggedIn = true;
+      document.getElementById('admin-login-box').classList.add('hidden');
+      document.getElementById('admin-slideshow-panel').classList.remove('hidden');
+      isiFormPengaturanWeb();
+      renderDaftarAdminSlide();
+    }
+
+    function logoutAdminWeb() {
+      isAdminWebLoggedIn = false;
+      document.getElementById('admin-login-box').classList.remove('hidden');
+      document.getElementById('admin-slideshow-panel').classList.add('hidden');
+    }
+
+    async function simpanItemSlideshow() {
+      const tipe = document.getElementById('slide-tipe-input').value;
+      const judul_kegiatan = document.getElementById('slide-judul-input').value.trim();
+      const urutan = Number(document.getElementById('slide-urutan-input').value) || 1;
+      const url_media = document.getElementById('slide-url-input').value.trim();
+      const keterangan = document.getElementById('slide-ket-input').value.trim();
+
+      if (!judul_kegiatan || !url_media) {
+        alert('Nama kegiatan dan URL foto/video wajib diisi.');
+        return;
+      }
+
+      const itemBaru = {
+        id: 'SLIDE_' + Date.now(),
+        tipe,
+        judul_kegiatan,
+        keterangan,
+        url_media,
+        urutan,
+        aktif: true
+      };
+
+      try {
+        await db.from('hero_slideshow').insert([itemBaru]);
+      } catch (e) {}
+
+      daftarSlideshow.push(itemBaru);
+      daftarSlideshow.sort((a, b) => (a.urutan || 1) - (b.urutan || 1));
+      localStorage.setItem('smkm15_hero_slides', JSON.stringify(daftarSlideshow));
+
+      document.getElementById('slide-judul-input').value = '';
+      document.getElementById('slide-url-input').value = '';
+      document.getElementById('slide-ket-input').value = '';
+
+      tampilkanSlide(0);
+      renderDaftarAdminSlide();
+      alert('Item slideshow berhasil disimpan!');
+    }
+
+    async function toggleAktifSlide(id) {
+      const target = daftarSlideshow.find(s => s.id === id);
+      if (!target) return;
+      target.aktif = !(target.aktif !== false);
+      try {
+        await db.from('hero_slideshow').update({ aktif: target.aktif }).eq('id', id);
+      } catch (e) {}
+      localStorage.setItem('smkm15_hero_slides', JSON.stringify(daftarSlideshow));
+      tampilkanSlide(0);
+      renderDaftarAdminSlide();
+    }
+
+    async function hapusSlide(id) {
+      daftarSlideshow = daftarSlideshow.filter(s => s.id !== id);
+      try {
+        await db.from('hero_slideshow').delete().eq('id', id);
+      } catch (e) {}
+      localStorage.setItem('smkm15_hero_slides', JSON.stringify(daftarSlideshow));
+      tampilkanSlide(0);
+      renderDaftarAdminSlide();
+    }
+
+    function renderDaftarAdminSlide() {
+      const wrap = document.getElementById('admin-daftar-slide');
+      if (!wrap) return;
+      wrap.innerHTML = daftarSlideshow.map(s => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border bg-white text-xs">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded font-extrabold text-[10px] ${s.tipe === 'VIDEO' ? 'bg-purple-100 text-purple-800' : 'bg-emerald-100 text-emerald-800'}">${s.tipe}</span>
+              <strong class="truncate">${s.judul_kegiatan}</strong>
+              <span class="text-[10px] text-slate-400">#${s.urutan || 1}</span>
+            </div>
+            <div class="text-[11px] text-slate-500 truncate mt-0.5">${s.url_media}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="toggleAktifSlide('${s.id}')" class="px-2.5 py-1 rounded-lg font-bold ${s.aktif !== false ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
+              ${s.aktif !== false ? 'Aktif' : 'Nonaktif'}
+            </button>
+            <button type="button" onclick="hapusSlide('${s.id}')" class="px-2.5 py-1 rounded-lg bg-red-100 text-red-700 font-bold hover:bg-red-200">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
     function renderDaftarGTK() {
       const grid = document.getElementById('grid-gtk');
       if (!grid) return;
-      grid.innerHTML = DATA_GTK.map(g => `
+      const list = webConfig.gtk || [];
+      grid.innerHTML = list.map(g => `
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center gap-3.5">
           <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center font-extrabold text-sm shrink-0">
             ${g.nama.charAt(0)}
@@ -529,7 +1112,7 @@
       const asal = document.getElementById('ppdb-asal').value.trim();
       const wa = document.getElementById('ppdb-wa').value.trim();
       const fb = document.getElementById('ppdb-feedback');
-      fb.innerHTML = `Terima kasih <strong>${nama}</strong> (${asal}). Data pendaftaran awal dengan kontak <strong>${wa}</strong> telah dicatat. Silakan datang langsung ke kampus SMKS Muhammadiyah 15 Sinunukan untuk verifikasi berkas.`;
+      fb.innerHTML = `Terima kasih <strong>${nama}</strong> (${asal}). Data pendaftaran awal dengan kontak <strong>${wa}</strong> telah dicatat. Silakan datang langsung ke kampus ${webConfig.namaSekolah} untuk verifikasi berkas.`;
       fb.classList.remove('hidden');
       e.target.reset();
     }
@@ -590,10 +1173,11 @@
       }
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      renderDaftarGTK();
+    window.addEventListener('DOMContentLoaded', async () => {
+      await muatPengaturanWebUtama();
       mulaiWaktuDanTanggal();
       muatJadwalSholatSinunukan();
+      muatSlideshow();
     });
   </script>
 </body>
