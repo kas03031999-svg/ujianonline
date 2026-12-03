@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal PJJ &amp; Modul — SMKS Muhammadiyah 15 Sinunukan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+  <header class="bg-emerald-900 text-white px-6 py-4 shadow">
+    <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-3">
+      <div>
+        <h1 class="font-extrabold text-base sm:text-lg">PORTAL PJJ &amp; MODUL DIGITAL</h1>
+        <p class="text-xs text-emerald-200">SMKS Muhammadiyah 15 Sinunukan (NPSN: 69753199)</p>
+      </div>
+      <div class="flex gap-2">
+        <a href="index.html" class="bg-white/15 hover:bg-white/25 px-3.5 py-1.5 rounded-lg text-xs font-bold"><i class="fas fa-home mr-1"></i> Beranda Sekolah</a>
+        <a href="cbt.html" class="bg-amber-400 text-emerald-950 px-3.5 py-1.5 rounded-lg text-xs font-extrabold"><i class="fas fa-desktop mr-1"></i> Portal CBT</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-4 sm:p-6 space-y-6">
+    <!-- TAB MODE -->
+    <div class="flex gap-2 bg-white p-1.5 rounded-xl border shadow-xs w-fit">
+      <button type="button" onclick="setModePJJ('SISWA')" id="btn-mode-siswa" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-emerald-700 text-white">Portal Siswa</button>
+      <button type="button" onclick="setModePJJ('GURU')" id="btn-mode-guru" class="px-4 py-2 rounded-lg text-xs font-extrabold text-slate-600">Kelola Modul (Guru / Admin)</button>
+    </div>
+
+    <!-- PANEL SISWA -->
+    <div id="panel-pjj-siswa" class="space-y-6">
+      <div class="bg-white rounded-2xl p-5 border shadow-xs grid sm:grid-cols-4 gap-3 items-end">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">NISN Siswa</label>
+          <input type="text" id="pjj-nisn" placeholder="Masukkan NISN" class="w-full px-3 py-2 border rounded-xl text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Filter Kelas</label>
+          <select id="pjj-filter-kelas" onchange="muatMateriPJJ()" class="w-full px-3 py-2 border rounded-xl text-sm font-bold bg-white">
+            <option value="SEMUA">Semua Kelas</option>
+            <option value="X AKL">X AKL</option>
+            <option value="XI AKL">XI AKL</option>
+            <option value="XII AKL">XII AKL</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <button type="button" onclick="cekProfilSiswaPJJ()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-2.5 rounded-xl text-xs font-extrabold">
+            <i class="fas fa-user-check mr-1"></i> Verifikasi NISN &amp; Muat Modul
+          </button>
+          <span id="pjj-siswa-badge" class="ml-3 text-xs font-bold text-emerald-700"></span>
+        </div>
+      </div>
+
+      <div id="list-materi-pjj" class="grid md:grid-cols-2 gap-5"></div>
+    </div>
+
+    <!-- PANEL GURU / ADMIN -->
+    <div id="panel-pjj-guru" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 border shadow-xs space-y-4">
+        <h2 class="font-extrabold text-base text-slate-900">Tambah Modul &amp; Tugas Pembelajaran Jarak Jauh</h2>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <input type="text" id="add-pjj-mapel" placeholder="Mata Pelajaran (misal: Bahasa Inggris)" class="p-2.5 border rounded-xl text-sm">
+          <select id="add-pjj-kelas" class="p-2.5 border rounded-xl text-sm font-bold bg-white">
+            <option value="Semua Kelas">Semua Kelas</option>
+            <option value="X AKL">X AKL</option>
+            <option value="XI AKL">XI AKL</option>
+            <option value="XII AKL">XII AKL</option>
+          </select>
+          <input type="text" id="add-pjj-guru" placeholder="Nama Guru Pengampu" class="p-2.5 border rounded-xl text-sm">
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <input type="text" id="add-pjj-judul" placeholder="Judul Modul / Pertemuan" class="p-2.5 border rounded-xl text-sm">
+          <input type="text" id="add-pjj-link" placeholder="Link Materi PDF / Video / Google Drive (opsional)" class="p-2.5 border rounded-xl text-sm">
+        </div>
+        <textarea id="add-pjj-desc" rows="2" placeholder="Ringkasan materi atau instruksi tugas siswa..." class="w-full p-2.5 border rounded-xl text-sm"></textarea>
+        <button type="button" onclick="simpanMateriPJJ()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-2.5 rounded-xl text-xs font-extrabold">
+          <i class="fas fa-save mr-1"></i> Publikasikan Modul PJJ
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border shadow-xs space-y-3">
+        <div class="flex justify-between items-center">
+          <h3 class="font-extrabold text-base">Rekap Presensi &amp; Tugas Masuk</h3>
+          <button type="button" onclick="unduhAbsenPJJCSV()" class="bg-blue-600 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold"><i class="fas fa-download mr-1"></i> Export CSV</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 border-b">
+                <th class="p-2.5">Waktu</th><th class="p-2.5">NISN</th><th class="p-2.5">Nama</th><th class="p-2.5">Kelas</th><th class="p-2.5">Mapel</th><th class="p-2.5">Respon / Jawaban</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-absen-pjj"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const SUPABASE_URL = 'https://mtovmaxaccfoetqoeitp.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_3hfrPtczCsCiRMaFt_IlBg_Qfdnkf0P';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let siswaAktifPJJ = null;
+    let cacheAbsenPJJ = [];
+
+    function setModePJJ(mode) {
+      document.getElementById('panel-pjj-siswa').classList.toggle('hidden', mode !== 'SISWA');
+      document.getElementById('panel-pjj-guru').classList.toggle('hidden', mode !== 'GURU');
+      document.getElementById('btn-mode-siswa').className = mode === 'SISWA' ? 'px-4 py-2 rounded-lg text-xs font-extrabold bg-emerald-700 text-white' : 'px-4 py-2 rounded-lg text-xs font-extrabold text-slate-600';
+      document.getElementById('btn-mode-guru').className = mode === 'GURU' ? 'px-4 py-2 rounded-lg text-xs font-extrabold bg-emerald-700 text-white' : 'px-4 py-2 rounded-lg text-xs font-extrabold text-slate-600';
+      if (mode === 'GURU') muatRekapAbsenPJJ();
+    }
+
+    async function cekProfilSiswaPJJ() {
+      const nisn = document.getElementById('pjj-nisn').value.trim();
+      if (!nisn) return alert('Masukkan NISN terlebih dahulu.');
+      const { data } = await db.from('siswa').select('*').eq('nisn', nisn).maybeSingle();
+      if (!data) return alert('NISN tidak ditemukan di database sekolah.');
+      siswaAktifPJJ = data;
+      document.getElementById('pjj-siswa-badge').innerText = `Terverifikasi: ${data.nama} (${data.kelas})`;
+      document.getElementById('pjj-filter-kelas').value = data.kelas;
+      muatMateriPJJ();
+    }
+
+    async function muatMateriPJJ() {
+      const kelas = document.getElementById('pjj-filter-kelas').value;
+      const { data } = await db.from('pjj_materi').select('*').order('dibuat_pada', { ascending: false });
+      const list = (data || []).filter(m => kelas === 'SEMUA' || m.kelas === 'Semua Kelas' || m.kelas === kelas);
+      const wrap = document.getElementById('list-materi-pjj');
+      wrap.innerHTML = list.length ? list.map(m => `
+        <div class="bg-white rounded-2xl p-5 border shadow-xs space-y-3">
+          <div class="flex justify-between items-start gap-2">
+            <span class="text-[11px] font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">${m.mapel} • ${m.kelas}</span>
+            <span class="text-[11px] text-slate-500">${m.guru || ''}</span>
+          </div>
+          <h3 class="font-extrabold text-base text-slate-900">${m.judul}</h3>
+          <p class="text-xs text-slate-600 whitespace-pre-line">${m.deskripsi || ''}</p>
+          ${m.link_materi ? `<a href="${m.link_materi}" target="_blank" class="inline-block text-xs font-bold text-blue-600 hover:underline"><i class="fas fa-external-link-alt mr-1"></i> Buka Lampiran Materi</a>` : ''}
+          <div class="pt-2 border-t space-y-2">
+            <input type="text" id="jwb-${m.id_materi}" placeholder="Tulis ringkasan / jawaban tugas untuk presensi..." class="w-full px-3 py-2 border rounded-xl text-xs">
+            <button type="button" onclick="kirimAbsenPJJ('${m.id_materi}', '${m.mapel}')" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white py-2 rounded-xl text-xs font-bold">
+              <i class="fas fa-check-circle mr-1"></i> Hadir &amp; Kirim Respon
+            </button>
+          </div>
+        </div>`).join('') : '<div class="col-span-2 bg-white p-6 rounded-2xl border text-center text-xs text-slate-400">Belum ada modul PJJ untuk kelas ini.</div>';
+    }
+
+    async function kirimAbsenPJJ(idMateri, mapel) {
+      if (!siswaAktifPJJ) return alert('Silakan verifikasi NISN Anda terlebih dahulu di kolom atas.');
+      const jwb = document.getElementById('jwb-' + idMateri)?.value.trim() || 'Hadir';
+      await db.from('pjj_absen').insert([{
+        id_absen: `ABS_${siswaAktifPJJ.nisn}_${Date.now()}`,
+        id_materi: idMateri,
+        nisn: siswaAktifPJJ.nisn,
+        nama: siswaAktifPJJ.nama,
+        kelas: siswaAktifPJJ.kelas,
+        mapel,
+        jawaban_tugas: jwb
+      }]);
+      alert(`Presensi PJJ ${mapel} atas nama ${siswaAktifPJJ.nama} berhasil tercatat!`);
+    }
+
+    async function simpanMateriPJJ() {
+      const mapel = document.getElementById('add-pjj-mapel').value.trim();
+      const kelas = document.getElementById('add-pjj-kelas').value;
+      const guru = document.getElementById('add-pjj-guru').value.trim();
+      const judul = document.getElementById('add-pjj-judul').value.trim();
+      const link_materi = document.getElementById('add-pjj-link').value.trim();
+      const deskripsi = document.getElementById('add-pjj-desc').value.trim();
+      if (!mapel || !judul) return alert('Mata pelajaran dan judul modul wajib diisi.');
+      await db.from('pjj_materi').insert([{
+        id_materi: `MAT_${Date.now()}`,
+        mapel, kelas, judul, deskripsi, link_materi, guru
+      }]);
+      alert('Modul PJJ berhasil dipublikasikan!');
+      muatMateriPJJ();
+    }
+
+    async function muatRekapAbsenPJJ() {
+      const { data } = await db.from('pjj_absen').select('*').order('waktu_hadir', { ascending: false });
+      cacheAbsenPJJ = data || [];
+      document.getElementById('tbody-absen-pjj').innerHTML = cacheAbsenPJJ.map(r => `
+        <tr class="border-b">
+          <td class="p-2.5">${new Date(r.waktu_hadir).toLocaleString('id-ID')}</td>
+          <td class="p-2.5 font-mono">${r.nisn}</td>
+          <td class="p-2.5 font-bold">${r.nama}</td>
+          <td class="p-2.5">${r.kelas}</td>
+          <td class="p-2.5">${r.mapel}</td>
+          <td class="p-2.5">${r.jawaban_tugas || '-'}</td>
+        </tr>`).join('') || '<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada presensi masuk.</td></tr>';
+    }
+
+    function unduhAbsenPJJCSV() {
+      if (!cacheAbsenPJJ.length) return alert('Data kosong.');
+      const rows = ['Waktu,NISN,Nama,Kelas,Mapel,Respon'];
+      cacheAbsenPJJ.forEach(r => rows.push(`"${new Date(r.waktu_hadir).toLocaleString('id-ID')}","${r.nisn}","${r.nama}","${r.kelas}","${r.mapel}","${(r.jawaban_tugas || '').replace(/"/g, '""')}"`));
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'Rekap_Presensi_PJJ.csv';
+      a.click();
+    }
+
+    window.addEventListener('DOMContentLoaded', muatMateriPJJ);
+  </script>
+</body>
+</html>
