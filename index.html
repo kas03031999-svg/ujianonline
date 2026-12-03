@@ -1,65 +1,380 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CBT Online - SMKS Muhammadiyah 15 Sinunukan</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBT SMKS Muhammadiyah 15 Sinunukan (Supabase)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
     @media print {
       .no-print { display: none !important; }
-      body.print-kartu-siswa #view-staff { display: none !important; }
+      body.print-kartu-siswa > :not(#modal-cetak-siswa) { display: none !important; }
       body.print-kartu-siswa #modal-cetak-siswa {
         position: static !important;
+        display: block !important;
         background: transparent !important;
         padding: 0 !important;
+        overflow: visible !important;
       }
-      body.print-kartu-siswa #kartu-cetak-box {
+      body.print-kartu-siswa #kartu-cetak-siswa {
         box-shadow: none !important;
         border: none !important;
         max-width: 100% !important;
         width: 100% !important;
       }
+      body { background: white !important; }
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 select-none">
+<body class="bg-slate-100 text-slate-800 min-h-screen">
 
-  <!-- MODAL DISKUALIFIKASI -->
-  <div id="modal-diskualifikasi" class="hidden fixed inset-0 z-50 bg-slate-950/90 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-7 border-4 border-red-600 text-center space-y-5">
-      <div class="w-16 h-16 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto text-3xl">
-        <i class="fas fa-ban"></i>
+  <!-- HALAMAN LOGIN -->
+  <div id="view-login" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-emerald-900 via-teal-800 to-slate-900">
+    <div class="w-full max-w-6xl bg-white/95 backdrop-blur rounded-2xl shadow-2xl border border-emerald-100 p-5 md:p-7 space-y-6">
+
+      <!-- HEADER IDENTITAS SEKOLAH & JAM -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-b border-slate-200 pb-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-xl bg-emerald-700 text-white flex items-center justify-center text-xl shadow">
+            <i class="fas fa-school"></i>
+          </div>
+          <div>
+            <h1 class="text-lg md:text-xl font-extrabold text-emerald-950 tracking-tight">
+              CBT SMKS MUHAMMADIYAH 15 SINUNUKAN
+            </h1>
+            <p class="text-xs text-slate-600 font-medium">
+              NPSN: 69753199 • Jl. Pendidikan Sinunukan, Mandailing Natal, Sumatera Utara
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-xl self-start md:self-auto">
+          <i class="fas fa-clock text-emerald-700 text-lg"></i>
+          <div>
+            <div id="login-clock-time" class="text-base font-mono font-extrabold text-emerald-950 leading-tight">--:--:--</div>
+            <div id="login-clock-date" class="text-[11px] font-semibold text-emerald-700">Memuat tanggal...</div>
+          </div>
+        </div>
       </div>
-      <div class="space-y-1">
-        <span class="inline-block px-3 py-1 rounded-full bg-red-600 text-white text-xs font-extrabold uppercase">Pelanggaran Terdeteksi</span>
-        <h2 class="text-2xl font-black text-slate-900 mt-2">ANDA DIDISKUALIFIKASI</h2>
-        <p id="dq-modal-alasan" class="text-xs font-bold text-red-700 bg-red-50 border border-red-200 p-2.5 rounded-xl mt-2"></p>
+
+      <!-- TATA LETAK 3 KOLOM: KIRI SLIDESHOW | TENGAH LOGIN | KANAN JADWAL SHOLAT -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+        <!-- KIRI: SLIDESHOW FOTO SEKOLAH, SISWA & KEGIATAN -->
+        <div class="lg:col-span-4 bg-slate-900 rounded-2xl overflow-hidden shadow-lg border border-slate-200 flex flex-col justify-between relative min-h-[340px]">
+          <div class="relative flex-1 min-h-[250px] bg-slate-800">
+            <img id="slideshow-img" src="" alt="Slideshow Sekolah" class="w-full h-full object-cover transition-all duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/25 to-transparent"></div>
+
+            <span id="slideshow-kategori" class="absolute top-3 left-3 bg-emerald-600/95 text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow">
+              KEGIATAN
+            </span>
+
+            <button type="button" onclick="geserSlideManual(-1)" title="Slide Sebelumnya" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/45 hover:bg-black/70 text-white flex items-center justify-center text-xs">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button type="button" onclick="geserSlideManual(1)" title="Slide Berikutnya" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/45 hover:bg-black/70 text-white flex items-center justify-center text-xs">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <div class="absolute bottom-3 left-4 right-4 text-white">
+              <h2 id="slideshow-judul" class="text-sm font-extrabold leading-snug">SMKS Muhammadiyah 15 Sinunukan</h2>
+              <p id="slideshow-sub" class="text-[11px] text-emerald-100 mt-0.5 line-clamp-2">Kampus Unggul &amp; Berkarakter</p>
+            </div>
+          </div>
+
+          <div class="bg-slate-950 px-4 py-2.5 flex items-center justify-between">
+            <span class="text-[11px] text-slate-300 font-medium"><i class="fas fa-images text-emerald-400 mr-1"></i> Galeri Sekolah &amp; Siswa</span>
+            <div id="slideshow-dots" class="flex items-center gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- TENGAH: FORM LOGIN SISWA & STAFF -->
+        <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-md p-5 flex flex-col justify-between">
+          <div>
+            <div class="text-center mb-4">
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
+                Portal Ujian Online
+              </span>
+              <h2 class="text-base font-extrabold text-slate-800 mt-2">Masuk ke Sistem CBT</h2>
+            </div>
+
+            <div id="login-notice" class="hidden mb-3 p-3 rounded-lg bg-blue-50 border border-blue-300 text-blue-900 text-xs font-semibold"></div>
+
+            <div class="flex border-b mb-4">
+              <button type="button" onclick="switchLoginTab('SISWA')" id="tab-siswa" class="w-1/2 py-2.5 text-xs font-bold text-emerald-700 border-b-2 border-emerald-700 bg-emerald-50 rounded-tl-lg">
+                Login Siswa
+              </button>
+              <button type="button" onclick="switchLoginTab('STAFF')" id="tab-staff" class="w-1/2 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-700 rounded-tr-lg">
+                Guru / Pengawas / Admin
+              </button>
+            </div>
+
+            <form id="form-login" onsubmit="handleLogin(event)" class="space-y-3.5">
+              <div>
+                <label id="lbl-user" class="block text-xs font-bold text-slate-700 mb-1">NISN Siswa</label>
+                <input type="text" id="inp-user" required placeholder="Masukkan NISN" class="w-full px-3.5 py-2.5 border rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+              </div>
+              <div>
+                <label id="lbl-pass" class="block text-xs font-bold text-slate-700 mb-1">Password (NPSN Sekolah)</label>
+                <input type="password" id="inp-pass" required placeholder="Masukkan NPSN (69753199)" class="w-full px-3.5 py-2.5 border rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+              </div>
+              <div id="login-alert" class="hidden p-3 rounded-lg bg-red-50 border border-red-300 text-red-700 text-xs font-semibold"></div>
+              <button type="submit" id="btn-login" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl transition shadow-md text-sm">
+                MASUK PORTAL
+              </button>
+            </form>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 text-center text-[11px] text-slate-400">
+            Atur slideshow &amp; lokasi jadwal sholat di menu <b>Admin</b>.
+          </div>
+        </div>
+
+        <!-- KANAN: JADWAL SHOLAT LOKASI AKURAT -->
+        <div class="lg:col-span-4 bg-gradient-to-b from-emerald-50 to-white rounded-2xl border border-emerald-200 shadow-md overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="bg-emerald-800 text-white px-4 py-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5">
+                  <i class="fas fa-mosque text-amber-300"></i> Jadwal Sholat
+                </span>
+                <span id="prayer-hijri-label" class="text-[10px] bg-emerald-950/60 px-2 py-0.5 rounded-full text-emerald-100 font-medium">Memuat...</span>
+              </div>
+              <div class="mt-1.5 flex items-center justify-between gap-2">
+                <p id="prayer-location-label" class="text-xs font-semibold text-emerald-100 truncate">
+                  <i class="fas fa-map-marker-alt mr-1 text-amber-300"></i> Sinunukan, Mandailing Natal
+                </p>
+                <button type="button" onclick="muatJadwalSholatOtomatis()" title="Segarkan jadwal sholat" class="text-[11px] bg-white/15 hover:bg-white/25 px-2 py-0.5 rounded text-white font-bold shrink-0">
+                  <i class="fas fa-sync-alt"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="px-4 py-2.5 bg-amber-50 border-b border-amber-200 flex items-center justify-between">
+              <div>
+                <div class="text-[10px] font-bold uppercase text-amber-800">Waktu Sholat Berikutnya</div>
+                <div id="prayer-next-name" class="text-xs font-extrabold text-slate-800">Memuat...</div>
+              </div>
+              <div id="prayer-next-countdown" class="font-mono text-sm font-extrabold text-amber-900 bg-amber-200/70 px-2.5 py-1 rounded-lg">
+                --:--:--
+              </div>
+            </div>
+
+            <div id="prayer-times-list" class="divide-y divide-emerald-100 text-xs">
+              <div class="p-4 text-center text-slate-400">Memuat jadwal sholat...</div>
+            </div>
+          </div>
+
+          <div class="px-4 py-2 bg-emerald-100/70 border-t border-emerald-200 text-[10px] text-emerald-900 flex items-center justify-between">
+            <span>Metode: Kemenag RI</span>
+            <span>Koordinat Akurat</span>
+          </div>
+        </div>
+
       </div>
-      <p id="dq-modal-status-simpan" class="text-xs text-slate-600 leading-relaxed">
-        Menyimpan status diskualifikasi &amp; jawaban terakhir ke server...
-      </p>
-      <button type="button" id="btn-keluar-dq" onclick="tutupModalDiskualifikasiDanKeluar()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 rounded-xl shadow-lg transition">
+    </div>
+  </div>
+
+  <!-- LOBBY SISWA -->
+  <div id="view-lobby" class="hidden min-h-screen bg-slate-100">
+    <header class="bg-emerald-800 text-white px-6 py-4 shadow flex flex-wrap justify-between items-center gap-3">
+      <div>
+        <h2 class="font-bold text-lg" id="lobby-nama">Nama Siswa</h2>
+        <p class="text-xs text-emerald-200" id="lobby-info">NISN: - | Kelas: -</p>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" onclick="muatUlangJadwalSiswa()" class="bg-emerald-700 hover:bg-emerald-600 px-3 py-1.5 rounded-lg text-xs font-bold">
+          <i class="fas fa-sync-alt mr-1"></i> Muat Ulang Jadwal
+        </button>
+        <button type="button" onclick="kembaliKeLogin('Anda telah keluar dari portal siswa.')" class="bg-red-600 hover:bg-red-700 px-4 py-1.5 rounded-lg text-xs font-bold">
+          Keluar
+        </button>
+      </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto p-6 space-y-6">
+      <div class="bg-white rounded-2xl shadow p-6 border border-slate-200">
+        <h3 class="font-bold text-base text-emerald-900 mb-3"><i class="fas fa-play-circle mr-1"></i> Mulai Ujian</h3>
+        <div id="lobby-alert" class="hidden mb-4 p-3 rounded-lg bg-red-50 border border-red-300 text-red-700 text-xs font-semibold"></div>
+        <div class="grid md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Pilih Mata Pelajaran</label>
+            <select id="select-mapel-siswa" class="w-full p-2.5 border rounded-xl bg-slate-50 text-sm font-semibold"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Token Ujian</label>
+            <input type="text" id="inp-token-siswa" placeholder="Contoh: ABC123" class="w-full p-2.5 border rounded-xl uppercase font-mono text-sm font-bold">
+          </div>
+          <div class="flex items-end">
+            <button type="button" id="btn-mulai-ujian" onclick="mulaiUjian()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 px-4 rounded-xl shadow transition">
+              <i class="fas fa-play-circle mr-1"></i> MULAI UJIAN (LAYAR PENUH &amp; FACE TRACKING)
+            </button>
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-3">
+          <i class="fas fa-shield-alt text-emerald-700 mr-1"></i>
+          Pindah tab/jendela, keluar layar penuh, atau wajah tidak terdeteksi berulang akan memicu <b>DISKUALIFIKASI</b> otomatis. Refresh halaman saat ujian tetap menjaga sesi &amp; jawaban Anda.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow p-6 border border-slate-200">
+        <div class="flex justify-between items-center mb-3">
+          <h3 class="font-bold text-base text-slate-800"><i class="fas fa-history mr-1 text-blue-600"></i> Riwayat &amp; Hasil Ujian Anda</h3>
+          <button type="button" onclick="refreshHasilSiswa()" class="text-xs text-blue-600 hover:underline font-semibold">Refresh Hasil</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-600 border-b">
+                <th class="p-3">Mata Pelajaran</th>
+                <th class="p-3">Status</th>
+                <th class="p-3">Benar</th>
+                <th class="p-3">Salah</th>
+                <th class="p-3">Total Soal</th>
+                <th class="p-3">Nilai</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-hasil-siswa">
+              <tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada riwayat ujian.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- RUANG UJIAN SISWA -->
+  <div id="view-exam" class="hidden min-h-screen bg-slate-100 flex flex-col select-none">
+    <header class="bg-slate-900 text-white px-6 py-3 flex flex-wrap justify-between items-center gap-3 sticky top-0 z-30 shadow">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-sm md:text-base" id="exam-mapel">Mata Pelajaran</span>
+          <span id="exam-face-badge" class="text-[11px] bg-emerald-500/20 border border-emerald-400 text-emerald-200 px-2.5 py-0.5 rounded font-semibold">
+            <i class="fas fa-video mr-1"></i> Memuat Kamera Wajah...
+          </span>
+        </div>
+        <div class="text-xs text-slate-400" id="exam-siswa-name">Nama Siswa</div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="relative w-20 h-14 rounded-lg overflow-hidden border-2 border-emerald-400 bg-black shadow" title="Kamera Pengawas Wajah">
+          <video id="exam-camera-video" autoplay playsinline muted class="w-full h-full object-cover scale-x-[-1]"></video>
+          <canvas id="exam-camera-canvas" width="160" height="110" class="hidden"></canvas>
+        </div>
+        <span id="save-indicator" class="text-xs text-emerald-300 font-semibold">Tersimpan</span>
+        <div class="bg-red-600 text-white px-3.5 py-1.5 rounded-lg font-mono font-bold text-sm" id="exam-timer">00:00</div>
+        <button type="button" onclick="konfirmasiSelesai()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-1.5 rounded-lg text-xs font-bold">
+          Selesai Ujian
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-4xl w-full mx-auto p-6">
+      <div class="bg-white rounded-2xl shadow p-6 border border-slate-200 space-y-5">
+        <div class="flex justify-between items-center border-b pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-slate-500">SOAL NOMOR <span id="soal-nomor" class="text-emerald-700 text-sm">1</span> / <span id="soal-total">0</span></span>
+            <span id="soal-tipe-badge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">PILIHAN GANDA</span>
+          </div>
+          <span class="text-xs bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full font-semibold">Mode Ujian Terkunci</span>
+        </div>
+
+        <div id="soal-teks" class="text-base font-semibold text-slate-800 leading-relaxed whitespace-pre-line">Memuat soal...</div>
+
+        <div id="soal-gambar-wrapper" class="hidden">
+          <img id="soal-gambar" src="" alt="Gambar Soal" class="max-h-80 rounded-xl border border-slate-200 shadow-sm object-contain bg-slate-50 p-2">
+        </div>
+
+        <div id="opsi-container" class="space-y-2.5"></div>
+
+        <div id="esai-container" class="hidden space-y-2">
+          <label class="block text-xs font-bold text-slate-700">Jawaban Esai / Uraian Anda:</label>
+          <textarea id="inp-jawaban-esai" rows="5" oninput="simpanJawabanEsai()" placeholder="Ketik jawaban uraian Anda di sini..." class="w-full p-3.5 border-2 border-slate-200 rounded-xl text-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 outline-none"></textarea>
+          <p class="text-[11px] text-slate-500">Jawaban esai tersimpan otomatis ke database saat Anda mengetik.</p>
+        </div>
+
+        <div class="flex justify-between pt-4 border-t">
+          <button type="button" id="btn-prev" onclick="gantiSoal(-1)" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm">
+            &larr; Sebelumnya
+          </button>
+          <button type="button" id="btn-next" onclick="gantiSoal(1)" class="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm">
+            Berikutnya &rarr;
+          </button>
+          <button type="button" id="btn-finish" onclick="konfirmasiSelesai()" class="hidden px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">
+            Kumpulkan Jawaban
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- HALAMAN APRESIASI SETELAH SELESAI UJIAN -->
+  <div id="view-apresiasi" class="hidden min-h-screen bg-gradient-to-br from-emerald-900 via-teal-800 to-slate-900 flex items-center justify-center p-6">
+    <div id="apresiasi-card" class="bg-white rounded-3xl shadow-2xl w-full max-w-xl p-8 border-2 border-emerald-300 space-y-6 text-center">
+      <div id="apresiasi-emoji" class="text-6xl">🎉🏆</div>
+      <div class="space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800">
+          Ujian Selesai • SMKS Muhammadiyah 15 Sinunukan
+        </span>
+        <h2 id="apresiasi-judul" class="text-2xl font-extrabold text-slate-900">Selamat! Anda telah menyelesaikan ujian!</h2>
+        <p id="apresiasi-pesan" class="text-sm text-slate-600">Hasil ujian Anda telah tersimpan otomatis ke database sekolah.</p>
+      </div>
+
+      <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500" id="apresiasi-mapel">Mata Pelajaran</div>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-white rounded-xl p-3 border">
+            <div class="text-[11px] font-bold text-slate-500">BENAR</div>
+            <div id="apresiasi-benar" class="text-xl font-extrabold text-emerald-700">0</div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border">
+            <div class="text-[11px] font-bold text-slate-500">SALAH</div>
+            <div id="apresiasi-salah" class="text-xl font-extrabold text-red-600">0</div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border">
+            <div class="text-[11px] font-bold text-slate-500">NILAI</div>
+            <div id="apresiasi-nilai" class="text-2xl font-extrabold text-blue-700">0</div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" onclick="keluarDariApresiasiKeLogin()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg transition text-sm">
         <i class="fas fa-sign-out-alt mr-2"></i> KELUAR KE HALAMAN LOGIN
       </button>
     </div>
   </div>
 
-  <!-- MODAL CETAK KARTU NILAI PER SISWA -->
-  <div id="modal-cetak-siswa" class="hidden fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4 overflow-y-auto">
-    <div id="kartu-cetak-box" class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full p-7 border border-slate-200 space-y-5 my-auto">
-      <div class="flex flex-wrap justify-between items-center gap-3 border-b pb-3 no-print">
-        <div class="flex items-center gap-2">
-          <i class="fas fa-id-card text-emerald-700 text-lg"></i>
-          <h3 class="font-bold text-base text-slate-800">Cetak Rekap Nilai Per Siswa</h3>
+  <!-- MODAL DISKUALIFIKASI -->
+  <div id="modal-diskualifikasi" class="hidden fixed inset-0 z-50 bg-slate-950/90 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 border-2 border-red-600 shadow-2xl text-center space-y-4">
+      <div class="w-14 h-14 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto text-2xl">
+        <i class="fas fa-ban"></i>
+      </div>
+      <h3 class="text-xl font-extrabold text-red-700">UJIAN DIHENTIKAN (DISKUALIFIKASI)</h3>
+      <p id="dq-modal-alasan" class="text-sm font-bold text-slate-800 bg-red-50 border border-red-200 rounded-xl p-3">
+        Terdeteksi pelanggaran aturan ujian.
+      </p>
+      <p id="dq-modal-status-simpan" class="text-xs text-slate-600">
+        Menyimpan status <b>DISKUALIFIKASI</b> ke server...
+      </p>
+      <button type="button" id="btn-keluar-dq" onclick="tutupModalDiskualifikasiDanKeluar()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-xl text-sm shadow">
+        <i class="fas fa-sign-out-alt mr-2"></i> KELUAR KE HALAMAN LOGIN
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL CETAK REKAP NILAI PER SISWA -->
+  <div id="modal-cetak-siswa" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4 overflow-y-auto">
+    <div id="kartu-cetak-siswa" class="bg-white rounded-2xl max-w-3xl w-full p-6 md:p-8 shadow-2xl border space-y-6 my-auto">
+      <div class="flex flex-wrap justify-between items-center gap-3 border-b pb-4 no-print">
+        <div class="flex items-center gap-2 flex-1 min-w-[220px]">
+          <label class="text-xs font-bold text-slate-700 whitespace-nowrap">Pilih Siswa:</label>
+          <select id="select-siswa-cetak" onchange="renderKartuNilaiSiswa(this.value)" class="w-full p-2 border rounded-lg text-xs font-bold bg-slate-50"></select>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <select id="select-siswa-cetak" onchange="renderKartuNilaiSiswa(this.value)" class="px-3 py-2 border rounded-lg text-xs font-bold bg-white min-w-[220px]"></select>
-          <button type="button" onclick="cetakKartuSiswaSekarang()" class="bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-2 rounded-lg text-xs font-bold shadow">
-            <i class="fas fa-print mr-1"></i> Cetak / Simpan PDF
+        <div class="flex gap-2">
+          <button type="button" onclick="cetakKartuSiswaSekarang()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-xs font-bold shadow">
+            <i class="fas fa-print mr-1"></i> Cetak Nilai Siswa
           </button>
           <button type="button" onclick="tutupModalCetakSiswa()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-3 py-2 rounded-lg text-xs font-bold">
             Tutup
@@ -67,332 +382,57 @@
         </div>
       </div>
 
-      <div class="space-y-4">
-        <div class="text-center border-b-2 border-slate-800 pb-3">
-          <h2 class="text-lg font-extrabold uppercase tracking-wide text-slate-900">SMKS Muhammadiyah 15 Sinunukan</h2>
-          <p class="text-xs text-slate-600">NPSN: 69753199 • Sinunukan, Kabupaten Mandailing Natal, Sumatera Utara</p>
-          <p class="text-xs font-bold uppercase text-emerald-800 mt-1">Laporan Hasil Ujian Berbasis Komputer (CBT)</p>
-        </div>
-
-        <div class="grid sm:grid-cols-2 gap-2 text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-          <div><span class="text-slate-500">Nama Peserta Didik:</span> <b id="cetak-nama-siswa" class="text-slate-900">-</b></div>
-          <div><span class="text-slate-500">NISN:</span> <b id="cetak-nisn-siswa" class="font-mono text-slate-900">-</b></div>
-          <div><span class="text-slate-500">Kelas / Kompetensi:</span> <b id="cetak-kelas-siswa" class="text-slate-900">-</b></div>
-          <div><span class="text-slate-500">Tanggal Cetak:</span> <b id="cetak-tanggal" class="text-slate-900">-</b></div>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left border-collapse border border-slate-300">
-            <thead>
-              <tr class="bg-slate-100 text-slate-700">
-                <th class="p-2.5 border border-slate-300 text-center w-10">No</th>
-                <th class="p-2.5 border border-slate-300">Mata Pelajaran</th>
-                <th class="p-2.5 border border-slate-300 text-center">Status</th>
-                <th class="p-2.5 border border-slate-300 text-center">Benar</th>
-                <th class="p-2.5 border border-slate-300 text-center">Salah</th>
-                <th class="p-2.5 border border-slate-300 text-center">Total Soal</th>
-                <th class="p-2.5 border border-slate-300 text-center">Nilai</th>
-              </tr>
-            </thead>
-            <tbody id="tbody-cetak-per-siswa"></tbody>
-            <tfoot>
-              <tr class="bg-slate-50 font-bold">
-                <td colspan="6" class="p-2.5 border border-slate-300 text-right">Rata-Rata Nilai Keseluruhan</td>
-                <td id="cetak-rata-nilai" class="p-2.5 border border-slate-300 text-center font-extrabold text-blue-700">0</td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-
-        <div class="flex justify-end pt-4 text-xs">
-          <div class="text-center w-56">
-            <p>Sinunukan, <span id="cetak-ttd-tanggal">-</span></p>
-            <p class="font-bold mt-0.5">Panitia / Administrator CBT</p>
-            <div class="h-14"></div>
-            <p id="cetak-nama-admin" class="font-bold underline">-</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 1. HALAMAN LOGIN (3 KOLOM: SLIDESHOW KIRI | LOGIN TENGAH | JADWAL SHOLAT KANAN) -->
-  <div id="view-login" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-emerald-900 via-teal-800 to-slate-900">
-    <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-
-      <!-- KOLOM KIRI: JAM & SLIDESHOW OTOMATIS -->
-      <div class="lg:col-span-4 bg-white/95 backdrop-blur rounded-2xl shadow-2xl overflow-hidden flex flex-col justify-between border border-emerald-200/60">
-        <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
-          <div>
-            <div class="text-[11px] uppercase tracking-wider text-emerald-300 font-bold">Waktu Real-Time</div>
-            <div id="login-clock-date" class="text-xs text-slate-300 mt-0.5">Memuat tanggal...</div>
-          </div>
-          <div id="login-clock-time" class="font-mono text-2xl font-black text-amber-400 tracking-tight">00:00:00</div>
-        </div>
-
-        <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-          <div class="relative w-full h-64 sm:h-72 rounded-xl overflow-hidden bg-slate-900 border border-slate-200">
-            <img id="slideshow-img" src="" alt="Slide Kegiatan" class="w-full h-full object-cover transition-opacity duration-500">
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-transparent p-3.5 text-white">
-              <span id="slideshow-kategori" class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-emerald-600 text-white mb-1">KEGIATAN</span>
-              <div id="slideshow-judul" class="text-sm font-bold leading-snug">SMKS Muhammadiyah 15 Sinunukan</div>
-              <div id="slideshow-sub" class="text-[11px] text-slate-200 line-clamp-1">Sekolah • Peserta Didik • Aktivitas</div>
-            </div>
-            <button type="button" onclick="geserSlideManual(-1)" title="Slide Sebelumnya" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center text-xs">
-              <i class="fas fa-chevron-left"></i>
-            </button>
-            <button type="button" onclick="geserSlideManual(1)" title="Slide Berikutnya" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center text-xs">
-              <i class="fas fa-chevron-right"></i>
-            </button>
-          </div>
-
-          <div id="slideshow-dots" class="flex items-center justify-center gap-1.5 pt-1"></div>
-        </div>
+      <div class="text-center border-b-2 border-slate-800 pb-4">
+        <h2 class="text-lg font-extrabold uppercase tracking-wide text-slate-900">SMKS MUHAMMADIYAH 15 SINUNUKAN</h2>
+        <p class="text-xs text-slate-600">NPSN: 69753199 • Jl. Pendidikan Sinunukan, Mandailing Natal, Sumatera Utara</p>
+        <h3 class="text-sm font-bold uppercase mt-2 text-emerald-800">LAPORAN HASIL UJIAN PER PESERTA DIDIK</h3>
       </div>
 
-      <!-- KOLOM TENGAH: FORM LOGIN -->
-      <div class="lg:col-span-4 bg-white rounded-2xl shadow-2xl w-full overflow-hidden flex flex-col justify-between">
-        <div>
-          <div class="bg-emerald-800 p-6 text-center text-white">
-            <div class="w-14 h-14 bg-white/15 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl">
-              <i class="fas fa-laptop-code"></i>
-            </div>
-            <h1 class="text-lg font-extrabold uppercase tracking-wide">CBT SMKS Muhammadiyah 15</h1>
-            <p class="text-xs text-emerald-200 mt-1">Sinunukan • NPSN: 69753199</p>
-          </div>
-
-          <div class="flex border-b">
-            <button type="button" onclick="switchLoginTab('SISWA')" id="tab-siswa" class="w-1/2 py-3 text-sm font-bold text-emerald-700 border-b-2 border-emerald-700 bg-emerald-50">
-              <i class="fas fa-user-graduate mr-1"></i> Peserta Didik
-            </button>
-            <button type="button" onclick="switchLoginTab('STAFF')" id="tab-staff" class="w-1/2 py-3 text-sm font-bold text-slate-500 hover:text-slate-700">
-              <i class="fas fa-user-tie mr-1"></i> Guru / Pengawas
-            </button>
-          </div>
-
-          <form onsubmit="handleLogin(event)" class="p-6 space-y-4">
-            <div id="login-notice" class="hidden p-3 rounded-lg bg-amber-100 border border-amber-300 text-amber-900 text-xs font-semibold"></div>
-            <div id="login-alert" class="hidden p-3 rounded-lg bg-red-100 text-red-700 text-xs font-semibold"></div>
-
-            <div>
-              <label id="lbl-user" class="block text-xs font-bold uppercase text-slate-600 mb-1">NISN Siswa</label>
-              <input type="text" id="inp-user" required placeholder="Masukkan NISN" class="w-full px-4 py-2.5 rounded-lg border focus:ring-2 focus:ring-emerald-600 outline-none text-sm font-semibold">
-            </div>
-
-            <div>
-              <label id="lbl-pass" class="block text-xs font-bold uppercase text-slate-600 mb-1">Password (NPSN Sekolah)</label>
-              <input type="password" id="inp-pass" required placeholder="Masukkan NPSN (69753199)" class="w-full px-4 py-2.5 rounded-lg border focus:ring-2 focus:ring-emerald-600 outline-none text-sm font-semibold">
-            </div>
-
-            <button type="submit" id="btn-login" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-lg shadow-lg transition">
-              MASUK PORTAL
-            </button>
-          </form>
-        </div>
+      <div class="grid grid-cols-2 gap-3 text-xs bg-slate-50 p-4 rounded-xl border">
+        <div><span class="text-slate-500">Nama Siswa:</span> <strong id="cetak-nama-siswa" class="text-slate-900">-</strong></div>
+        <div><span class="text-slate-500">NISN:</span> <strong id="cetak-nisn-siswa" class="font-mono text-slate-900">-</strong></div>
+        <div><span class="text-slate-500">Kelas:</span> <strong id="cetak-kelas-siswa" class="text-slate-900">-</strong></div>
+        <div><span class="text-slate-500">Tanggal Cetak:</span> <strong id="cetak-tanggal" class="text-slate-900">-</strong></div>
       </div>
 
-      <!-- KOLOM KANAN: JADWAL SHOLAT OTOMATIS SESUAI LOKASI -->
-      <div class="lg:col-span-4 bg-white/95 backdrop-blur rounded-2xl shadow-2xl overflow-hidden flex flex-col justify-between border border-emerald-200/60">
-        <div>
-          <div class="bg-teal-800 text-white px-5 py-4 flex items-center justify-between gap-2">
-            <div>
-              <div class="text-[11px] uppercase tracking-wider text-teal-200 font-bold flex items-center gap-1">
-                <i class="fas fa-mosque"></i> Jadwal Sholat Hari Ini
-              </div>
-              <div id="prayer-location-label" class="text-xs font-bold text-white mt-0.5">Menyesuaikan lokasi...</div>
-            </div>
-            <button type="button" onclick="muatJadwalSholatOtomatis()" title="Perbarui Jadwal Sholat" class="bg-white/15 hover:bg-white/25 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold">
-              <i class="fas fa-rotate-right"></i>
-            </button>
-          </div>
-
-          <div class="p-4 space-y-3">
-            <div id="prayer-next-banner" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
-              <div>
-                <div class="text-[10px] font-extrabold uppercase text-emerald-700">Waktu Sholat Berikutnya</div>
-                <div id="prayer-next-name" class="text-sm font-black text-slate-900">Memuat...</div>
-              </div>
-              <div id="prayer-next-countdown" class="font-mono text-sm font-extrabold text-emerald-700 bg-white px-2.5 py-1 rounded-lg border border-emerald-200">--:--:--</div>
-            </div>
-
-            <div id="prayer-times-list" class="divide-y divide-slate-100 border rounded-xl overflow-hidden bg-white text-xs">
-              <div class="p-4 text-center text-slate-400">Memuat jadwal sholat...</div>
-            </div>
-          </div>
-        </div>
-
-        <div id="prayer-meta-footer" class="px-5 py-3 bg-slate-50 border-t text-[11px] text-slate-500 flex justify-between items-center">
-          <span>Metode: Kemenag / MWL</span>
-          <span id="prayer-hijri-label">-</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- 2. LOBBY SISWA -->
-  <div id="view-lobby" class="hidden max-w-4xl mx-auto p-6 space-y-6">
-    <div class="bg-white rounded-2xl shadow-lg p-6 border border-slate-200">
-      <div class="flex justify-between items-center border-b pb-4 mb-5">
-        <div>
-          <h2 class="text-lg font-bold text-emerald-800" id="lobby-nama">Nama Siswa</h2>
-          <p class="text-xs text-slate-500" id="lobby-info">NISN • Kelas</p>
-        </div>
-        <button type="button" onclick="kembaliKeLogin('Anda telah keluar dari portal peserta didik.')" class="text-xs bg-red-100 text-red-600 px-3 py-1.5 rounded-lg font-bold hover:bg-red-200">Keluar</button>
-      </div>
-
-      <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-lg mb-5 text-xs text-amber-900 space-y-1">
-        <p class="font-bold"><i class="fas fa-shield-alt mr-1"></i> TATA TERTIB &amp; KEAMANAN UJIAN:</p>
-        <p>• Ujian berjalan dalam mode <b>Layar Penuh (Fullscreen)</b> dan <b>Deteksi Wajah Kamera</b>.</p>
-        <p>• Dilarang berpindah tab, mengecilkan layar, atau meninggalkan kamera (<b>3x peringatan = DISKUALIFIKASI</b>).</p>
-        <p>• Refresh halaman (F5) diperbolehkan; jawaban terakhir tersimpan otomatis.</p>
-      </div>
-
-      <div class="space-y-4">
-        <div>
-          <div class="flex justify-between items-center mb-1">
-            <label class="block text-xs font-bold uppercase text-slate-600">Pilih Mata Pelajaran Aktif</label>
-            <button type="button" onclick="muatUlangJadwalSiswa()" class="text-[11px] font-bold text-emerald-700 hover:underline">
-              <i class="fas fa-sync-alt mr-1"></i> Muat Ulang Jadwal
-            </button>
-          </div>
-          <select id="select-mapel-siswa" class="w-full p-3 rounded-lg border bg-slate-50 font-semibold text-sm outline-none focus:ring-2 focus:ring-emerald-600"></select>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Token Ujian (Dari Pengawas)</label>
-          <input type="text" id="inp-token-siswa" placeholder="Contoh: ABC123" class="w-full p-3 rounded-lg border uppercase font-mono font-bold tracking-widest text-center text-lg outline-none focus:ring-2 focus:ring-emerald-600">
-        </div>
-
-        <div id="lobby-alert" class="hidden p-3 rounded-lg bg-red-100 text-red-700 text-xs font-bold"></div>
-        <button type="button" onclick="mulaiUjian()" id="btn-mulai-ujian" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-lg transition">
-          <i class="fas fa-play-circle mr-1"></i> MULAI UJIAN (LAYAR PENUH &amp; FACE TRACKING)
-        </button>
-      </div>
-    </div>
-
-    <div class="bg-white rounded-2xl shadow-lg p-6 border border-slate-200">
-      <div class="flex justify-between items-center border-b pb-3 mb-4">
-        <h3 class="font-bold text-base text-slate-800"><i class="fas fa-poll text-blue-600 mr-1"></i> Riwayat &amp; Nilai Ujian Saya</h3>
-        <button type="button" onclick="refreshHasilSiswa()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg font-bold">
-          <i class="fas fa-sync-alt mr-1"></i> Perbarui
-        </button>
-      </div>
       <div class="overflow-x-auto">
-        <table class="w-full text-sm text-left border-collapse">
+        <table class="w-full text-xs text-left border-collapse border border-slate-300">
           <thead>
-            <tr class="bg-slate-100 text-slate-600 border-b">
-              <th class="p-3">Mata Pelajaran</th>
-              <th class="p-3">Status</th>
-              <th class="p-3">Benar</th>
-              <th class="p-3">Salah</th>
-              <th class="p-3">Total Soal</th>
-              <th class="p-3">Nilai</th>
+            <tr class="bg-slate-100 text-slate-700">
+              <th class="p-2.5 border border-slate-300 w-10 text-center">No</th>
+              <th class="p-2.5 border border-slate-300">Mata Pelajaran</th>
+              <th class="p-2.5 border border-slate-300 text-center">Status</th>
+              <th class="p-2.5 border border-slate-300 text-center">Benar</th>
+              <th class="p-2.5 border border-slate-300 text-center">Salah</th>
+              <th class="p-2.5 border border-slate-300 text-center">Total Soal</th>
+              <th class="p-2.5 border border-slate-300 text-center">Nilai</th>
             </tr>
           </thead>
-          <tbody id="tbody-hasil-siswa"></tbody>
+          <tbody id="tbody-cetak-per-siswa"></tbody>
+          <tfoot>
+            <tr class="bg-slate-50 font-bold">
+              <td colspan="6" class="p-2.5 border border-slate-300 text-right">Rata-Rata Nilai</td>
+              <td id="cetak-rata-nilai" class="p-2.5 border border-slate-300 text-center text-blue-700 font-extrabold">0</td>
+            </tr>
+          </tfoot>
         </table>
       </div>
-    </div>
-  </div>
 
-  <!-- 3. RUANG UJIAN -->
-  <div id="view-exam" class="hidden min-h-screen bg-slate-50 flex flex-col">
-    <div class="bg-slate-900 text-white px-6 py-3 flex flex-wrap justify-between items-center gap-3 shadow-md">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="text-xs bg-emerald-600 px-2 py-0.5 rounded font-bold" id="exam-mapel">MAPEL</span>
-        <span class="text-sm font-semibold" id="exam-siswa-name">Siswa</span>
-        <span id="exam-face-badge" class="text-[11px] bg-emerald-500/20 border border-emerald-400 text-emerald-200 px-2.5 py-0.5 rounded font-semibold">
-          <i class="fas fa-user-check mr-1"></i> Wajah: Menyiapkan Kamera...
-        </span>
-      </div>
-      <div class="flex items-center gap-3">
-        <div class="relative w-24 h-16 rounded border border-emerald-400 overflow-hidden bg-black">
-          <video id="exam-camera-video" autoplay muted playsinline class="w-full h-full object-cover"></video>
-          <canvas id="exam-face-overlay" width="160" height="110" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
-        </div>
-        <canvas id="exam-camera-canvas" width="160" height="110" class="hidden"></canvas>
-        <span class="text-xs text-red-400 font-bold animate-pulse"><i class="fas fa-shield-virus mr-1"></i> ANTI-CHEAT</span>
-        <div class="bg-slate-800 px-4 py-1.5 rounded-lg font-mono text-lg font-bold text-amber-400" id="exam-timer">00:00</div>
-      </div>
-    </div>
-
-    <div class="flex-1 max-w-4xl w-full mx-auto p-6">
-      <div class="bg-white rounded-2xl shadow p-6 border border-slate-200">
-        <div class="flex justify-between items-center border-b pb-3 mb-4">
-          <div class="flex items-center gap-2">
-            <span class="font-bold text-emerald-700">Soal No. <span id="soal-nomor">1</span> dari <span id="soal-total">0</span></span>
-            <span id="soal-tipe-badge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">PILIHAN GANDA</span>
-          </div>
-          <span class="text-xs text-slate-400" id="save-indicator">Tersimpan otomatis</span>
-        </div>
-
-        <p id="soal-teks" class="text-base font-medium text-slate-800 mb-4 leading-relaxed whitespace-pre-line"></p>
-
-        <div id="soal-gambar-wrapper" class="hidden mb-6 flex justify-center bg-slate-50 p-3 rounded-xl border border-slate-200">
-          <img id="soal-gambar" src="" alt="Gambar Soal" class="max-h-80 rounded-lg object-contain">
-        </div>
-
-        <div id="opsi-container" class="space-y-3"></div>
-
-        <div id="esai-container" class="hidden space-y-2">
-          <label class="block text-xs font-bold uppercase text-slate-600">Jawaban Esai Anda</label>
-          <textarea id="inp-jawaban-esai" rows="6" oninput="simpanJawabanEsai()" placeholder="Tuliskan jawaban esai Anda..." class="w-full p-3.5 rounded-xl border-2 border-slate-300 focus:border-emerald-600 outline-none text-sm leading-relaxed select-text"></textarea>
-        </div>
-
-        <div class="flex justify-between items-center mt-8 pt-4 border-t">
-          <button type="button" onclick="gantiSoal(-1)" id="btn-prev" class="px-5 py-2.5 rounded-lg bg-slate-200 hover:bg-slate-300 font-bold text-sm">
-            <i class="fas fa-arrow-left mr-1"></i> Sebelumnya
-          </button>
-          <button type="button" onclick="gantiSoal(1)" id="btn-next" class="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">
-            Selanjutnya <i class="fas fa-arrow-right ml-1"></i>
-          </button>
-          <button type="button" onclick="konfirmasiSelesai()" id="btn-finish" class="hidden px-6 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow">
-            <i class="fas fa-check-circle mr-1"></i> SELESAI &amp; KUMPULKAN
-          </button>
+      <div class="flex justify-end pt-4 text-xs">
+        <div class="text-center w-56">
+          <p class="text-slate-600">Sinunukan, <span id="cetak-ttd-tanggal">-</span></p>
+          <p class="font-bold text-slate-800 mt-1">Petugas / Administrator CBT</p>
+          <p id="cetak-nama-admin" class="font-extrabold text-slate-900 mt-14 underline">Administrator</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 3B. HALAMAN HASIL & APRESIASI -->
-  <div id="view-apresiasi" class="hidden min-h-screen bg-slate-100 flex items-center justify-center p-4">
-    <div id="apresiasi-card" class="bg-white rounded-3xl shadow-2xl w-full max-w-xl p-8 border-2 border-emerald-300 space-y-6 text-center">
-      <div id="apresiasi-emoji" class="text-7xl select-none">🎉🏆</div>
-      <div class="space-y-1">
-        <span class="inline-block text-xs font-extrabold uppercase px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
-          Ujian Selesai • <span id="apresiasi-mapel">Mata Pelajaran</span>
-        </span>
-        <h2 id="apresiasi-judul" class="text-2xl font-extrabold text-slate-900 mt-2">Selamat!</h2>
-        <p id="apresiasi-pesan" class="text-sm text-slate-700 leading-relaxed"></p>
-      </div>
-
-      <div class="grid grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
-        <div class="bg-white p-3 rounded-xl border">
-          <div class="text-[11px] font-bold uppercase text-emerald-700">Benar</div>
-          <div id="apresiasi-benar" class="text-2xl font-black text-emerald-600 mt-1">0</div>
-        </div>
-        <div class="bg-white p-3 rounded-xl border">
-          <div class="text-[11px] font-bold uppercase text-red-700">Salah</div>
-          <div id="apresiasi-salah" class="text-2xl font-black text-red-600 mt-1">0</div>
-        </div>
-        <div class="bg-white p-3 rounded-xl border">
-          <div class="text-[11px] font-bold uppercase text-blue-700">Nilai</div>
-          <div id="apresiasi-nilai" class="text-2xl font-black text-blue-700 mt-1">0</div>
-        </div>
-      </div>
-
-      <button type="button" onclick="keluarDariApresiasiKeLogin()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 rounded-xl shadow-lg transition">
-        <i class="fas fa-sign-out-alt mr-2"></i> KELUAR KE HALAMAN LOGIN
-      </button>
-    </div>
-  </div>
-
-  <!-- 4. DASHBOARD STAFF -->
-  <div id="view-staff" class="hidden min-h-screen flex flex-col">
-    <header class="bg-slate-900 text-white px-6 py-4 flex flex-wrap justify-between items-center gap-2 no-print">
+  <!-- DASHBOARD STAFF -->
+  <div id="view-staff" class="hidden min-h-screen bg-slate-100">
+    <header class="bg-slate-900 text-white px-6 py-4 shadow flex flex-wrap justify-between items-center gap-3 no-print">
       <div>
-        <span class="bg-emerald-600 text-xs font-bold px-2.5 py-1 rounded uppercase mr-2" id="staff-role-badge">ROLE</span>
+        <span class="text-xs uppercase bg-emerald-600 px-2.5 py-0.5 rounded font-bold mr-2" id="staff-role-badge">ROLE</span>
         <span class="font-bold" id="staff-name">Nama Staff</span>
       </div>
       <div class="flex flex-wrap gap-2">
@@ -766,7 +806,7 @@
               <h3 class="font-bold text-base text-slate-800">
                 <i class="fas fa-photo-film text-emerald-600 mr-1"></i> Pengaturan Slideshow &amp; Jadwal Sholat (Halaman Login)
               </h3>
-              <p class="text-xs text-slate-500">Atur foto sekolah, siswa, dan kegiatan yang berganti otomatis di sisi kiri serta mode lokasi jadwal sholat di sisi kanan.</p>
+              <p class="text-xs text-slate-500">Atur foto sekolah, siswa, dan kegiatan yang berganti otomatis di sisi kiri serta lokasi jadwal sholat di sisi kanan.</p>
             </div>
             <button type="button" onclick="resetPengaturanLoginMedia()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-3 py-1.5 rounded-lg text-xs font-bold">
               <i class="fas fa-rotate-left mr-1"></i> Reset Bawaan
@@ -829,23 +869,23 @@
               <div>
                 <label class="text-[11px] font-bold text-slate-600">Mode Penentuan Lokasi</label>
                 <select id="adm-prayer-mode" onchange="toggleFormKoordinatManual()" class="w-full p-2 border rounded text-xs font-bold bg-white mt-0.5">
-                  <option value="AUTO">Otomatis Sesuai Lokasi Siswa (Tanpa Popup Izin / Fallback Sinunukan)</option>
+                  <option value="AUTO">Otomatis Akurat (Sinunukan, Mandailing Natal • Tanpa Popup Izin)</option>
                   <option value="MANUAL">Kustom Kota / Koordinat Manual</option>
                 </select>
               </div>
 
               <div id="adm-prayer-manual-box" class="hidden space-y-2.5">
                 <div>
-                  <label class="text-[11px] font-bold text-slate-600">Label Nama Lokasi Tampilan</label>
+                  <label class="text-[11px] font-bold text-slate-600">Nama Kota / Label Lokasi</label>
                   <input type="text" id="adm-prayer-label" placeholder="Contoh: Sinunukan, Mandailing Natal" class="w-full p-2 border rounded text-xs bg-white mt-0.5">
                 </div>
                 <div class="grid grid-cols-2 gap-2.5">
                   <div>
-                    <label class="text-[11px] font-bold text-slate-600">Latitude</label>
+                    <label class="text-[11px] font-bold text-slate-600">Latitude (Opsional jika isi Kota)</label>
                     <input type="text" id="adm-prayer-lat" placeholder="1.0315" class="w-full p-2 border rounded text-xs font-mono bg-white mt-0.5">
                   </div>
                   <div>
-                    <label class="text-[11px] font-bold text-slate-600">Longitude</label>
+                    <label class="text-[11px] font-bold text-slate-600">Longitude (Opsional jika isi Kota)</label>
                     <input type="text" id="adm-prayer-lng" placeholder="99.9615" class="w-full p-2 border rounded text-xs font-mono bg-white mt-0.5">
                   </div>
                 </div>
@@ -866,7 +906,7 @@
               </button>
 
               <p class="text-[11px] text-slate-500 leading-relaxed">
-                Pada mode <b>Otomatis</b>, sistem langsung menyesuaikan jadwal sholat berdasarkan lokasi jaringan masing-masing siswa <b>tanpa memunculkan popup izin GPS</b>; bila offline/diblokir, sistem memakai koordinat default <b>Sinunukan, Mandailing Natal</b>.
+                Mode otomatis memakai koordinat akurat <b>Sinunukan, Mandailing Natal</b> (<b>1.0315, 99.9615</b>) tanpa popup izin lokasi maupun tebakan IP yang sering meleset.
               </p>
             </div>
           </div>
@@ -1024,6 +1064,14 @@
       lng: 99.9615,
       method: 20
     };
+    const KOTA_AKURAT_BAWAAN = [
+      { label: 'Sinunukan, Mandailing Natal', city: 'Sinunukan', country: 'Indonesia', lat: 1.0315, lng: 99.9615 },
+      { label: 'Panyabungan, Mandailing Natal', city: 'Panyabungan', country: 'Indonesia', lat: 0.8742, lng: 99.5614 },
+      { label: 'Kota Pinang, Labuhanbatu Selatan', city: 'Kota Pinang', country: 'Indonesia', lat: 1.8833, lng: 100.0833 },
+      { label: 'Padangsidimpuan, Sumatera Utara', city: 'Padangsidimpuan', country: 'Indonesia', lat: 1.3784, lng: 99.2729 },
+      { label: 'Medan, Sumatera Utara', city: 'Medan', country: 'Indonesia', lat: 3.5952, lng: 98.6722 },
+      { label: 'Pekanbaru, Riau', city: 'Pekanbaru', country: 'Indonesia', lat: 0.5071, lng: 101.4478 }
+    ];
 
     let currentRole = 'SISWA';
     let currentUser = null;
@@ -1302,8 +1350,8 @@
     function simpanPengaturanJadwalSholat() {
       const mode = document.getElementById('adm-prayer-mode').value;
       const label = document.getElementById('adm-prayer-label').value.trim() || DEFAULT_PRAYER_CFG.label;
-      const lat = Number(document.getElementById('adm-prayer-lat').value) || DEFAULT_PRAYER_CFG.lat;
-      const lng = Number(document.getElementById('adm-prayer-lng').value) || DEFAULT_PRAYER_CFG.lng;
+      const lat = document.getElementById('adm-prayer-lat').value.trim();
+      const lng = document.getElementById('adm-prayer-lng').value.trim();
       const method = Number(document.getElementById('adm-prayer-method').value) || 20;
 
       const cfg = { mode, label, lat, lng, method };
@@ -1371,55 +1419,47 @@
       prayerCountdownInterval = setInterval(update, 1000);
     }
 
-    async function ambilLokasiOtomatisTanpaIzin() {
-      const endpoints = [
-        async () => {
-          const res = await fetch('https://ipapi.co/json/');
-          if (!res.ok) return null;
-          const d = await res.json();
-          if (typeof d.latitude === 'number' && typeof d.longitude === 'number') {
-            return {
-              lat: d.latitude,
-              lng: d.longitude,
-              label: [d.city, d.region].filter(Boolean).join(', ') || 'Lokasi Jaringan'
-            };
-          }
-          return null;
-        },
-        async () => {
-          const res = await fetch('https://ipwho.is/');
-          if (!res.ok) return null;
-          const d = await res.json();
-          if (d && d.success && typeof d.latitude === 'number' && typeof d.longitude === 'number') {
-            return {
-              lat: d.latitude,
-              lng: d.longitude,
-              label: [d.city, d.region].filter(Boolean).join(', ') || 'Lokasi Jaringan'
-            };
-          }
-          return null;
-        }
-      ];
-
-      for (const fn of endpoints) {
-        try {
-          const loc = await fn();
-          if (loc) return loc;
-        } catch (e) {}
-      }
-
-      return {
-        lat: DEFAULT_PRAYER_CFG.lat,
-        lng: DEFAULT_PRAYER_CFG.lng,
-        label: DEFAULT_PRAYER_CFG.label
-      };
-    }
-
-    async function fetchJadwalSholatAladhan(lat, lng, method, labelLokasi) {
+    function tampilkanTimingsSholat(timings, hijri, labelLokasi) {
       const locLabelEl = document.getElementById('prayer-location-label');
       const listEl = document.getElementById('prayer-times-list');
       const hijriEl = document.getElementById('prayer-hijri-label');
 
+      prayerTimingsCache = timings;
+      if (locLabelEl) locLabelEl.innerText = labelLokasi || DEFAULT_PRAYER_CFG.label;
+      if (hijriEl && hijri?.date) hijriEl.innerText = `${hijri.date} ${hijri.month?.en || ''}`.trim();
+
+      const baris = [
+        ['Subuh', bersihkanJamSholat(timings.Fajr)],
+        ['Terbit', bersihkanJamSholat(timings.Sunrise)],
+        ['Dzuhur', bersihkanJamSholat(timings.Dhuhr)],
+        ['Ashar', bersihkanJamSholat(timings.Asr)],
+        ['Maghrib', bersihkanJamSholat(timings.Maghrib)],
+        ['Isya', bersihkanJamSholat(timings.Isha)]
+      ];
+
+      if (listEl) {
+        listEl.innerHTML = baris.map(([nama, waktu]) => `
+          <div class="flex items-center justify-between px-4 py-2.5 hover:bg-emerald-50/60">
+            <span class="font-bold text-slate-700">${nama}</span>
+            <span class="font-mono font-extrabold text-teal-800">${waktu}</span>
+          </div>`).join('');
+      }
+      mulaiCountdownSholat();
+    }
+
+    async function fetchJadwalSholatByCity(city, country, method, labelLokasi) {
+      const now = new Date();
+      const tgl = `${String(now.getDate()).padStart(2, '0')}-${String(now.getMonth() + 1).padStart(2, '0')}-${now.getFullYear()}`;
+      const url = `https://api.aladhan.com/v1/timingsByCity/${tgl}?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country || 'Indonesia')}&method=${encodeURIComponent(method)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Gagal fetch by city');
+      const json = await res.json();
+      if (!json?.data?.timings) throw new Error('Timings kosong');
+      tampilkanTimingsSholat(json.data.timings, json.data.date?.hijri, labelLokasi);
+    }
+
+    async function fetchJadwalSholatAladhan(lat, lng, method, labelLokasi) {
+      const listEl = document.getElementById('prayer-times-list');
       try {
         const now = new Date();
         const tgl = `${String(now.getDate()).padStart(2, '0')}-${String(now.getMonth() + 1).padStart(2, '0')}-${now.getFullYear()}`;
@@ -1427,31 +1467,8 @@
         const res = await fetch(url);
         if (!res.ok) throw new Error('Gagal mengambil jadwal sholat');
         const json = await res.json();
-        const timings = json?.data?.timings;
-        const hijri = json?.data?.date?.hijri;
-        if (!timings) throw new Error('Data waktu kosong');
-
-        prayerTimingsCache = timings;
-        if (locLabelEl) locLabelEl.innerText = labelLokasi || DEFAULT_PRAYER_CFG.label;
-        if (hijriEl && hijri?.date) hijriEl.innerText = `${hijri.date} ${hijri.month?.en || ''}`.trim();
-
-        const baris = [
-          ['Subuh', bersihkanJamSholat(timings.Fajr)],
-          ['Terbit', bersihkanJamSholat(timings.Sunrise)],
-          ['Dzuhur', bersihkanJamSholat(timings.Dhuhr)],
-          ['Ashar', bersihkanJamSholat(timings.Asr)],
-          ['Maghrib', bersihkanJamSholat(timings.Maghrib)],
-          ['Isya', bersihkanJamSholat(timings.Isha)]
-        ];
-
-        if (listEl) {
-          listEl.innerHTML = baris.map(([nama, waktu]) => `
-            <div class="flex items-center justify-between px-4 py-2.5 hover:bg-emerald-50/60">
-              <span class="font-bold text-slate-700">${nama}</span>
-              <span class="font-mono font-extrabold text-teal-800">${waktu}</span>
-            </div>`).join('');
-        }
-        mulaiCountdownSholat();
+        if (!json?.data?.timings) throw new Error('Data waktu kosong');
+        tampilkanTimingsSholat(json.data.timings, json.data.date?.hijri, labelLokasi);
       } catch (e) {
         if (listEl) listEl.innerHTML = '<div class="p-4 text-center text-red-600">Gagal memuat jadwal sholat. Periksa koneksi internet.</div>';
       }
@@ -1461,14 +1478,37 @@
       const cfg = ambilPengaturanSholat();
       const locLabelEl = document.getElementById('prayer-location-label');
 
-      if (cfg.mode === 'MANUAL') {
-        fetchJadwalSholatAladhan(cfg.lat, cfg.lng, cfg.method, cfg.label || DEFAULT_PRAYER_CFG.label);
+      if (cfg.mode !== 'MANUAL') {
+        if (locLabelEl) locLabelEl.innerText = DEFAULT_PRAYER_CFG.label;
+        await fetchJadwalSholatAladhan(DEFAULT_PRAYER_CFG.lat, DEFAULT_PRAYER_CFG.lng, cfg.method, DEFAULT_PRAYER_CFG.label);
         return;
       }
 
-      if (locLabelEl) locLabelEl.innerText = 'Menyesuaikan lokasi...';
-      const loc = await ambilLokasiOtomatisTanpaIzin();
-      fetchJadwalSholatAladhan(loc.lat, loc.lng, cfg.method, loc.label);
+      const labelManual = cfg.label || DEFAULT_PRAYER_CFG.label;
+      if (locLabelEl) locLabelEl.innerText = labelManual;
+
+      const kotaBawaan = KOTA_AKURAT_BAWAAN.find(k =>
+        k.label.toLowerCase() === labelManual.toLowerCase() ||
+        k.city.toLowerCase() === labelManual.toLowerCase()
+      );
+
+      if (kotaBawaan) {
+        await fetchJadwalSholatAladhan(kotaBawaan.lat, kotaBawaan.lng, cfg.method, kotaBawaan.label);
+        return;
+      }
+
+      const latNum = Number(cfg.lat);
+      const lngNum = Number(cfg.lng);
+      if (!Number.isNaN(latNum) && !Number.isNaN(lngNum) && cfg.lat !== '' && cfg.lng !== '') {
+        await fetchJadwalSholatAladhan(latNum, lngNum, cfg.method, labelManual);
+        return;
+      }
+
+      try {
+        await fetchJadwalSholatByCity(labelManual, 'Indonesia', cfg.method, labelManual);
+      } catch (e) {
+        await fetchJadwalSholatAladhan(DEFAULT_PRAYER_CFG.lat, DEFAULT_PRAYER_CFG.lng, cfg.method, DEFAULT_PRAYER_CFG.label);
+      }
     }
 
     function ambilSemuaPengaturanBobot() {
@@ -2107,8 +2147,8 @@
     function switchLoginTab(type) {
       currentRole = type;
       const isSiswa = type === 'SISWA';
-      document.getElementById('tab-siswa').className = isSiswa ? 'w-1/2 py-3 text-sm font-bold text-emerald-700 border-b-2 border-emerald-700 bg-emerald-50' : 'w-1/2 py-3 text-sm font-bold text-slate-500';
-      document.getElementById('tab-staff').className = !isSiswa ? 'w-1/2 py-3 text-sm font-bold text-emerald-700 border-b-2 border-emerald-700 bg-emerald-50' : 'w-1/2 py-3 text-sm font-bold text-slate-500';
+      document.getElementById('tab-siswa').className = isSiswa ? 'w-1/2 py-2.5 text-xs font-bold text-emerald-700 border-b-2 border-emerald-700 bg-emerald-50 rounded-tl-lg' : 'w-1/2 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-700 rounded-tl-lg';
+      document.getElementById('tab-staff').className = !isSiswa ? 'w-1/2 py-2.5 text-xs font-bold text-emerald-700 border-b-2 border-emerald-700 bg-emerald-50 rounded-tr-lg' : 'w-1/2 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-700 rounded-tr-lg';
       document.getElementById('lbl-user').innerText = isSiswa ? 'NISN Siswa' : 'Username Staff';
       document.getElementById('lbl-pass').innerText = isSiswa ? 'Password (NPSN Sekolah)' : 'Password Staff';
       document.getElementById('inp-user').placeholder = isSiswa ? 'Masukkan NISN' : 'Username Admin / Guru / Pengawas';
