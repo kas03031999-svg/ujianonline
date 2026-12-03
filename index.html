@@ -514,7 +514,7 @@
     </div>
   </footer>
 
-  <!-- MODAL ADMIN WEB LOGIN (PENGATURAN WEB UTAMA & SLIDESHOW) -->
+  <!-- MODAL ADMIN WEB LOGIN (PENGATURAN WEB UTAMA, GURU & SLIDESHOW) -->
   <div id="modal-admin-slideshow" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white text-slate-800 rounded-3xl max-w-4xl w-full p-6 shadow-2xl border space-y-5 my-auto max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b pb-3.5">
@@ -544,7 +544,7 @@
       <div id="admin-slideshow-panel" class="hidden space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-50 border border-emerald-200 px-4 py-2.5 rounded-xl text-xs">
           <span class="font-bold text-emerald-900"><i class="fas fa-check-circle text-emerald-700 mr-1"></i> Terlogin sebagai Admin Web</span>
-          <div class="flex gap-2">
+          <div class="flex flex-wrap gap-2">
             <button type="button" onclick="setTabAdminWeb('KONTEN')" id="tab-adm-konten" class="px-3 py-1 rounded-lg font-extrabold bg-emerald-700 text-white">1. Profil, Hero &amp; Link</button>
             <button type="button" onclick="setTabAdminWeb('GTK')" id="tab-adm-gtk" class="px-3 py-1 rounded-lg font-extrabold bg-white text-slate-700 border">2. Daftar Guru</button>
             <button type="button" onclick="setTabAdminWeb('SLIDE')" id="tab-adm-slide" class="px-3 py-1 rounded-lg font-extrabold bg-white text-slate-700 border">3. Slideshow Foto/Video</button>
@@ -636,19 +636,19 @@
           </button>
         </div>
 
-        <!-- TAB 2: KELOLA DAFTAR PIMPINAN & DEWAN GURU -->
+        <!-- TAB 2: KELOLA DAFTAR PIMPINAN & DEWAN GURU (TAMBAH, EDIT & HAPUS) -->
         <div id="panel-adm-gtk" class="hidden space-y-4">
           <div class="grid sm:grid-cols-3 gap-3">
             <input type="text" id="adm-gtk-nama" placeholder="Nama Guru / Pimpinan" class="px-3 py-2 border rounded-xl text-xs">
             <input type="text" id="adm-gtk-jabatan" placeholder="Jabatan / Mata Pelajaran" class="px-3 py-2 border rounded-xl text-xs">
-            <button type="button" onclick="tambahItemGTK()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-xl text-xs font-extrabold">
+            <button type="button" id="btn-simpan-gtk" onclick="tambahItemGTK()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-xl text-xs font-extrabold">
               <i class="fas fa-plus mr-1"></i> Tambah Guru
             </button>
           </div>
           <div id="adm-daftar-gtk" class="space-y-2 max-h-60 overflow-y-auto"></div>
         </div>
 
-        <!-- TAB 3: KELOLA SLIDESHOW FOTO / VIDEO KEGIATAN -->
+        <!-- TAB 3: KELOLA SLIDESHOW FOTO / VIDEO KEGIATAN (UPLOAD & URL) -->
         <div id="panel-adm-slide" class="hidden space-y-4">
           <div class="border rounded-2xl p-4 space-y-3 bg-slate-50/70">
             <h4 class="font-extrabold text-xs uppercase tracking-wider text-slate-700">Tambah / Simpan Item Slideshow Kegiatan</h4>
@@ -661,6 +661,15 @@
               <input type="number" id="slide-urutan-input" value="1" min="1" placeholder="Urutan" class="px-3 py-2 border rounded-xl text-xs bg-white">
             </div>
             <input type="text" id="slide-url-input" placeholder="URL Foto (.jpg/.png), URL Video (.mp4), atau link YouTube" class="w-full px-3 py-2 border rounded-xl text-xs bg-white">
+            <div class="grid sm:grid-cols-2 gap-3 items-center bg-white p-3 rounded-xl border">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Upload File Foto / Video dari Perangkat</label>
+                <input type="file" id="slide-file-input" accept="image/*,video/mp4,video/webm" onchange="prosesUploadMediaSlide(this)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-extrabold file:bg-emerald-50 file:text-emerald-800 hover:file:bg-emerald-100">
+              </div>
+              <div id="slide-upload-status" class="text-[11px] font-semibold text-slate-500">
+                Pilih foto (JPG/PNG/WEBP) atau video (MP4/WEBM), atau isi URL di kolom atas.
+              </div>
+            </div>
             <input type="text" id="slide-ket-input" placeholder="Keterangan singkat kegiatan..." class="w-full px-3 py-2 border rounded-xl text-xs bg-white">
             <button type="button" onclick="simpanItemSlideshow()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold">
               <i class="fas fa-plus-circle mr-1"></i> Simpan ke Slideshow Beranda
@@ -709,6 +718,7 @@
     };
 
     let webConfig = JSON.parse(JSON.stringify(WEB_CONFIG_DEFAULT));
+    let indexEditGTK = null;
 
     const SLIDE_DEFAULT = [
       {
@@ -838,16 +848,43 @@
     function tambahItemGTK() {
       const nama = document.getElementById('adm-gtk-nama').value.trim();
       const jabatan = document.getElementById('adm-gtk-jabatan').value.trim();
+      const btn = document.getElementById('btn-simpan-gtk');
       if (!nama || !jabatan) return alert('Nama dan jabatan guru wajib diisi.');
+
       webConfig.gtk = webConfig.gtk || [];
-      webConfig.gtk.push({ nama, jabatan });
+      if (indexEditGTK !== null && webConfig.gtk[indexEditGTK]) {
+        webConfig.gtk[indexEditGTK] = { nama, jabatan };
+        indexEditGTK = null;
+        if (btn) btn.innerHTML = '<i class="fas fa-plus mr-1"></i> Tambah Guru';
+      } else {
+        webConfig.gtk.push({ nama, jabatan });
+      }
+
       document.getElementById('adm-gtk-nama').value = '';
       document.getElementById('adm-gtk-jabatan').value = '';
       simpanPengaturanWebUtama();
       renderDaftarAdminGTK();
     }
 
+    function mulaiEditGTK(idx) {
+      const item = (webConfig.gtk || [])[idx];
+      if (!item) return;
+      indexEditGTK = idx;
+      document.getElementById('adm-gtk-nama').value = item.nama || '';
+      document.getElementById('adm-gtk-jabatan').value = item.jabatan || '';
+      const btn = document.getElementById('btn-simpan-gtk');
+      if (btn) btn.innerHTML = '<i class="fas fa-check mr-1"></i> Simpan Perubahan';
+      document.getElementById('adm-gtk-nama').focus();
+    }
+
     function hapusItemGTK(idx) {
+      if (indexEditGTK === idx) {
+        indexEditGTK = null;
+        document.getElementById('adm-gtk-nama').value = '';
+        document.getElementById('adm-gtk-jabatan').value = '';
+        const btn = document.getElementById('btn-simpan-gtk');
+        if (btn) btn.innerHTML = '<i class="fas fa-plus mr-1"></i> Tambah Guru';
+      }
       webConfig.gtk.splice(idx, 1);
       simpanPengaturanWebUtama();
       renderDaftarAdminGTK();
@@ -858,8 +895,15 @@
       if (!wrap) return;
       wrap.innerHTML = (webConfig.gtk || []).map((g, i) => `
         <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border bg-slate-50 text-xs">
-          <div><strong>${g.nama}</strong> <span class="text-slate-500">— ${g.jabatan}</span></div>
-          <button type="button" onclick="hapusItemGTK(${i})" class="px-2 py-1 rounded bg-red-100 text-red-700 font-bold"><i class="fas fa-trash"></i></button>
+          <div class="min-w-0"><strong>${g.nama}</strong> <span class="text-slate-500">— ${g.jabatan}</span></div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="mulaiEditGTK(${i})" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-bold hover:bg-amber-200">
+              <i class="fas fa-pen mr-1"></i> Edit
+            </button>
+            <button type="button" onclick="hapusItemGTK(${i})" class="px-2.5 py-1 rounded-lg bg-red-100 text-red-700 font-bold hover:bg-red-200">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
         </div>
       `).join('');
     }
@@ -872,6 +916,48 @@
       document.getElementById('tab-adm-konten').className = tab === 'KONTEN' ? 'px-3 py-1 rounded-lg font-extrabold bg-emerald-700 text-white' : 'px-3 py-1 rounded-lg font-extrabold bg-white text-slate-700 border';
       document.getElementById('tab-adm-gtk').className = tab === 'GTK' ? 'px-3 py-1 rounded-lg font-extrabold bg-emerald-700 text-white' : 'px-3 py-1 rounded-lg font-extrabold bg-white text-slate-700 border';
       document.getElementById('tab-adm-slide').className = tab === 'SLIDE' ? 'px-3 py-1 rounded-lg font-extrabold bg-emerald-700 text-white' : 'px-3 py-1 rounded-lg font-extrabold bg-white text-slate-700 border';
+    }
+
+    async function prosesUploadMediaSlide(inputEl) {
+      const file = inputEl?.files?.[0];
+      const statusEl = document.getElementById('slide-upload-status');
+      const urlInput = document.getElementById('slide-url-input');
+      const tipeSelect = document.getElementById('slide-tipe-input');
+      if (!file) return;
+
+      const isVideo = file.type.startsWith('video/');
+      if (tipeSelect) tipeSelect.value = isVideo ? 'VIDEO' : 'FOTO';
+
+      if (statusEl) statusEl.innerText = `Mengunggah ${file.name}...`;
+
+      const ext = (file.name.split('.').pop() || (isVideo ? 'mp4' : 'jpg')).toLowerCase();
+      const pathFile = `slideshow/${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
+
+      try {
+        const { error } = await db.storage.from('media-sekolah').upload(pathFile, file, {
+          cacheControl: '3600',
+          upsert: false
+        });
+        if (error) throw error;
+
+        const { data: pub } = db.storage.from('media-sekolah').getPublicUrl(pathFile);
+        if (pub?.publicUrl && urlInput) {
+          urlInput.value = pub.publicUrl;
+          if (statusEl) statusEl.innerHTML = `<span class="text-emerald-700 font-bold"><i class="fas fa-check-circle mr-1"></i> Terunggah ke Supabase Storage. Klik "Simpan ke Slideshow Beranda".</span>`;
+          return;
+        }
+      } catch (err) {
+        if (!isVideo && file.size <= 1500000) {
+          const reader = new FileReader();
+          reader.onload = () => {
+            if (urlInput) urlInput.value = reader.result;
+            if (statusEl) statusEl.innerHTML = `<span class="text-amber-700 font-bold">Mode lokal siap (buat bucket "media-sekolah" di Storage agar tersimpan di cloud).</span>`;
+          };
+          reader.readAsDataURL(file);
+          return;
+        }
+        if (statusEl) statusEl.innerHTML = `<span class="text-red-600 font-bold">Gagal upload: pastikan bucket "media-sekolah" sudah dibuat di Supabase Storage.</span>`;
+      }
     }
 
     function ekstrakYoutubeId(url) {
@@ -1011,7 +1097,7 @@
       const keterangan = document.getElementById('slide-ket-input').value.trim();
 
       if (!judul_kegiatan || !url_media) {
-        alert('Nama kegiatan dan URL foto/video wajib diisi.');
+        alert('Nama kegiatan dan URL / file foto atau video wajib diisi.');
         return;
       }
 
@@ -1036,6 +1122,8 @@
       document.getElementById('slide-judul-input').value = '';
       document.getElementById('slide-url-input').value = '';
       document.getElementById('slide-ket-input').value = '';
+      if (document.getElementById('slide-file-input')) document.getElementById('slide-file-input').value = '';
+      if (document.getElementById('slide-upload-status')) document.getElementById('slide-upload-status').innerText = 'Pilih foto (JPG/PNG/WEBP) atau video (MP4/WEBM), atau isi URL di kolom atas.';
 
       tampilkanSlide(0);
       renderDaftarAdminSlide();
