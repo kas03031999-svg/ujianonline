@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMKS Muhammadiyah 15 Sinunukan — Sekolah Pusat Keunggulan Vokasi</title>
+  <meta name="description" content="Website Resmi SMKS Muhammadiyah 15 Sinunukan (NPSN: 69753199), Mandailing Natal, Sumatera Utara. Kompetensi Keahlian Akuntansi dan Keuangan Lembaga (AKL)." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- TOP BAR INFO & JADWAL SHOLAT -->
+  <div class="bg-emerald-950 text-emerald-100 text-xs py-2 px-4 border-b border-emerald-900">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-4">
+        <span><i class="fas fa-id-card text-amber-400 mr-1.5"></i>NPSN: <strong>69753199</strong></span>
+        <span class="hidden sm:inline"><i class="fas fa-map-marker-alt text-amber-400 mr-1.5"></i>Jl. Pendidikan Sinunukan, Kab. Mandailing Natal, Sumatera Utara</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="top-prayer-info" class="bg-emerald-900/90 border border-emerald-700 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-amber-300">
+          <i class="fas fa-mosque mr-1"></i> Memuat jadwal sholat Sinunukan...
+        </span>
+        <span id="top-clock" class="font-mono font-bold text-white hidden md:inline">--:--:-- WIB</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR UTAMA -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <a href="#beranda" class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-700 to-teal-800 text-white flex items-center justify-center text-xl shadow-md">
+          <i class="fas fa-school"></i>
+        </div>
+        <div>
+          <div class="text-sm sm:text-base font-extrabold text-emerald-950 leading-tight tracking-tight">
+            SMKS MUHAMMADIYAH 15 SINUNUKAN
+          </div>
+          <div class="text-[11px] font-semibold text-emerald-700">
+            Unggul • Islami • Siap Kerja &amp; Wirausaha
+          </div>
+        </div>
+      </a>
+
+      <!-- MENU DESKTOP -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-700">
+        <a href="#beranda" class="hover:text-emerald-700 transition">Beranda</a>
+        <a href="#profil" class="hover:text-emerald-700 transition">Profil</a>
+        <a href="#jurusan" class="hover:text-emerald-700 transition">Kompetensi Keahlian</a>
+        <a href="#layanan" class="hover:text-emerald-700 transition">Layanan Digital</a>
+        <a href="#gtk" class="hover:text-emerald-700 transition">Tenaga Pendidik</a>
+        <a href="#kontak" class="hover:text-emerald-700 transition">PPDB &amp; Kontak</a>
+      </nav>
+
+      <!-- TOMBOL PORTAL CBT -->
+      <div class="flex items-center gap-2">
+        <a href="cbt.html" class="btn-link-cbt bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shadow-md hover:shadow-lg transition flex items-center gap-2">
+          <i class="fas fa-laptop-code text-amber-300"></i>
+          <span>Portal CBT</span>
+        </a>
+        <button type="button" onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-xl border border-slate-200 text-slate-700 flex items-center justify-center">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- MENU MOBILE -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-2 text-sm font-bold text-slate-700">
+      <a href="#beranda" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-emerald-700">Beranda</a>
+      <a href="#profil" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-emerald-700">Profil Sekolah</a>
+      <a href="#jurusan" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-emerald-700">Kompetensi Keahlian (AKL)</a>
+      <a href="#layanan" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-emerald-700">Layanan Digital &amp; CBT</a>
+      <a href="#gtk" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-emerald-700">Tenaga Pendidik</a>
+      <a href="#kontak" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-emerald-700">PPDB &amp; Kontak</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="beranda" class="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white">
+    <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <span class="inline-flex items-center gap-2 bg-emerald-800/80 border border-emerald-600/70 text-amber-300 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full">
+          <i class="fas fa-award"></i> Sekolah Menengah Kejuruan Swasta • NPSN 69753199
+        </span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+          Mencetak Generasi Vokasi <span class="text-amber-400">Kompeten, Berakhlak Islami,</span> &amp; Melek Teknologi
+        </h1>
+        <p class="text-sm sm:text-base text-emerald-100 leading-relaxed max-w-2xl">
+          Selamat datang di portal resmi <strong>SMKS Muhammadiyah 15 Sinunukan</strong>. Kami menghadirkan pendidikan kejuruan berbasis praktik industri, ekosistem pembelajaran digital, serta sistem evaluasi Computer-Based Test (CBT) terintegrasi.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="cbt.html" class="btn-link-cbt bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold px-6 py-3.5 rounded-xl shadow-lg transition text-sm flex items-center gap-2">
+            <i class="fas fa-play-circle"></i> Masuk Ujian Online (CBT)
+          </a>
+          <a href="#layanan" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold px-6 py-3.5 rounded-xl transition text-sm flex items-center gap-2">
+            <i class="fas fa-grid-2"></i> Layanan Akademik Digital
+          </a>
+        </div>
+
+        <!-- STATISTIK SINGKAT -->
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-emerald-800/80 max-w-lg">
+          <div>
+            <div class="text-2xl font-extrabold text-amber-400">AKL</div>
+            <div class="text-xs text-emerald-200">Kompetensi Keahlian</div>
+          </div>
+          <div>
+            <div class="text-2xl font-extrabold text-amber-400">100%</div>
+            <div class="text-xs text-emerald-200">Ujian Berbasis CBT</div>
+          </div>
+          <div>
+            <div class="text-2xl font-extrabold text-amber-400">PKL</div>
+            <div class="text-xs text-emerald-200">Mitra Dunia Usaha</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KARTU AKSES CEPAT DI HERO -->
+      <div class="lg:col-span-5">
+        <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl border border-emerald-200 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+                Akses Cepat Sistem Sekolah
+              </span>
+              <h2 class="text-lg font-extrabold text-slate-900 mt-1.5">Portal Terpadu Siswa &amp; Guru</h2>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">
+              <i class="fas fa-rocket"></i>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <a href="cbt.html" class="btn-link-cbt group flex items-center justify-between p-4 rounded-2xl bg-emerald-50 hover:bg-emerald-700 border border-emerald-200 transition">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-emerald-700 group-hover:bg-white text-white group-hover:text-emerald-800 flex items-center justify-center font-bold transition">
+                  <i class="fas fa-desktop"></i>
+                </div>
+                <div>
+                  <div class="font-extrabold text-sm text-emerald-950 group-hover:text-white">Portal Ujian Online (CBT)</div>
+                  <div class="text-xs text-slate-600 group-hover:text-emerald-100">Login NISN Siswa, Pengawas &amp; Bank Soal</div>
+                </div>
+              </div>
+              <i class="fas fa-arrow-right text-emerald-700 group-hover:text-white"></i>
+            </a>
+
+            <a href="#layanan" class="group flex items-center justify-between p-4 rounded-2xl bg-slate-50 hover:bg-slate-800 border border-slate-200 transition">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold">
+                  <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div>
+                  <div class="font-extrabold text-sm text-slate-900 group-hover:text-white">Pengumuman Kelulusan &amp; SKL</div>
+                  <div class="text-xs text-slate-500 group-hover:text-slate-300">Cek status kelulusan kelas XII via NISN</div>
+                </div>
+              </div>
+              <i class="fas fa-arrow-right text-slate-400 group-hover:text-white"></i>
+            </a>
+
+            <a href="#kontak" class="group flex items-center justify-between p-4 rounded-2xl bg-slate-50 hover:bg-amber-500 border border-slate-200 transition">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-amber-500 group-hover:bg-white text-white group-hover:text-amber-600 flex items-center justify-center font-bold transition">
+                  <i class="fas fa-user-plus"></i>
+                </div>
+                <div>
+                  <div class="font-extrabold text-sm text-slate-900 group-hover:text-emerald-950">Pendaftaran Peserta Didik Baru</div>
+                  <div class="text-xs text-slate-500 group-hover:text-emerald-950">Informasi PPDB Tahun Ajaran Berjalan</div>
+                </div>
+              </div>
+              <i class="fas fa-arrow-right text-slate-400 group-hover:text-emerald-950"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFIL & SAMBUTAN KEPALA SEKOLAH -->
+  <section id="profil" class="py-16 md:py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-5">
+        <div class="bg-gradient-to-br from-emerald-800 to-teal-900 rounded-3xl p-7 text-white shadow-xl space-y-5">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-amber-400 text-emerald-950 flex items-center justify-center text-2xl font-extrabold shadow">
+              <i class="fas fa-user-tie"></i>
+            </div>
+            <div>
+              <span class="text-[11px] uppercase tracking-wider font-bold text-amber-300">Kepala Sekolah</span>
+              <h3 class="text-lg font-extrabold">Kuntarsih, S.Pd.</h3>
+              <p class="text-xs text-emerald-200">SMKS Muhammadiyah 15 Sinunukan</p>
+            </div>
+          </div>
+          <blockquote class="text-sm text-emerald-50 italic leading-relaxed border-l-4 border-amber-400 pl-4">
+            "Kami berkomitmen menghadirkan layanan pendidikan vokasi yang adaptif terhadap perkembangan teknologi digital tanpa meninggalkan nilai-nilai keislaman dan karakter disiplin bagi setiap peserta didik di Sinunukan."
+          </blockquote>
+          <div class="pt-2 text-xs text-emerald-200 flex items-center justify-between border-t border-emerald-700/70">
+            <span>NPSN: 69753199</span>
+            <span>Mandailing Natal • Sumatera Utara</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-5">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
+          Tentang Sekolah
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          Visi, Misi &amp; Komitmen Mutu Pendidikan
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          <strong>SMKS Muhammadiyah 15 Sinunukan</strong> merupakan amal usaha Muhammadiyah di bidang pendidikan kejuruan yang berlokasi di Kecamatan Sinunukan, Kabupaten Mandailing Natal, Sumatera Utara. Sekolah memadukan kurikulum nasional, praktik administrasi keuangan modern, serta literasi digital.
+        </p>
+        <div class="grid sm:grid-cols-2 gap-4 pt-2">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-extrabold text-sm text-emerald-800"><i class="fas fa-bullseye mr-1.5 text-emerald-600"></i> Visi Sekolah</div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Terwujudnya tamatan yang berakhlak mulia, kompeten dalam bidang keuangan dan teknologi digital, mandiri, serta berdaya saing di dunia kerja maupun wirausaha.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-extrabold text-sm text-emerald-800"><i class="fas fa-check-circle mr-1.5 text-emerald-600"></i> Misi Utama</div>
+            <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside">
+              <li>Menanamkan nilai Al-Islam dan Kemuhammadiyahan.</li>
+              <li>Menyelenggarakan pembelajaran &amp; CBT berbasis digital.</li>
+              <li>Memperkuat kemitraan PKL dengan instansi lokal.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KOMPETENSI KEAHLIAN -->
+  <section id="jurusan" class="py-16 md:py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
+          Program Keahlian
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          Akuntansi dan Keuangan Lembaga (AKL)
+        </h2>
+        <p class="text-sm text-slate-600">
+          Membekali siswa kelas X, XI, dan XII dengan keahlian pengelolaan siklus akuntansi perusahaan, lembaga keuangan, perpajakan, hingga aplikasi komputer akuntansi.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition space-y-3">
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">
+            <i class="fas fa-calculator"></i>
+          </div>
+          <h3 class="font-extrabold text-base text-slate-900">Akuntansi Dasar &amp; Keuangan</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Penyusunan jurnal umum, buku besar, neraca lajur, laporan laba rugi, arus kas, serta administrasi kas bank sesuai standar akuntansi berlaku.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition space-y-3">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl">
+            <i class="fas fa-laptop-file"></i>
+          </div>
+          <h3 class="font-extrabold text-base text-slate-900">Komputerisasi &amp; Koding</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Penguasaan pengolah angka (spreadsheet), aplikasi akuntansi digital, informatika, serta dasar pemrograman untuk mendukung efisiensi administrasi modern.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition space-y-3">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl">
+            <i class="fas fa-handshake"></i>
+          </div>
+          <h3 class="font-extrabold text-base text-slate-900">Praktik Kerja Lapangan (PKL)</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Pengalaman kerja langsung bagi siswa di instansi mitra strategis seperti <strong>Kantor Pos Cabang Sinunukan</strong>, <strong>KUD Cahaya Sinunukan</strong>, dan unit usaha lainnya.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EKOSISTEM LAYANAN DIGITAL SEKOLAH -->
+  <section id="layanan" class="py-16 md:py-20 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
+            Ekosistem Digital
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            Layanan Akademik &amp; Ujian Online
+          </h2>
+          <p class="text-sm text-slate-600 max-w-2xl">
+            Seluruh layanan ujian, pembelajaran jarak jauh, hingga administrasi kelulusan terintegrasi dalam satu pintu untuk memudahkan siswa, guru, dan orang tua.
+          </p>
+        </div>
+        <a href="cbt.html" class="btn-link-cbt inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow self-start">
+          <i class="fas fa-external-link-alt"></i> Buka Aplikasi CBT
+        </a>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="rounded-2xl border-2 border-emerald-600 bg-emerald-50/40 p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span class="inline-block text-[10px] font-extrabold uppercase bg-emerald-700 text-white px-2.5 py-0.5 rounded-full">Utama</span>
+            <h3 class="font-extrabold text-base text-slate-900">Portal CBT Sekolah</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Pelaksanaan PTS, PAS, dan ujian sekolah berbasis komputer/HP dengan login NISN, token ujian, serta pengawasan real-time.
+            </p>
+          </div>
+          <a href="cbt.html" class="btn-link-cbt w-full text-center bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-2.5 rounded-xl transition">
+            Buka Portal CBT &rarr;
+          </a>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span class="inline-block text-[10px] font-extrabold uppercase bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full">Pembelajaran</span>
+            <h3 class="font-extrabold text-base text-slate-900">Portal PJJ &amp; Modul</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Akses materi interaktif mata pelajaran, presensi daring siswa, dan evaluasi mandiri terintegrasi.
+            </p>
+          </div>
+          <button type="button" onclick="bukaModalInfo('Portal Pembelajaran Jarak Jauh (PJJ)', 'Siswa dapat mengakses modul pembelajaran digital dan presensi daring melalui tautan kelas yang dibagikan oleh guru mata pelajaran masing-masing.')" class="w-full text-center bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold py-2.5 rounded-xl transition">
+            Info Akses PJJ
+          </button>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span class="inline-block text-[10px] font-extrabold uppercase bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-full">Administrasi</span>
+            <h3 class="font-extrabold text-base text-slate-900">Kartu Pelajar &amp; Ujian</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Penerbitan kartu identitas peserta didik, kartu peserta ujian ber-NISN, dan denah ruang ujian terstandar.
+            </p>
+          </div>
+          <button type="button" onclick="bukaModalInfo('Layanan Kartu Pelajar & Kartu Ujian', 'Pencetakan Kartu Pelajar dan Kartu Peserta Ujian dikelola oleh operator sekolah berdasarkan data NISN aktif siswa.')" class="w-full text-center bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold py-2.5 rounded-xl transition">
+            Detail Layanan
+          </button>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span class="inline-block text-[10px] font-extrabold uppercase bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">Kelulusan</span>
+            <h3 class="font-extrabold text-base text-slate-900">Portal Kelulusan &amp; SKL</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Pengumuman kelulusan siswa kelas XII secara daring dilengkapi verifikasi NISN dan unduhan Surat Keterangan Lulus.
+            </p>
+          </div>
+          <button type="button" onclick="bukaModalInfo('Portal Pengumuman Kelulusan', 'Portal kelulusan dibuka sesuai jadwal resmi pengumuman kelulusan SMK. Siswa login menggunakan NISN untuk melihat status dan mengunduh SKL.')" class="w-full text-center bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold py-2.5 rounded-xl transition">
+            Info Kelulusan
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GURU & TENAGA KEPENDIDIKAN -->
+  <section id="gtk" class="py-16 md:py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
+          SDM Pendidik
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          Pimpinan &amp; Dewan Guru
+        </h2>
+        <p class="text-sm text-slate-600">
+          Tenaga pendidik profesional yang membimbing siswa kelas X, XI, dan XII di SMKS Muhammadiyah 15 Sinunukan.
+        </p>
+      </div>
+
+      <div id="grid-gtk" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- PPDB & KONTAK SEKOLAH -->
+  <section id="kontak" class="py-16 md:py-20 bg-emerald-950 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <span class="inline-block text-xs font-extrabold uppercase tracking-wider bg-amber-400 text-emerald-950 px-3 py-1 rounded-full">
+          Penerimaan Peserta Didik Baru (PPDB)
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">
+          Bergabung Bersama SMKS Muhammadiyah 15 Sinunukan
+        </h2>
+        <p class="text-sm text-emerald-100 leading-relaxed max-w-2xl">
+          Siapkan masa depan karier dan wirausaha Anda di bidang Akuntansi &amp; Keuangan Lembaga dengan lingkungan belajar religius, fasilitas praktik memadai, dan sistem ujian modern.
+        </p>
+        <div class="grid sm:grid-cols-2 gap-4 pt-2 text-xs">
+          <div class="bg-emerald-900/70 border border-emerald-800 p-4 rounded-2xl space-y-1">
+            <div class="font-bold text-amber-300"><i class="fas fa-map-pin mr-1.5"></i> Alamat Kampus</div>
+            <p class="text-emerald-100">Jl. Pendidikan Sinunukan, Kec. Sinunukan, Kab. Mandailing Natal, Sumatera Utara</p>
+          </div>
+          <div class="bg-emerald-900/70 border border-emerald-800 p-4 rounded-2xl space-y-1">
+            <div class="font-bold text-amber-300"><i class="fas fa-clock mr-1.5"></i> Jam Layanan Sekolah</div>
+            <p class="text-emerald-100">Senin – Sabtu: 07.30 – 14.00 WIB</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-white text-slate-800 rounded-3xl p-6 shadow-xl space-y-4">
+        <h3 class="font-extrabold text-base text-slate-900">Formulir Minat PPDB / Pertanyaan</h3>
+        <form onsubmit="kirimPesanPPDB(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Nama Calon Siswa / Wali</label>
+            <input type="text" id="ppdb-nama" required placeholder="Masukkan nama lengkap" class="w-full px-3.5 py-2 border rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-600">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Asal Sekolah (SMP/MTs)</label>
+            <input type="text" id="ppdb-asal" required placeholder="Contoh: SMPN 1 Sinunukan" class="w-full px-3.5 py-2 border rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-600">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Nomor WhatsApp Aktif</label>
+            <input type="tel" id="ppdb-wa" required placeholder="08xxxxxxxxxx" class="w-full px-3.5 py-2 border rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-600">
+          </div>
+          <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold py-2.5 rounded-xl text-sm shadow transition">
+            <i class="fas fa-paper-plane mr-1.5"></i> Kirim Data Pendaftaran Awal
+          </button>
+        </form>
+        <div id="ppdb-feedback" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-semibold"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 text-xs py-8 px-4 border-t border-slate-900">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="font-bold text-white">SMKS Muhammadiyah 15 Sinunukan</span> • NPSN: 69753199
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#beranda" class="hover:text-white">Beranda</a>
+        <a href="#jurusan" class="hover:text-white">Program AKL</a>
+        <a href="cbt.html" class="btn-link-cbt text-emerald-400 hover:text-emerald-300 font-bold">Portal CBT</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL INFORMASI LAYANAN -->
+  <div id="modal-info" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border space-y-4">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 id="modal-info-judul" class="font-extrabold text-base text-slate-900">Informasi</h3>
+        <button type="button" onclick="tutupModalInfo()" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times"></i></button>
+      </div>
+      <p id="modal-info-isi" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <a href="cbt.html" class="btn-link-cbt bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-xl text-xs font-bold">Ke Portal CBT</a>
+        <button type="button" onclick="tutupModalInfo()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-4 py-2 rounded-xl text-xs font-bold">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Ubah link ini jika file CBT disimpan dengan nama/URL berbeda (misal: 'cbt.html' atau URL GitHub Pages CBT)
+    const LINK_PORTAL_CBT = 'cbt.html';
+
+    const DATA_GTK = [
+      { nama: 'Kuntarsih, S.Pd.', jabatan: 'Kepala Sekolah & Guru Matematika, Koding, Informatika' },
+      { nama: 'Kasmir, S.Pd., Gr.', jabatan: 'Guru Bahasa Inggris & Koordinator Sistem Digital / CBT' },
+      { nama: 'Fadhilah Fitriah Lubis, S.M., Gr.', jabatan: 'Guru Dasar-Dasar Akuntansi & Kewirausahaan' },
+      { nama: 'Elni M.', jabatan: 'Guru Akuntansi & Kewirausahaan Kelas XII' },
+      { nama: 'Sri Wahyuni', jabatan: 'Guru Akuntansi Kelas XI' },
+      { nama: 'Nur Meito', jabatan: 'Guru Bahasa Indonesia & Sejarah' },
+      { nama: 'Meizarni', jabatan: 'Guru Pendidikan Pancasila (PKN) & PJOK' },
+      { nama: 'Khoirunnisa', jabatan: 'Guru PAI, PIB & Kemuhammadiyahan (KMD)' },
+      { nama: 'Yuni', jabatan: 'Guru Projek IPAS' }
+    ];
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function bukaModalInfo(judul, isi) {
+      document.getElementById('modal-info-judul').innerText = judul;
+      document.getElementById('modal-info-isi').innerText = isi;
+      document.getElementById('modal-info').classList.remove('hidden');
+    }
+
+    function tutupModalInfo() {
+      document.getElementById('modal-info').classList.add('hidden');
+    }
+
+    function renderDaftarGTK() {
+      const grid = document.getElementById('grid-gtk');
+      if (!grid) return;
+      grid.innerHTML = DATA_GTK.map(g => `
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center font-extrabold text-sm shrink-0">
+            ${g.nama.charAt(0)}
+          </div>
+          <div class="min-w-0">
+            <div class="font-extrabold text-sm text-slate-900 truncate">${g.nama}</div>
+            <div class="text-xs text-slate-500 line-clamp-2">${g.jabatan}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function kirimPesanPPDB(e) {
+      e.preventDefault();
+      const nama = document.getElementById('ppdb-nama').value.trim();
+      const asal = document.getElementById('ppdb-asal').value.trim();
+      const wa = document.getElementById('ppdb-wa').value.trim();
+      const fb = document.getElementById('ppdb-feedback');
+      fb.innerHTML = `Terima kasih <strong>${nama}</strong> (${asal}). Data pendaftaran awal dengan kontak <strong>${wa}</strong> telah dicatat. Silakan datang langsung ke kampus SMKS Muhammadiyah 15 Sinunukan untuk verifikasi berkas.`;
+      fb.classList.remove('hidden');
+      e.target.reset();
+    }
+
+    function mulaiJamTopBar() {
+      const el = document.getElementById('top-clock');
+      const update = () => {
+        if (el) el.innerText = new Date().toLocaleTimeString('id-ID', { hour12: false }) + ' WIB';
+      };
+      update();
+      setInterval(update, 1000);
+    }
+
+    async function muatJadwalSholatSinunukan() {
+      const infoEl = document.getElementById('top-prayer-info');
+      try {
+        const now = new Date();
+        const tgl = `${String(now.getDate()).padStart(2, '0')}-${String(now.getMonth() + 1).padStart(2, '0')}-${now.getFullYear()}`;
+        const url = `https://api.aladhan.com/v1/timings/${tgl}?latitude=1.0315&longitude=99.9615&method=20`;
+        const res = await fetch(url);
+        const json = await res.json();
+        const t = json?.data?.timings;
+        if (t && infoEl) {
+          const bersih = s => String(s || '').replace(/\s*\(.*\)/, '').trim().slice(0, 5);
+          infoEl.innerHTML = `<i class="fas fa-mosque mr-1"></i> Sinunukan: Subuh ${bersih(t.Fajr)} • Dzuhur ${bersih(t.Dhuhr)} • Ashar ${bersih(t.Asr)} • Maghrib ${bersih(t.Maghrib)} • Isya ${bersih(t.Isha)}`;
+        }
+      } catch (e) {
+        if (infoEl) infoEl.innerHTML = '<i class="fas fa-mosque mr-1"></i> Wilayah Sinunukan, Mandailing Natal';
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.btn-link-cbt').forEach(el => el.setAttribute('href', LINK_PORTAL_CBT));
+      renderDaftarGTK();
+      mulaiJamTopBar();
+      muatJadwalSholatSinunukan();
+    });
+  </script>
+</body>
+</html>
