@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kartu Pelajar, Kartu Ujian &amp; Denah — SMKS Muhammadiyah 15 Sinunukan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; }
+      .page-break { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+  <header class="bg-emerald-900 text-white px-6 py-4 shadow no-print">
+    <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-3">
+      <div>
+        <h1 class="font-extrabold text-base sm:text-lg">LAYANAN KARTU PELAJAR, KARTU UJIAN &amp; DENAH</h1>
+        <p class="text-xs text-emerald-200">SMKS Muhammadiyah 15 Sinunukan • Kepala Sekolah: Kuntarsih, S.Pd.</p>
+      </div>
+      <div class="flex gap-2">
+        <a href="index.html" class="bg-white/15 hover:bg-white/25 px-3.5 py-1.5 rounded-lg text-xs font-bold"><i class="fas fa-home mr-1"></i> Beranda Sekolah</a>
+        <button type="button" onclick="window.print()" class="bg-amber-400 text-emerald-950 px-4 py-1.5 rounded-lg text-xs font-extrabold"><i class="fas fa-print mr-1"></i> Cetak Halaman (A4)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-4 sm:p-6 space-y-6">
+    <!-- KONTROL FILTER -->
+    <div class="bg-white rounded-2xl p-5 border shadow-xs grid sm:grid-cols-4 gap-3 items-end no-print">
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">Jenis Dokumen</label>
+        <select id="mode-kartu" onchange="renderDokumenKartu()" class="w-full p-2.5 border rounded-xl text-xs font-extrabold bg-white">
+          <option value="UJIAN">Kartu Peserta Ujian</option>
+          <option value="PELAJAR">Kartu Pelajar (Ukuran KTP)</option>
+          <option value="DENAH">Denah Ruang Ujian (5×5)</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">Filter Kelas</label>
+        <select id="filter-kelas-kartu" onchange="renderDokumenKartu()" class="w-full p-2.5 border rounded-xl text-xs font-bold bg-white">
+          <option value="SEMUA">Semua Kelas</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">Judul Ujian / Tahun Ajaran</label>
+        <input type="text" id="judul-kegiatan-kartu" value="PENILAIAN AKHIR SEMESTER • TA 2026/2027" oninput="renderDokumenKartu()" class="w-full p-2.5 border rounded-xl text-xs font-bold">
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">Ruang Ujian</label>
+        <input type="text" id="ruang-ujian-kartu" value="RUANG 01 (LAB KOMPUTER)" oninput="renderDokumenKartu()" class="w-full p-2.5 border rounded-xl text-xs font-bold">
+      </div>
+    </div>
+
+    <!-- AREA HASIL CETAK -->
+    <div id="wadah-cetak-kartu"></div>
+  </main>
+
+  <script>
+    const SUPABASE_URL = 'https://mtovmaxaccfoetqoeitp.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_3hfrPtczCsCiRMaFt_IlBg_Qfdnkf0P';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let dataSiswaKartu = [];
+
+    async function muatDataSiswaKartu() {
+      const { data } = await db.from('siswa').select('*').order('kelas').order('nama');
+      dataSiswaKartu = data || [];
+      const kelasSet = Array.from(new Set(dataSiswaKartu.map(s => s.kelas).filter(Boolean)));
+      const sel = document.getElementById('filter-kelas-kartu');
+      sel.innerHTML = '<option value="SEMUA">Semua Kelas</option>' + kelasSet.map(k => `<option value="${k}">${k}</option>`).join('');
+      renderDokumenKartu();
+    }
+
+    function renderDokumenKartu() {
+      const mode = document.getElementById('mode-kartu').value;
+      const kelas = document.getElementById('filter-kelas-kartu').value;
+      const judul = document.getElementById('judul-kegiatan-kartu').value;
+      const ruang = document.getElementById('ruang-ujian-kartu').value;
+      const wadah = document.getElementById('wadah-cetak-kartu');
+
+      const list = dataSiswaKartu.filter(s => kelas === 'SEMUA' || s.kelas === kelas);
+      if (!list.length) {
+        wadah.innerHTML = '<div class="bg-white p-8 rounded-2xl border text-center text-sm text-slate-400">Belum ada data siswa di tabel Supabase.</div>';
+        return;
+      }
+
+      if (mode === 'DENAH') {
+        wadah.innerHTML = `
+          <div class="bg-white p-6 rounded-2xl border space-y-5">
+            <div class="text-center border-b-2 border-slate-800 pb-3">
+              <h2 class="font-extrabold text-base uppercase">DENAH TEMPAT DUDUK PESERTA UJIAN</h2>
+              <p class="text-xs font-bold text-emerald-800">SMKS MUHAMMADIYAH 15 SINUNUKAN • ${ruang}</p>
+              <p class="text-[11px] text-slate-500">${judul}</p>
+            </div>
+            <div class="w-48 mx-auto text-center py-2 bg-slate-800 text-white text-xs font-extrabold rounded-lg">MEJA PENGAWAS</div>
+            <div class="grid grid-cols-5 gap-3">
+              ${list.slice(0, 25).map((s, idx) => `
+                <div class="border-2 border-slate-300 rounded-xl p-2.5 text-center bg-slate-50 page-break">
+                  <div class="text-[10px] font-extrabold text-emerald-700">MEJA ${String(idx + 1).padStart(2, '0')}</div>
+                  <div class="font-extrabold text-xs text-slate-900 mt-1 line-clamp-1">${s.nama}</div>
+                  <div class="font-mono text-[10px] text-slate-600">${s.nisn}</div>
+                  <div class="text-[10px] font-bold text-slate-500">${s.kelas}</div>
+                </div>`).join('')}
+            </div>
+          </div>`;
+        return;
+      }
+
+      const isPelajar = mode === 'PELAJAR';
+      wadah.innerHTML = `
+        <div class="grid md:grid-cols-2 gap-4">
+          ${list.map((s, idx) => `
+            <div class="bg-white border-2 ${isPelajar ? 'border-emerald-700' : 'border-slate-700'} rounded-xl overflow-hidden shadow-xs page-break">
+              <div class="${isPelajar ? 'bg-emerald-800' : 'bg-slate-900'} text-white px-4 py-2.5 text-center">
+                <div class="text-xs font-extrabold uppercase">SMKS MUHAMMADIYAH 15 SINUNUKAN</div>
+                <div class="text-[10px] text-amber-300 font-bold">${isPelajar ? 'KARTU TANDA PELAJAR (NPSN: 69753199)' : judul}</div>
+              </div>
+              <div class="p-4 flex gap-3.5 items-center">
+                <div class="w-16 h-20 rounded-lg border-2 border-slate-300 bg-slate-100 flex flex-col items-center justify-center text-slate-400 text-[10px] font-bold shrink-0">
+                  <i class="fas fa-user text-lg mb-1"></i>
+                  3×4
+                </div>
+                <div class="text-xs space-y-1 flex-1">
+                  <div><span class="text-slate-500">Nama:</span> <strong>${s.nama}</strong></div>
+                  <div><span class="text-slate-500">NISN:</span> <strong class="font-mono">${s.nisn}</strong></div>
+                  <div><span class="text-slate-500">Kelas:</span> <strong>${s.kelas}</strong></div>
+                  ${!isPelajar ? `<div><span class="text-slate-500">Ruang / No:</span> <strong>${ruang} / ${String(idx + 1).padStart(3, '0')}</strong></div>` : `<div><span class="text-slate-500">Program:</span> <strong>Akuntansi &amp; Keuangan Lembaga</strong></div>`}
+                </div>
+              </div>
+              <div class="px-4 py-2 bg-slate-50 border-t flex justify-between items-end text-[10px]">
+                <span class="text-slate-500">Sinunukan, Mandailing Natal</span>
+                <div class="text-right">
+                  <div class="text-slate-500">Kepala Sekolah,</div>
+                  <div class="font-extrabold text-slate-900 mt-4 underline">Kuntarsih, S.Pd.</div>
+                </div>
+              </div>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    window.addEventListener('DOMContentLoaded', muatDataSiswaKartu);
+  </script>
+</body>
+</html>
