@@ -87,66 +87,77 @@
     </div>
   </header>
 
-  <!-- HERO SECTION DENGAN SLIDESHOW FOTO & VIDEO DI BELAKANG AREA KIRI -->
+  <!-- HERO SECTION DENGAN BACKGROUND JELAS & KOTAK SLIDESHOW FOTO/VIDEO DI AREA KIRI BAWAH -->
   <section id="beranda" class="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white">
-    <div id="hero-slideshow-layer" class="absolute inset-0 z-0 pointer-events-none"></div>
-    <div class="absolute inset-0 z-[1] bg-gradient-to-r from-emerald-950/90 via-emerald-950/75 to-teal-950/80 pointer-events-none"></div>
+    <!-- BACKGROUND UTAMA HALAMAN (LEBIH JELAS & TAJAM) -->
+    <div id="hero-bg-layer" class="absolute inset-0 z-0 pointer-events-none">
+      <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=85" alt="Lingkungan Sekolah" class="w-full h-full object-cover opacity-60">
+    </div>
+    <!-- OVERLAY RINGAN AGAR BACKGROUND TETAP TERLIHAT JELAS DAN TEKS TETAP TERBACA -->
+    <div class="absolute inset-0 z-[1] bg-gradient-to-r from-emerald-950/70 via-emerald-950/45 to-teal-950/55 pointer-events-none"></div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 space-y-6">
-        <span id="hero-badge" class="inline-flex items-center gap-2 bg-emerald-800/85 border border-emerald-500/60 text-amber-300 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16 relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <span id="hero-badge" class="inline-flex items-center gap-2 bg-emerald-900/85 border border-emerald-400/50 text-amber-300 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow">
           <i class="fas fa-award"></i> Sekolah Menengah Kejuruan Swasta • NPSN 69753199
         </span>
 
-        <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight drop-shadow">
+        <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight drop-shadow-md">
           Mencetak Generasi Vokasi <span class="text-amber-400">Kompeten, Berakhlak Islami,</span> &amp; Melek Teknologi
         </h1>
 
-        <p id="hero-desc" class="text-sm sm:text-base text-emerald-100 leading-relaxed max-w-2xl drop-shadow">
+        <p id="hero-desc" class="text-sm text-emerald-50 leading-relaxed max-w-2xl drop-shadow">
           Selamat datang di portal resmi SMKS Muhammadiyah 15 Sinunukan. Kami menghadirkan pendidikan kejuruan berbasis praktik industri, ekosistem pembelajaran digital, serta sistem evaluasi Computer-Based Test (CBT) terintegrasi.
         </p>
 
-        <!-- CAPTION SLIDESHOW KEGIATAN + KONTROL SLIDE -->
-        <div class="bg-emerald-950/75 border border-emerald-700/70 backdrop-blur-xs rounded-2xl p-3.5 max-w-xl flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <span id="slide-badge-tipe" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-400 text-emerald-950">FOTO</span>
-              <span id="slide-judul" class="text-xs font-extrabold text-white truncate">Kegiatan Sekolah</span>
+        <!-- KOTAK SLIDESHOW FOTO & VIDEO KEGIATAN (SEUKURAN AREA CORETAN HIJAU) -->
+        <div class="relative w-full h-48 sm:h-56 rounded-2xl overflow-hidden border-2 border-emerald-400/70 bg-emerald-950 shadow-2xl">
+          <!-- MEDIA FOTO / VIDEO AKTIF DI DALAM KOTAK SLIDESHOW -->
+          <div id="hero-slideshow-layer" class="absolute inset-0 w-full h-full"></div>
+          <!-- GRADASI BAWAH AGAR TEKS JUDUL KEGIATAN JELAS -->
+          <div class="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-emerald-950/95 via-emerald-950/70 to-transparent p-3.5 flex items-end justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span id="slide-badge-tipe" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-400 text-emerald-950 shrink-0">FOTO</span>
+                <span id="slide-judul" class="text-xs sm:text-sm font-extrabold text-white truncate">Kegiatan Harian SMKS Muhammadiyah 15 Sinunukan</span>
+              </div>
+              <p id="slide-ket" class="text-[11px] text-emerald-200 truncate mt-0.5">SMKS MUHAMMADIYAH 15 SINUNUKAN</p>
             </div>
-            <p id="slide-ket" class="text-[11px] text-emerald-200 truncate mt-0.5">Dokumentasi kegiatan SMKS Muhammadiyah 15 Sinunukan</p>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="gantiSlide(-1)" aria-label="Slide sebelumnya" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xs transition">
-              <i class="fas fa-chevron-left"></i>
-            </button>
-            <button type="button" onclick="gantiSlide(1)" aria-label="Slide berikutnya" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xs transition">
-              <i class="fas fa-chevron-right"></i>
-            </button>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div id="slide-dots" class="hidden sm:flex items-center gap-1 mr-1"></div>
+              <button type="button" onclick="gantiSlide(-1)" aria-label="Slide sebelumnya" class="w-8 h-8 rounded-lg bg-emerald-900/90 hover:bg-amber-400 hover:text-emerald-950 border border-emerald-500/40 text-white flex items-center justify-center text-xs transition">
+                <i class="fas fa-chevron-left"></i>
+              </button>
+              <button type="button" onclick="gantiSlide(1)" aria-label="Slide berikutnya" class="w-8 h-8 rounded-lg bg-emerald-900/90 hover:bg-amber-400 hover:text-emerald-950 border border-emerald-500/40 text-white flex items-center justify-center text-xs transition">
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </div>
           </div>
         </div>
 
         <div class="flex flex-wrap gap-3 pt-1">
-          <a id="hero-cta-cbt" href="cbt.html" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold px-6 py-3.5 rounded-xl shadow-lg transition text-sm flex items-center gap-2">
+          <a id="hero-cta-cbt" href="cbt.html" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold px-5 py-3 rounded-xl shadow-lg transition text-xs sm:text-sm flex items-center gap-2">
             <i class="fas fa-play-circle"></i> Masuk Ujian Online (CBT)
           </a>
-          <a href="#layanan" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold px-6 py-3.5 rounded-xl transition text-sm flex items-center gap-2">
+          <a href="#layanan" class="bg-emerald-950/70 hover:bg-emerald-900/90 border border-white/25 text-white font-bold px-5 py-3 rounded-xl transition text-xs sm:text-sm flex items-center gap-2">
             <i class="fas fa-grid-2"></i> Layanan Akademik Digital
           </a>
         </div>
 
         <!-- STATISTIK SINGKAT -->
-        <div class="grid grid-cols-3 gap-4 pt-5 border-t border-emerald-800/80 max-w-lg">
+        <div class="grid grid-cols-3 gap-4 pt-3 border-t border-emerald-700/70 max-w-lg">
           <div>
-            <div id="stat-1-val" class="text-2xl font-extrabold text-amber-400">AKL</div>
-            <div id="stat-1-lbl" class="text-xs text-emerald-200">Kompetensi Keahlian</div>
+            <div id="stat-1-val" class="text-xl sm:text-2xl font-extrabold text-amber-400 drop-shadow">AKL</div>
+            <div id="stat-1-lbl" class="text-xs text-emerald-100">Kompetensi Keahlian</div>
           </div>
           <div>
-            <div id="stat-2-val" class="text-2xl font-extrabold text-amber-400">100%</div>
-            <div id="stat-2-lbl" class="text-xs text-emerald-200">Ujian Berbasis CBT</div>
+            <div id="stat-2-val" class="text-xl sm:text-2xl font-extrabold text-amber-400 drop-shadow">100%</div>
+            <div id="stat-2-lbl" class="text-xs text-emerald-100">Ujian Berbasis CBT</div>
           </div>
           <div>
-            <div id="stat-3-val" class="text-2xl font-extrabold text-amber-400">PKL</div>
-            <div id="stat-3-lbl" class="text-xs text-emerald-200">Mitra Dunia Usaha</div>
+            <div id="stat-3-val" class="text-xl sm:text-2xl font-extrabold text-amber-400 drop-shadow">PKL</div>
+            <div id="stat-3-lbl" class="text-xs text-emerald-100">Mitra Dunia Usaha</div>
           </div>
         </div>
       </div>
@@ -724,18 +735,18 @@
       {
         id: 'SLIDE_1',
         tipe: 'FOTO',
-        judul_kegiatan: 'Kegiatan Belajar & Praktik Akuntansi',
-        keterangan: 'Pembelajaran interaktif & evaluasi digital SMKS Muhammadiyah 15 Sinunukan',
-        url_media: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1400&q=80',
+        judul_kegiatan: 'Kegiatan Harian SMKS Muhammadiyah 15 Sinunukan',
+        keterangan: 'SMKS MUHAMMADIYAH 15 SINUNUKAN',
+        url_media: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=85',
         urutan: 1,
         aktif: true
       },
       {
         id: 'SLIDE_2',
         tipe: 'FOTO',
-        judul_kegiatan: 'Pengembangan Literasi Digital & CBT',
-        keterangan: 'Persiapan ujian berbasis komputer & penguatan keterampilan siswa',
-        url_media: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=80',
+        judul_kegiatan: 'Pembelajaran & Praktik Akuntansi Digital',
+        keterangan: 'Kompetensi Keahlian Akuntansi dan Keuangan Lembaga (AKL)',
+        url_media: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=85',
         urutan: 2,
         aktif: true
       }
@@ -965,24 +976,37 @@
       return m ? m[1] : null;
     }
 
-    function renderMediaSlide(item) {
+    function renderDotsSlide(aktifList, aktifIdx) {
+      const dotsEl = document.getElementById('slide-dots');
+      if (!dotsEl) return;
+      if (aktifList.length <= 1) {
+        dotsEl.innerHTML = '';
+        return;
+      }
+      dotsEl.innerHTML = aktifList.map((_, i) => `
+        <button type="button" onclick="tampilkanSlide(${i})" aria-label="Slide ${i + 1}" class="h-1.5 rounded-full transition-all ${i === aktifIdx ? 'w-4 bg-amber-400' : 'w-1.5 bg-white/40 hover:bg-white/70'}"></button>
+      `).join('');
+    }
+
+    function renderMediaSlide(item, aktifList, aktifIdx) {
       const layer = document.getElementById('hero-slideshow-layer');
       if (!layer) return;
 
       if (!item || !item.url_media) {
-        layer.innerHTML = '';
+        layer.innerHTML = '<div class="w-full h-full flex items-center justify-center text-xs text-emerald-200">Belum ada media slideshow aktif</div>';
+        renderDotsSlide([], 0);
         return;
       }
 
       if (item.tipe === 'VIDEO') {
         const ytId = ekstrakYoutubeId(item.url_media);
         if (ytId) {
-          layer.innerHTML = `<iframe class="w-full h-full object-cover opacity-55 scale-110" src="https://www.youtube.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&controls=0&modestbranding=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+          layer.innerHTML = `<iframe class="w-full h-full object-cover" src="https://www.youtube.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&controls=1&modestbranding=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
         } else {
-          layer.innerHTML = `<video class="w-full h-full object-cover opacity-55" src="${item.url_media}" autoplay muted loop playsinline></video>`;
+          layer.innerHTML = `<video class="w-full h-full object-cover" src="${item.url_media}" autoplay muted loop playsinline controls></video>`;
         }
       } else {
-        layer.innerHTML = `<img src="${item.url_media}" alt="${item.judul_kegiatan || 'Kegiatan Sekolah'}" class="w-full h-full object-cover opacity-55 transition-all duration-700" onerror="this.style.display='none'">`;
+        layer.innerHTML = `<img src="${item.url_media}" alt="${item.judul_kegiatan || 'Kegiatan Sekolah'}" class="w-full h-full object-cover transition-all duration-500" onerror="this.style.display='none'">`;
       }
 
       const badge = document.getElementById('slide-badge-tipe');
@@ -991,16 +1015,17 @@
       if (badge) badge.innerText = item.tipe || 'FOTO';
       if (judul) judul.innerText = item.judul_kegiatan || 'Kegiatan Sekolah';
       if (ket) ket.innerText = item.keterangan || '';
+      renderDotsSlide(aktifList, aktifIdx);
     }
 
     function tampilkanSlide(idx) {
       const aktifList = daftarSlideshow.filter(s => s.aktif !== false);
       if (!aktifList.length) {
-        renderMediaSlide(null);
+        renderMediaSlide(null, [], 0);
         return;
       }
       indexSlideAktif = ((idx % aktifList.length) + aktifList.length) % aktifList.length;
-      renderMediaSlide(aktifList[indexSlideAktif]);
+      renderMediaSlide(aktifList[indexSlideAktif], aktifList, indexSlideAktif);
     }
 
     function gantiSlide(step) {
@@ -1014,7 +1039,7 @@
         const aktifList = daftarSlideshow.filter(s => s.aktif !== false);
         if (aktifList.length > 1) {
           indexSlideAktif = (indexSlideAktif + 1) % aktifList.length;
-          renderMediaSlide(aktifList[indexSlideAktif]);
+          renderMediaSlide(aktifList[indexSlideAktif], aktifList, indexSlideAktif);
         }
       }, 6500);
     }
