@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Kelulusan &amp; SKL — SMKS Muhammadiyah 15 Sinunukan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    @media print { .no-print { display: none !important; } body { background: white !important; } }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+  <header class="bg-emerald-950 text-white px-6 py-4 shadow no-print">
+    <div class="max-w-5xl mx-auto flex flex-wrap justify-between items-center gap-3">
+      <div>
+        <h1 class="font-extrabold text-base sm:text-lg">PORTAL PENGUMUMAN KELULUSAN &amp; SKL</h1>
+        <p class="text-xs text-emerald-200">SMKS Muhammadiyah 15 Sinunukan (NPSN: 69753199)</p>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" onclick="toggleAdminKelulusan()" class="bg-amber-400 text-emerald-950 px-3.5 py-1.5 rounded-lg text-xs font-extrabold">Admin Kelulusan</button>
+        <a href="index.html" class="bg-white/15 hover:bg-white/25 px-3.5 py-1.5 rounded-lg text-xs font-bold"><i class="fas fa-home mr-1"></i> Beranda</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto p-4 sm:p-6 space-y-6">
+    <!-- FORM CEK KELULUSAN SISWA -->
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border shadow-sm space-y-4 no-print">
+      <div class="text-center space-y-1">
+        <span class="text-xs font-extrabold uppercase bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Pengumuman Resmi Kelas XII</span>
+        <h2 class="text-xl font-extrabold text-slate-900 pt-1">Cek Status Kelulusan &amp; Unduh SKL</h2>
+        <p class="text-xs text-slate-500">Masukkan Nomor Induk Siswa Nasional (NISN) Anda pada kolom di bawah ini.</p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+        <input type="text" id="cek-nisn-lulus" placeholder="Masukkan NISN..." class="flex-1 px-4 py-3 border-2 rounded-xl text-sm font-mono font-bold outline-none focus:border-emerald-600">
+        <button type="button" onclick="cekKelulusanSiswa()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-6 py-3 rounded-xl text-sm font-extrabold">
+          <i class="fas fa-search mr-1"></i> Cek Hasil
+        </button>
+      </div>
+    </div>
+
+    <!-- HASIL SKL SIAP CETAK -->
+    <div id="hasil-skl-box" class="hidden bg-white rounded-2xl p-8 border-2 border-slate-800 shadow-lg space-y-5">
+      <div class="text-center border-b-2 border-slate-900 pb-4">
+        <h2 class="text-lg font-extrabold uppercase">SMKS MUHAMMADIYAH 15 SINUNUKAN</h2>
+        <p class="text-xs text-slate-600">NPSN: 69753199 • Jl. Pendidikan Sinunukan, Mandailing Natal, Sumatera Utara</p>
+        <h3 class="text-sm font-extrabold uppercase underline mt-3">SURAT KETERANGAN LULUS (SKL)</h3>
+        <p class="text-xs text-slate-600">Nomor: <span id="skl-nomor">-</span></p>
+      </div>
+
+      <p class="text-xs leading-relaxed">
+        Kepala SMKS Muhammadiyah 15 Sinunukan menerangkan bahwa peserta didik di bawah ini:
+      </p>
+
+      <div class="bg-slate-50 p-4 rounded-xl border text-xs space-y-2">
+        <div><span class="inline-block w-36 text-slate-500">Nama Lengkap</span>: <strong id="skl-nama">-</strong></div>
+        <div><span class="inline-block w-36 text-slate-500">NISN</span>: <strong id="skl-nisn" class="font-mono">-</strong></div>
+        <div><span class="inline-block w-36 text-slate-500">Kelas</span>: <strong id="skl-kelas">-</strong></div>
+        <div><span class="inline-block w-36 text-slate-500">Kompetensi Keahlian</span>: <strong id="skl-jurusan">-</strong></div>
+        <div><span class="inline-block w-36 text-slate-500">Rata-Rata Nilai</span>: <strong id="skl-nilai">-</strong></div>
+      </div>
+
+      <div class="text-center py-3 rounded-xl bg-emerald-50 border border-emerald-300">
+        <span class="text-xs font-bold text-slate-600 block">DINYATAKAN:</span>
+        <span id="skl-status" class="text-2xl font-extrabold text-emerald-800 tracking-wide">LULUS</span>
+      </div>
+
+      <div class="flex justify-between items-end pt-4 text-xs">
+        <button type="button" onclick="window.print()" class="no-print bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl font-bold">
+          <i class="fas fa-print mr-1"></i> Cetak / Simpan PDF SKL
+        </button>
+        <div class="text-center w-56">
+          <p>Sinunukan, <span id="skl-tanggal">-</span></p>
+          <p class="font-bold">Kepala Sekolah,</p>
+          <p class="font-extrabold mt-14 underline">Kuntarsih, S.Pd.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL ADMIN INPUT KELULUSAN -->
+    <div id="panel-admin-lulus" class="hidden bg-white rounded-2xl p-6 border shadow-sm space-y-4 no-print">
+      <h3 class="font-extrabold text-base text-slate-900">Input / Perbarui Data Kelulusan Siswa</h3>
+      <div class="grid sm:grid-cols-3 gap-3">
+        <input type="text" id="adm-lulus-nisn" placeholder="NISN Siswa" class="p-2.5 border rounded-xl text-xs">
+        <input type="text" id="adm-lulus-nama" placeholder="Nama Siswa" class="p-2.5 border rounded-xl text-xs">
+        <input type="text" id="adm-lulus-kelas" value="XII AKL" placeholder="Kelas" class="p-2.5 border rounded-xl text-xs">
+        <input type="text" id="adm-lulus-noskl" placeholder="Nomor Surat SKL" class="p-2.5 border rounded-xl text-xs">
+        <input type="number" step="0.01" id="adm-lulus-nilai" placeholder="Rata-rata Nilai" class="p-2.5 border rounded-xl text-xs">
+        <select id="adm-lulus-status" class="p-2.5 border rounded-xl text-xs font-bold bg-white">
+          <option value="LULUS">LULUS</option>
+          <option value="TIDAK LULUS">TIDAK LULUS</option>
+        </select>
+      </div>
+      <button type="button" onclick="simpanDataKelulusan()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-2.5 rounded-xl text-xs font-extrabold">
+        <i class="fas fa-save mr-1"></i> Simpan ke Database Kelulusan
+      </button>
+    </div>
+  </main>
+
+  <script>
+    const SUPABASE_URL = 'https://mtovmaxaccfoetqoeitp.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_3hfrPtczCsCiRMaFt_IlBg_Qfdnkf0P';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    function toggleAdminKelulusan() {
+      document.getElementById('panel-admin-lulus').classList.toggle('hidden');
+    }
+
+    async function cekKelulusanSiswa() {
+      const nisn = document.getElementById('cek-nisn-lulus').value.trim();
+      if (!nisn) return alert('Masukkan NISN terlebih dahulu.');
+      const { data } = await db.from('kelulusan_siswa').select('*').eq('nisn', nisn).maybeSingle();
+      if (!data) return alert('Data kelulusan untuk NISN tersebut belum tersedia.');
+
+      document.getElementById('skl-nomor').innerText = data.no_skl || '421.5/SKL/SMK-M15/2026';
+      document.getElementById('skl-nama').innerText = data.nama;
+      document.getElementById('skl-nisn').innerText = data.nisn;
+      document.getElementById('skl-kelas').innerText = data.kelas;
+      document.getElementById('skl-jurusan').innerText = data.kompetensi || 'Akuntansi dan Keuangan Lembaga';
+      document.getElementById('skl-nilai').innerText = data.rata_nilai || '-';
+      document.getElementById('skl-status').innerText = data.status_lulus || 'LULUS';
+      document.getElementById('skl-tanggal').innerText = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('hasil-skl-box').classList.remove('hidden');
+    }
+
+    async function simpanDataKelulusan() {
+      const nisn = document.getElementById('adm-lulus-nisn').value.trim();
+      const nama = document.getElementById('adm-lulus-nama').value.trim();
+      const kelas = document.getElementById('adm-lulus-kelas').value.trim();
+      const no_skl = document.getElementById('adm-lulus-noskl').value.trim();
+      const rata_nilai = Number(document.getElementById('adm-lulus-nilai').value) || 0;
+      const status_lulus = document.getElementById('adm-lulus-status').value;
+      if (!nisn || !nama) return alert('NISN dan Nama wajib diisi.');
+
+      await db.from('kelulusan_siswa').upsert([{ nisn, nama, kelas, no_skl, rata_nilai, status_lulus }]);
+      alert(`Data kelulusan ${nama} berhasil disimpan ke Supabase!`);
+    }
+  </script>
+</body>
+</html>
