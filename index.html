@@ -14,18 +14,24 @@
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
 
-  <!-- TOP BAR INFO & JADWAL SHOLAT -->
+  <!-- TOP BAR INFO, TANGGAL, JAM & JADWAL SHOLAT -->
   <div class="bg-emerald-950 text-emerald-100 text-xs py-2 px-4 border-b border-emerald-900">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex flex-wrap items-center gap-4">
         <span><i class="fas fa-id-card text-amber-400 mr-1.5"></i>NPSN: <strong>69753199</strong></span>
-        <span class="hidden sm:inline"><i class="fas fa-map-marker-alt text-amber-400 mr-1.5"></i>Jl. Pendidikan Sinunukan, Kab. Mandailing Natal, Sumatera Utara</span>
+        <span class="hidden sm:inline"><i class="fas fa-map-marker-alt text-amber-400 mr-1.5"></i>Sinunukan, Mandailing Natal, Sumut</span>
       </div>
-      <div class="flex items-center gap-3">
-        <span id="top-prayer-info" class="bg-emerald-900/90 border border-emerald-700 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-amber-300">
-          <i class="fas fa-mosque mr-1"></i> Memuat jadwal sholat Sinunukan...
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <span id="top-date" class="bg-emerald-900/70 border border-emerald-800 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-emerald-100">
+          Memuat tanggal...
         </span>
-        <span id="top-clock" class="font-mono font-bold text-white hidden md:inline">--:--:-- WIB</span>
+        <span id="top-clock" class="bg-emerald-900/90 border border-emerald-700 px-2.5 py-0.5 rounded-full font-mono text-[11px] font-bold text-white">
+          --:--:-- WIB
+        </span>
+        <span id="top-prayer-info" class="bg-emerald-900/90 border border-emerald-700 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-amber-300">
+          <i class="fas fa-mosque mr-1"></i> Memuat sholat...
+        </span>
       </div>
     </div>
   </div>
@@ -59,7 +65,7 @@
 
       <!-- TOMBOL PORTAL CBT -->
       <div class="flex items-center gap-2">
-        <a href="cbt.html" class="btn-link-cbt bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shadow-md hover:shadow-lg transition flex items-center gap-2">
+        <a href="cbt.html" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shadow-md hover:shadow-lg transition flex items-center gap-2">
           <i class="fas fa-laptop-code text-amber-300"></i>
           <span>Portal CBT</span>
         </a>
@@ -95,7 +101,7 @@
           Selamat datang di portal resmi <strong>SMKS Muhammadiyah 15 Sinunukan</strong>. Kami menghadirkan pendidikan kejuruan berbasis praktik industri, ekosistem pembelajaran digital, serta sistem evaluasi Computer-Based Test (CBT) terintegrasi.
         </p>
         <div class="flex flex-wrap gap-3 pt-2">
-          <a href="cbt.html" class="btn-link-cbt bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold px-6 py-3.5 rounded-xl shadow-lg transition text-sm flex items-center gap-2">
+          <a href="cbt.html" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold px-6 py-3.5 rounded-xl shadow-lg transition text-sm flex items-center gap-2">
             <i class="fas fa-play-circle"></i> Masuk Ujian Online (CBT)
           </a>
           <a href="#layanan" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold px-6 py-3.5 rounded-xl transition text-sm flex items-center gap-2">
@@ -120,10 +126,10 @@
         </div>
       </div>
 
-      <!-- KARTU AKSES CEPAT DI HERO -->
+      <!-- KARTU AKSES CEPAT + WIDGET KECIL WAKTU, TANGGAL & SHOLAT -->
       <div class="lg:col-span-5">
-        <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl border border-emerald-200 space-y-5">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl border border-emerald-200 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
             <div>
               <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
                 Akses Cepat Sistem Sekolah
@@ -135,9 +141,45 @@
             </div>
           </div>
 
-          <div class="space-y-3">
-            <a href="cbt.html" class="btn-link-cbt group flex items-center justify-between p-4 rounded-2xl bg-emerald-50 hover:bg-emerald-700 border border-emerald-200 transition">
-              <div class="flex items-center gap-3.5">
+          <!-- WIDGET MINI WAKTU, TANGGAL & JADWAL SHOLAT -->
+          <div class="rounded-2xl bg-emerald-50/80 border border-emerald-200 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 border-b border-emerald-200/70 pb-2">
+              <div>
+                <div id="hero-date" class="text-[11px] font-bold text-emerald-900">Memuat tanggal...</div>
+                <div class="text-[10px] text-emerald-700 font-semibold"><i class="fas fa-map-marker-alt mr-1"></i>Sinunukan, Mandailing Natal</div>
+              </div>
+              <div id="hero-clock" class="font-mono text-sm font-extrabold text-emerald-950 bg-white px-2.5 py-1 rounded-lg border border-emerald-200 shadow-xs">
+                --:--:--
+              </div>
+            </div>
+
+            <div class="grid grid-cols-5 gap-1.5 text-center">
+              <div class="bg-white rounded-lg py-1.5 px-1 border border-emerald-100">
+                <div class="text-[10px] font-bold text-slate-500">Subuh</div>
+                <div id="sholat-subuh" class="font-mono text-[11px] font-extrabold text-emerald-800">--:--</div>
+              </div>
+              <div class="bg-white rounded-lg py-1.5 px-1 border border-emerald-100">
+                <div class="text-[10px] font-bold text-slate-500">Dzuhur</div>
+                <div id="sholat-dzuhur" class="font-mono text-[11px] font-extrabold text-emerald-800">--:--</div>
+              </div>
+              <div class="bg-white rounded-lg py-1.5 px-1 border border-emerald-100">
+                <div class="text-[10px] font-bold text-slate-500">Ashar</div>
+                <div id="sholat-ashar" class="font-mono text-[11px] font-extrabold text-emerald-800">--:--</div>
+              </div>
+              <div class="bg-white rounded-lg py-1.5 px-1 border border-emerald-100">
+                <div class="text-[10px] font-bold text-slate-500">Maghrib</div>
+                <div id="sholat-maghrib" class="font-mono text-[11px] font-extrabold text-emerald-800">--:--</div>
+              </div>
+              <div class="bg-white rounded-lg py-1.5 px-1 border border-emerald-100">
+                <div class="text-[10px] font-bold text-slate-500">Isya</div>
+                <div id="sholat-isya" class="font-mono text-[11px] font-extrabold text-emerald-800">--:--</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <a href="cbt.html" class="group flex items-center justify-between p-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-700 border border-emerald-200 transition">
+              <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-emerald-700 group-hover:bg-white text-white group-hover:text-emerald-800 flex items-center justify-center font-bold transition">
                   <i class="fas fa-desktop"></i>
                 </div>
@@ -149,8 +191,8 @@
               <i class="fas fa-arrow-right text-emerald-700 group-hover:text-white"></i>
             </a>
 
-            <a href="#layanan" class="group flex items-center justify-between p-4 rounded-2xl bg-slate-50 hover:bg-slate-800 border border-slate-200 transition">
-              <div class="flex items-center gap-3.5">
+            <a href="kelulusan.html" class="group flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 hover:bg-slate-800 border border-slate-200 transition">
+              <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold">
                   <i class="fas fa-graduation-cap"></i>
                 </div>
@@ -162,8 +204,8 @@
               <i class="fas fa-arrow-right text-slate-400 group-hover:text-white"></i>
             </a>
 
-            <a href="#kontak" class="group flex items-center justify-between p-4 rounded-2xl bg-slate-50 hover:bg-amber-500 border border-slate-200 transition">
-              <div class="flex items-center gap-3.5">
+            <a href="#kontak" class="group flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 hover:bg-amber-500 border border-slate-200 transition">
+              <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-amber-500 group-hover:bg-white text-white group-hover:text-amber-600 flex items-center justify-center font-bold transition">
                   <i class="fas fa-user-plus"></i>
                 </div>
@@ -299,12 +341,13 @@
             Seluruh layanan ujian, pembelajaran jarak jauh, hingga administrasi kelulusan terintegrasi dalam satu pintu untuk memudahkan siswa, guru, dan orang tua.
           </p>
         </div>
-        <a href="cbt.html" class="btn-link-cbt inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow self-start">
+        <a href="cbt.html" class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow self-start">
           <i class="fas fa-external-link-alt"></i> Buka Aplikasi CBT
         </a>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- 1. PORTAL CBT -->
         <div class="rounded-2xl border-2 border-emerald-600 bg-emerald-50/40 p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
             <span class="inline-block text-[10px] font-extrabold uppercase bg-emerald-700 text-white px-2.5 py-0.5 rounded-full">Utama</span>
@@ -313,11 +356,12 @@
               Pelaksanaan PTS, PAS, dan ujian sekolah berbasis komputer/HP dengan login NISN, token ujian, serta pengawasan real-time.
             </p>
           </div>
-          <a href="cbt.html" class="btn-link-cbt w-full text-center bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-2.5 rounded-xl transition">
+          <a href="cbt.html" class="w-full text-center bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-2.5 rounded-xl transition">
             Buka Portal CBT &rarr;
           </a>
         </div>
 
+        <!-- 2. PORTAL PJJ & MODUL -->
         <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
             <span class="inline-block text-[10px] font-extrabold uppercase bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full">Pembelajaran</span>
@@ -326,11 +370,12 @@
               Akses materi interaktif mata pelajaran, presensi daring siswa, dan evaluasi mandiri terintegrasi.
             </p>
           </div>
-          <button type="button" onclick="bukaModalInfo('Portal Pembelajaran Jarak Jauh (PJJ)', 'Siswa dapat mengakses modul pembelajaran digital dan presensi daring melalui tautan kelas yang dibagikan oleh guru mata pelajaran masing-masing.')" class="w-full text-center bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold py-2.5 rounded-xl transition">
-            Info Akses PJJ
-          </button>
+          <a href="pjj.html" class="w-full text-center bg-white hover:bg-blue-600 border border-slate-300 hover:border-blue-600 text-slate-800 hover:text-white text-xs font-bold py-2.5 rounded-xl transition">
+            Buka Portal PJJ &rarr;
+          </a>
         </div>
 
+        <!-- 3. KARTU PELAJAR & UJIAN -->
         <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
             <span class="inline-block text-[10px] font-extrabold uppercase bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-full">Administrasi</span>
@@ -339,11 +384,12 @@
               Penerbitan kartu identitas peserta didik, kartu peserta ujian ber-NISN, dan denah ruang ujian terstandar.
             </p>
           </div>
-          <button type="button" onclick="bukaModalInfo('Layanan Kartu Pelajar & Kartu Ujian', 'Pencetakan Kartu Pelajar dan Kartu Peserta Ujian dikelola oleh operator sekolah berdasarkan data NISN aktif siswa.')" class="w-full text-center bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold py-2.5 rounded-xl transition">
-            Detail Layanan
-          </button>
+          <a href="kartu.html" class="w-full text-center bg-white hover:bg-purple-700 border border-slate-300 hover:border-purple-700 text-slate-800 hover:text-white text-xs font-bold py-2.5 rounded-xl transition">
+            Buka Kartu &amp; Denah &rarr;
+          </a>
         </div>
 
+        <!-- 4. PORTAL KELULUSAN & SKL -->
         <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
             <span class="inline-block text-[10px] font-extrabold uppercase bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">Kelulusan</span>
@@ -352,9 +398,9 @@
               Pengumuman kelulusan siswa kelas XII secara daring dilengkapi verifikasi NISN dan unduhan Surat Keterangan Lulus.
             </p>
           </div>
-          <button type="button" onclick="bukaModalInfo('Portal Pengumuman Kelulusan', 'Portal kelulusan dibuka sesuai jadwal resmi pengumuman kelulusan SMK. Siswa login menggunakan NISN untuk melihat status dan mengunduh SKL.')" class="w-full text-center bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold py-2.5 rounded-xl transition">
-            Info Kelulusan
-          </button>
+          <a href="kelulusan.html" class="w-full text-center bg-white hover:bg-amber-500 border border-slate-300 hover:border-amber-500 text-slate-800 hover:text-emerald-950 text-xs font-bold py-2.5 rounded-xl transition">
+            Buka Portal Kelulusan &rarr;
+          </a>
         </div>
       </div>
     </div>
@@ -434,33 +480,17 @@
       <div>
         <span class="font-bold text-white">SMKS Muhammadiyah 15 Sinunukan</span> • NPSN: 69753199
       </div>
-      <div class="flex items-center gap-5">
+      <div class="flex flex-wrap items-center gap-4">
         <a href="#beranda" class="hover:text-white">Beranda</a>
-        <a href="#jurusan" class="hover:text-white">Program AKL</a>
-        <a href="cbt.html" class="btn-link-cbt text-emerald-400 hover:text-emerald-300 font-bold">Portal CBT</a>
+        <a href="cbt.html" class="text-emerald-400 hover:text-emerald-300 font-bold">Portal CBT</a>
+        <a href="pjj.html" class="hover:text-white">Portal PJJ</a>
+        <a href="kartu.html" class="hover:text-white">Kartu &amp; Denah</a>
+        <a href="kelulusan.html" class="hover:text-white">Kelulusan</a>
       </div>
     </div>
   </footer>
 
-  <!-- MODAL INFORMASI LAYANAN -->
-  <div id="modal-info" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border space-y-4">
-      <div class="flex items-center justify-between border-b pb-3">
-        <h3 id="modal-info-judul" class="font-extrabold text-base text-slate-900">Informasi</h3>
-        <button type="button" onclick="tutupModalInfo()" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times"></i></button>
-      </div>
-      <p id="modal-info-isi" class="text-sm text-slate-600 leading-relaxed"></p>
-      <div class="flex justify-end gap-2 pt-2">
-        <a href="cbt.html" class="btn-link-cbt bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-xl text-xs font-bold">Ke Portal CBT</a>
-        <button type="button" onclick="tutupModalInfo()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-4 py-2 rounded-xl text-xs font-bold">Tutup</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    // Ubah link ini jika file CBT disimpan dengan nama/URL berbeda (misal: 'cbt.html' atau URL GitHub Pages CBT)
-    const LINK_PORTAL_CBT = 'cbt.html';
-
     const DATA_GTK = [
       { nama: 'Kuntarsih, S.Pd.', jabatan: 'Kepala Sekolah & Guru Matematika, Koding, Informatika' },
       { nama: 'Kasmir, S.Pd., Gr.', jabatan: 'Guru Bahasa Inggris & Koordinator Sistem Digital / CBT' },
@@ -475,16 +505,6 @@
 
     function toggleMobileMenu() {
       document.getElementById('mobile-menu').classList.toggle('hidden');
-    }
-
-    function bukaModalInfo(judul, isi) {
-      document.getElementById('modal-info-judul').innerText = judul;
-      document.getElementById('modal-info-isi').innerText = isi;
-      document.getElementById('modal-info').classList.remove('hidden');
-    }
-
-    function tutupModalInfo() {
-      document.getElementById('modal-info').classList.add('hidden');
     }
 
     function renderDaftarGTK() {
@@ -514,10 +534,25 @@
       e.target.reset();
     }
 
-    function mulaiJamTopBar() {
-      const el = document.getElementById('top-clock');
+    function mulaiWaktuDanTanggal() {
+      const topClock = document.getElementById('top-clock');
+      const heroClock = document.getElementById('hero-clock');
+      const topDate = document.getElementById('top-date');
+      const heroDate = document.getElementById('hero-date');
+
       const update = () => {
-        if (el) el.innerText = new Date().toLocaleTimeString('id-ID', { hour12: false }) + ' WIB';
+        const now = new Date();
+        const jamStr = now.toLocaleTimeString('id-ID', { hour12: false }) + ' WIB';
+        const tglStr = now.toLocaleDateString('id-ID', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+        if (topClock) topClock.innerText = jamStr;
+        if (heroClock) heroClock.innerText = jamStr;
+        if (topDate) topDate.innerText = tglStr;
+        if (heroDate) heroDate.innerText = tglStr;
       };
       update();
       setInterval(update, 1000);
@@ -532,19 +567,32 @@
         const res = await fetch(url);
         const json = await res.json();
         const t = json?.data?.timings;
-        if (t && infoEl) {
+        if (t) {
           const bersih = s => String(s || '').replace(/\s*\(.*\)/, '').trim().slice(0, 5);
-          infoEl.innerHTML = `<i class="fas fa-mosque mr-1"></i> Sinunukan: Subuh ${bersih(t.Fajr)} • Dzuhur ${bersih(t.Dhuhr)} • Ashar ${bersih(t.Asr)} • Maghrib ${bersih(t.Maghrib)} • Isya ${bersih(t.Isha)}`;
+          const subuh = bersih(t.Fajr);
+          const dzuhur = bersih(t.Dhuhr);
+          const ashar = bersih(t.Asr);
+          const maghrib = bersih(t.Maghrib);
+          const isya = bersih(t.Isha);
+
+          if (document.getElementById('sholat-subuh')) document.getElementById('sholat-subuh').innerText = subuh;
+          if (document.getElementById('sholat-dzuhur')) document.getElementById('sholat-dzuhur').innerText = dzuhur;
+          if (document.getElementById('sholat-ashar')) document.getElementById('sholat-ashar').innerText = ashar;
+          if (document.getElementById('sholat-maghrib')) document.getElementById('sholat-maghrib').innerText = maghrib;
+          if (document.getElementById('sholat-isya')) document.getElementById('sholat-isya').innerText = isya;
+
+          if (infoEl) {
+            infoEl.innerHTML = `<i class="fas fa-mosque mr-1"></i> Subuh ${subuh} • Dzuhur ${dzuhur} • Ashar ${ashar} • Maghrib ${maghrib} • Isya ${isya}`;
+          }
         }
       } catch (e) {
-        if (infoEl) infoEl.innerHTML = '<i class="fas fa-mosque mr-1"></i> Wilayah Sinunukan, Mandailing Natal';
+        if (infoEl) infoEl.innerHTML = '<i class="fas fa-mosque mr-1"></i> Sinunukan, Mandailing Natal';
       }
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('.btn-link-cbt').forEach(el => el.setAttribute('href', LINK_PORTAL_CBT));
       renderDaftarGTK();
-      mulaiJamTopBar();
+      mulaiWaktuDanTanggal();
       muatJadwalSholatSinunukan();
     });
   </script>
