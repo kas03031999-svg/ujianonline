@@ -116,44 +116,117 @@
     </div>
   </div>
 
-  <!-- 1. HALAMAN LOGIN -->
+  <!-- 1. HALAMAN LOGIN (3 KOLOM: SLIDESHOW KIRI | LOGIN TENGAH | JADWAL SHOLAT KANAN) -->
   <div id="view-login" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-emerald-900 via-teal-800 to-slate-900">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
-      <div class="bg-emerald-800 p-6 text-center text-white">
-        <div class="w-14 h-14 bg-white/15 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl">
-          <i class="fas fa-laptop-code"></i>
+    <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+      <!-- KOLOM KIRI: JAM & SLIDESHOW OTOMATIS -->
+      <div class="lg:col-span-4 bg-white/95 backdrop-blur rounded-2xl shadow-2xl overflow-hidden flex flex-col justify-between border border-emerald-200/60">
+        <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-emerald-300 font-bold">Waktu Real-Time</div>
+            <div id="login-clock-date" class="text-xs text-slate-300 mt-0.5">Memuat tanggal...</div>
+          </div>
+          <div id="login-clock-time" class="font-mono text-2xl font-black text-amber-400 tracking-tight">00:00:00</div>
         </div>
-        <h1 class="text-lg font-extrabold uppercase tracking-wide">CBT SMKS Muhammadiyah 15</h1>
-        <p class="text-xs text-emerald-200 mt-1">Sinunukan • NPSN: 69753199</p>
+
+        <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+          <div class="relative w-full h-64 sm:h-72 rounded-xl overflow-hidden bg-slate-900 border border-slate-200">
+            <img id="slideshow-img" src="" alt="Slide Kegiatan" class="w-full h-full object-cover transition-opacity duration-500">
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-transparent p-3.5 text-white">
+              <span id="slideshow-kategori" class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-emerald-600 text-white mb-1">KEGIATAN</span>
+              <div id="slideshow-judul" class="text-sm font-bold leading-snug">SMKS Muhammadiyah 15 Sinunukan</div>
+              <div id="slideshow-sub" class="text-[11px] text-slate-200 line-clamp-1">Sekolah • Peserta Didik • Aktivitas</div>
+            </div>
+            <button type="button" onclick="geserSlideManual(-1)" title="Slide Sebelumnya" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center text-xs">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button type="button" onclick="geserSlideManual(1)" title="Slide Berikutnya" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center text-xs">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+
+          <div id="slideshow-dots" class="flex items-center justify-center gap-1.5 pt-1"></div>
+        </div>
       </div>
 
-      <div class="flex border-b">
-        <button type="button" onclick="switchLoginTab('SISWA')" id="tab-siswa" class="w-1/2 py-3 text-sm font-bold text-emerald-700 border-b-2 border-emerald-700 bg-emerald-50">
-          <i class="fas fa-user-graduate mr-1"></i> Peserta Didik
-        </button>
-        <button type="button" onclick="switchLoginTab('STAFF')" id="tab-staff" class="w-1/2 py-3 text-sm font-bold text-slate-500 hover:text-slate-700">
-          <i class="fas fa-user-tie mr-1"></i> Guru / Pengawas
-        </button>
+      <!-- KOLOM TENGAH: FORM LOGIN -->
+      <div class="lg:col-span-4 bg-white rounded-2xl shadow-2xl w-full overflow-hidden flex flex-col justify-between">
+        <div>
+          <div class="bg-emerald-800 p-6 text-center text-white">
+            <div class="w-14 h-14 bg-white/15 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl">
+              <i class="fas fa-laptop-code"></i>
+            </div>
+            <h1 class="text-lg font-extrabold uppercase tracking-wide">CBT SMKS Muhammadiyah 15</h1>
+            <p class="text-xs text-emerald-200 mt-1">Sinunukan • NPSN: 69753199</p>
+          </div>
+
+          <div class="flex border-b">
+            <button type="button" onclick="switchLoginTab('SISWA')" id="tab-siswa" class="w-1/2 py-3 text-sm font-bold text-emerald-700 border-b-2 border-emerald-700 bg-emerald-50">
+              <i class="fas fa-user-graduate mr-1"></i> Peserta Didik
+            </button>
+            <button type="button" onclick="switchLoginTab('STAFF')" id="tab-staff" class="w-1/2 py-3 text-sm font-bold text-slate-500 hover:text-slate-700">
+              <i class="fas fa-user-tie mr-1"></i> Guru / Pengawas
+            </button>
+          </div>
+
+          <form onsubmit="handleLogin(event)" class="p-6 space-y-4">
+            <div id="login-notice" class="hidden p-3 rounded-lg bg-amber-100 border border-amber-300 text-amber-900 text-xs font-semibold"></div>
+            <div id="login-alert" class="hidden p-3 rounded-lg bg-red-100 text-red-700 text-xs font-semibold"></div>
+
+            <div>
+              <label id="lbl-user" class="block text-xs font-bold uppercase text-slate-600 mb-1">NISN Siswa</label>
+              <input type="text" id="inp-user" required placeholder="Masukkan NISN" class="w-full px-4 py-2.5 rounded-lg border focus:ring-2 focus:ring-emerald-600 outline-none text-sm font-semibold">
+            </div>
+
+            <div>
+              <label id="lbl-pass" class="block text-xs font-bold uppercase text-slate-600 mb-1">Password (NPSN Sekolah)</label>
+              <input type="password" id="inp-pass" required placeholder="Masukkan NPSN (69753199)" class="w-full px-4 py-2.5 rounded-lg border focus:ring-2 focus:ring-emerald-600 outline-none text-sm font-semibold">
+            </div>
+
+            <button type="submit" id="btn-login" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-lg shadow-lg transition">
+              MASUK PORTAL
+            </button>
+          </form>
+        </div>
       </div>
 
-      <form onsubmit="handleLogin(event)" class="p-6 space-y-4">
-        <div id="login-notice" class="hidden p-3 rounded-lg bg-amber-100 border border-amber-300 text-amber-900 text-xs font-semibold"></div>
-        <div id="login-alert" class="hidden p-3 rounded-lg bg-red-100 text-red-700 text-xs font-semibold"></div>
-
+      <!-- KOLOM KANAN: JADWAL SHOLAT OTOMATIS SESUAI LOKASI -->
+      <div class="lg:col-span-4 bg-white/95 backdrop-blur rounded-2xl shadow-2xl overflow-hidden flex flex-col justify-between border border-emerald-200/60">
         <div>
-          <label id="lbl-user" class="block text-xs font-bold uppercase text-slate-600 mb-1">NISN Siswa</label>
-          <input type="text" id="inp-user" required placeholder="Masukkan NISN" class="w-full px-4 py-2.5 rounded-lg border focus:ring-2 focus:ring-emerald-600 outline-none text-sm font-semibold">
+          <div class="bg-teal-800 text-white px-5 py-4 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-teal-200 font-bold flex items-center gap-1">
+                <i class="fas fa-mosque"></i> Jadwal Sholat Hari Ini
+              </div>
+              <div id="prayer-location-label" class="text-xs font-bold text-white mt-0.5">Mendeteksi lokasi...</div>
+            </div>
+            <button type="button" onclick="muatJadwalSholatOtomatis(true)" title="Perbarui Lokasi &amp; Jadwal Sholat" class="bg-white/15 hover:bg-white/25 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold">
+              <i class="fas fa-location-crosshairs"></i>
+            </button>
+          </div>
+
+          <div class="p-4 space-y-3">
+            <div id="prayer-next-banner" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
+              <div>
+                <div class="text-[10px] font-extrabold uppercase text-emerald-700">Waktu Sholat Berikutnya</div>
+                <div id="prayer-next-name" class="text-sm font-black text-slate-900">Memuat...</div>
+              </div>
+              <div id="prayer-next-countdown" class="font-mono text-sm font-extrabold text-emerald-700 bg-white px-2.5 py-1 rounded-lg border border-emerald-200">--:--:--</div>
+            </div>
+
+            <div id="prayer-times-list" class="divide-y divide-slate-100 border rounded-xl overflow-hidden bg-white text-xs">
+              <div class="p-4 text-center text-slate-400">Memuat jadwal sholat...</div>
+            </div>
+          </div>
         </div>
 
-        <div>
-          <label id="lbl-pass" class="block text-xs font-bold uppercase text-slate-600 mb-1">Password (NPSN Sekolah)</label>
-          <input type="password" id="inp-pass" required placeholder="Masukkan NPSN (69753199)" class="w-full px-4 py-2.5 rounded-lg border focus:ring-2 focus:ring-emerald-600 outline-none text-sm font-semibold">
+        <div id="prayer-meta-footer" class="px-5 py-3 bg-slate-50 border-t text-[11px] text-slate-500 flex justify-between items-center">
+          <span>Metode: Kemenag / MWL</span>
+          <span id="prayer-hijri-label">-</span>
         </div>
+      </div>
 
-        <button type="submit" id="btn-login" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-lg shadow-lg transition">
-          MASUK PORTAL
-        </button>
-      </form>
     </div>
   </div>
 
@@ -686,6 +759,119 @@
           </div>
         </div>
 
+        <!-- PENGATURAN SLIDESHOW & JADWAL SHOLAT HALAMAN LOGIN -->
+        <div class="bg-white rounded-xl shadow p-6 border space-y-5 no-print">
+          <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
+            <div>
+              <h3 class="font-bold text-base text-slate-800">
+                <i class="fas fa-photo-film text-emerald-600 mr-1"></i> Pengaturan Slideshow &amp; Jadwal Sholat (Halaman Login)
+              </h3>
+              <p class="text-xs text-slate-500">Atur foto sekolah, siswa, dan kegiatan yang berganti otomatis di sisi kiri serta lokasi jadwal sholat di sisi kanan.</p>
+            </div>
+            <button type="button" onclick="resetPengaturanLoginMedia()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-3 py-1.5 rounded-lg text-xs font-bold">
+              <i class="fas fa-rotate-left mr-1"></i> Reset Bawaan
+            </button>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-6">
+            <!-- KIRI: FORM SLIDESHOW -->
+            <div class="space-y-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="flex justify-between items-center">
+                <h4 class="text-xs font-extrabold uppercase text-slate-700">1. Kelola Slideshow Foto</h4>
+                <div class="flex items-center gap-1.5">
+                  <label class="text-[11px] font-bold text-slate-600">Jeda (detik):</label>
+                  <input type="number" id="adm-slide-interval" min="2" max="60" value="5" onchange="simpanIntervalSlideshow()" class="w-16 px-2 py-1 border rounded text-xs font-bold bg-white text-center">
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600">Kategori</label>
+                  <select id="adm-slide-kategori" class="w-full p-2 border rounded text-xs font-bold bg-white mt-0.5">
+                    <option value="SEKOLAH">Sekolah</option>
+                    <option value="SISWA">Siswa</option>
+                    <option value="KEGIATAN">Kegiatan</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600">Judul / Keterangan</label>
+                  <input type="text" id="adm-slide-judul" placeholder="Contoh: Kegiatan Praktik AKL" class="w-full p-2 border rounded text-xs bg-white mt-0.5">
+                </div>
+              </div>
+
+              <div>
+                <label class="text-[11px] font-bold text-slate-600">Subjudul (Opsional)</label>
+                <input type="text" id="adm-slide-sub" placeholder="Contoh: SMKS Muhammadiyah 15 Sinunukan" class="w-full p-2 border rounded text-xs bg-white mt-0.5">
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600">Upload Foto dari Perangkat</label>
+                  <input type="file" id="adm-slide-file" accept="image/*" onchange="bacaFileSlideAdmin(event)" class="w-full text-xs border rounded p-1.5 bg-white mt-0.5">
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600">Atau Link URL Gambar</label>
+                  <input type="text" id="adm-slide-url" placeholder="https://..." class="w-full p-2 border rounded text-xs bg-white mt-0.5">
+                </div>
+              </div>
+
+              <button type="button" onclick="tambahSlideLogin()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-lg text-xs shadow">
+                <i class="fas fa-plus mr-1"></i> Tambah ke Slideshow Login
+              </button>
+
+              <div id="adm-daftar-slide" class="space-y-2 max-h-52 overflow-y-auto pt-1"></div>
+            </div>
+
+            <!-- KANAN: FORM LOKASI JADWAL SHOLAT -->
+            <div class="space-y-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h4 class="text-xs font-extrabold uppercase text-slate-700">2. Pengaturan Lokasi Jadwal Sholat</h4>
+
+              <div>
+                <label class="text-[11px] font-bold text-slate-600">Mode Penentuan Lokasi</label>
+                <select id="adm-prayer-mode" onchange="toggleFormKoordinatManual()" class="w-full p-2 border rounded text-xs font-bold bg-white mt-0.5">
+                  <option value="AUTO">Otomatis Lokasi Perangkat (GPS / Fallback Sinunukan)</option>
+                  <option value="MANUAL">Kustom Kota / Koordinat Manual</option>
+                </select>
+              </div>
+
+              <div id="adm-prayer-manual-box" class="hidden space-y-2.5">
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600">Label Nama Lokasi Tampilan</label>
+                  <input type="text" id="adm-prayer-label" placeholder="Contoh: Sinunukan, Mandailing Natal" class="w-full p-2 border rounded text-xs bg-white mt-0.5">
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="text-[11px] font-bold text-slate-600">Latitude</label>
+                    <input type="text" id="adm-prayer-lat" placeholder="1.0315" class="w-full p-2 border rounded text-xs font-mono bg-white mt-0.5">
+                  </div>
+                  <div>
+                    <label class="text-[11px] font-bold text-slate-600">Longitude</label>
+                    <input type="text" id="adm-prayer-lng" placeholder="99.9615" class="w-full p-2 border rounded text-xs font-mono bg-white mt-0.5">
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label class="text-[11px] font-bold text-slate-600">Metode Perhitungan</label>
+                <select id="adm-prayer-method" class="w-full p-2 border rounded text-xs font-bold bg-white mt-0.5">
+                  <option value="20">Kemenag RI (Metode 20)</option>
+                  <option value="3">Muslim World League (MWL)</option>
+                  <option value="2">ISNA</option>
+                  <option value="5">Egyptian General Authority</option>
+                </select>
+              </div>
+
+              <button type="button" onclick="simpanPengaturanJadwalSholat()" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold py-2 rounded-lg text-xs shadow">
+                <i class="fas fa-save mr-1"></i> Simpan &amp; Perbarui Jadwal Sholat
+              </button>
+
+              <p class="text-[11px] text-slate-500 leading-relaxed">
+                Pada mode <b>Otomatis</b>, sistem meminta izin lokasi browser (GPS) dan otomatis menyesuaikan waktu sholat ke posisi pengguna; bila izin lokasi ditolak/tidak tersedia, sistem memakai koordinat default <b>Sinunukan, Mandailing Natal</b>.
+              </p>
+            </div>
+          </div>
+        </div>
+
         <!-- REKAP HASIL UJIAN & KONTROL PESERTA -->
         <div class="bg-white rounded-xl shadow p-6 border space-y-4">
           <div class="flex flex-wrap justify-between items-start gap-3 border-b pb-3">
@@ -801,11 +987,43 @@
     const PORTAL_SESSION_KEY = 'CBT_MUH15_SB_PORTAL';
     const BLOCKED_NISN_KEY = 'CBT_MUH15_SB_BLOCKED';
     const BOBOT_STORAGE_KEY = 'CBT_MUH15_BOBOT_NILAI';
+    const SLIDE_STORAGE_KEY = 'CBT_MUH15_LOGIN_MEDIA_V1';
+    const PRAYER_STORAGE_KEY = 'CBT_MUH15_PRAYER_CFG_V1';
     const DAFTAR_MAPEL_BAKU = [
       'PAI', 'PPKN', 'Bahasa Indonesia', 'Matematika', 'Bahasa Inggris',
       'IPAS', 'Sejarah', 'PJOK', 'Koding', 'Informatika',
       'Kewirausahaan', 'PIB', 'KMD', 'Akuntansi dan Keuangan Lembaga'
     ];
+    const DEFAULT_SLIDES = [
+      {
+        id: 'SLD_1',
+        kategori: 'SEKOLAH',
+        judul: 'SMKS Muhammadiyah 15 Sinunukan',
+        sub: 'Kampus Unggul & Berkarakter • NPSN: 69753199',
+        src: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'SLD_2',
+        kategori: 'SISWA',
+        judul: 'Peserta Didik Berprestasi & Berdisiplin',
+        sub: 'Akuntansi dan Keuangan Lembaga • Sinunukan',
+        src: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'SLD_3',
+        kategori: 'KEGIATAN',
+        judul: 'Pembelajaran & Ujian Berbasis Digital',
+        sub: 'Mewujudkan Layanan Pendidikan Modern & Jujur',
+        src: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+    const DEFAULT_PRAYER_CFG = {
+      mode: 'AUTO',
+      label: 'Sinunukan, Mandailing Natal',
+      lat: 1.0315,
+      lng: 99.9615,
+      method: 20
+    };
 
     let currentRole = 'SISWA';
     let currentUser = null;
@@ -834,6 +1052,13 @@
     let dqSedangDiproses = false;
     let sudahDidiskualifikasiSesiIni = false;
     let saveDebounceTimer = null;
+
+    let slideIndexAktif = 0;
+    let slideTimerInterval = null;
+    let slideUploadedBase64 = '';
+    let prayerTimingsCache = null;
+    let prayerCountdownInterval = null;
+    let clockInterval = null;
 
     let cameraStream = null;
     let faceTrackInterval = null;
@@ -880,6 +1105,353 @@
       let out = '';
       for (let i = 0; i < 6; i++) out += chars.charAt(Math.floor(Math.random() * chars.length));
       return out;
+    }
+
+    // JAM, SLIDESHOW OTOMATIS & JADWAL SHOLAT HALAMAN LOGIN
+    function mulaiJamHalamanLogin() {
+      if (clockInterval) clearInterval(clockInterval);
+      const tick = () => {
+        const now = new Date();
+        const jamEl = document.getElementById('login-clock-time');
+        const tglEl = document.getElementById('login-clock-date');
+        if (jamEl) jamEl.innerText = now.toLocaleTimeString('id-ID', { hour12: false });
+        if (tglEl) {
+          tglEl.innerText = now.toLocaleDateString('id-ID', {
+            weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+          });
+        }
+      };
+      tick();
+      clockInterval = setInterval(tick, 1000);
+    }
+
+    function ambilDataSlideshow() {
+      try {
+        const raw = localStorage.getItem(SLIDE_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (parsed && Array.isArray(parsed.slides) && parsed.slides.length > 0) {
+          return { intervalSec: Math.max(2, Number(parsed.intervalSec) || 5), slides: parsed.slides };
+        }
+      } catch (e) {}
+      return { intervalSec: 5, slides: DEFAULT_SLIDES.slice() };
+    }
+
+    function simpanDataSlideshow(cfg) {
+      try { localStorage.setItem(SLIDE_STORAGE_KEY, JSON.stringify(cfg)); } catch (e) {}
+    }
+
+    function renderSlideshowLogin() {
+      const { intervalSec, slides } = ambilDataSlideshow();
+      if (slideIndexAktif >= slides.length) slideIndexAktif = 0;
+      const item = slides[slideIndexAktif] || DEFAULT_SLIDES[0];
+
+      const imgEl = document.getElementById('slideshow-img');
+      const katEl = document.getElementById('slideshow-kategori');
+      const jdlEl = document.getElementById('slideshow-judul');
+      const subEl = document.getElementById('slideshow-sub');
+      const dotsEl = document.getElementById('slideshow-dots');
+
+      if (imgEl && item.src) imgEl.src = item.src;
+      if (katEl) katEl.innerText = item.kategori || 'KEGIATAN';
+      if (jdlEl) jdlEl.innerText = item.judul || 'SMKS Muhammadiyah 15 Sinunukan';
+      if (subEl) subEl.innerText = item.sub || '';
+
+      if (dotsEl) {
+        dotsEl.innerHTML = slides.map((_, idx) =>
+          `<button type="button" onclick="pilihSlideLangsung(${idx})" class="h-2 rounded-full transition-all ${idx === slideIndexAktif ? 'w-6 bg-emerald-600' : 'w-2 bg-slate-300'}"></button>`
+        ).join('');
+      }
+
+      if (slideTimerInterval) clearInterval(slideTimerInterval);
+      if (slides.length > 1) {
+        slideTimerInterval = setInterval(() => {
+          slideIndexAktif = (slideIndexAktif + 1) % slides.length;
+          renderSlideshowLogin();
+        }, intervalSec * 1000);
+      }
+
+      renderDaftarSlideAdmin(slides, intervalSec);
+    }
+
+    function pilihSlideLangsung(idx) {
+      slideIndexAktif = idx;
+      renderSlideshowLogin();
+    }
+
+    function geserSlideManual(step) {
+      const { slides } = ambilDataSlideshow();
+      if (!slides.length) return;
+      slideIndexAktif = (slideIndexAktif + step + slides.length) % slides.length;
+      renderSlideshowLogin();
+    }
+
+    function bacaFileSlideAdmin(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        slideUploadedBase64 = e.target.result || '';
+        document.getElementById('adm-slide-url').value = '';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function tambahSlideLogin() {
+      const kategori = document.getElementById('adm-slide-kategori').value;
+      const judul = document.getElementById('adm-slide-judul').value.trim();
+      const sub = document.getElementById('adm-slide-sub').value.trim();
+      const url = document.getElementById('adm-slide-url').value.trim();
+      const src = slideUploadedBase64 || url;
+
+      if (!judul || !src) {
+        alert('Isi judul dan unggah foto atau masukkan link URL gambar terlebih dahulu.');
+        return;
+      }
+
+      const current = ambilDataSlideshow();
+      current.slides.push({
+        id: 'SLD_' + Date.now(),
+        kategori,
+        judul,
+        sub: sub || 'SMKS Muhammadiyah 15 Sinunukan',
+        src
+      });
+      simpanDataSlideshow(current);
+
+      slideUploadedBase64 = '';
+      document.getElementById('adm-slide-file').value = '';
+      document.getElementById('adm-slide-url').value = '';
+      document.getElementById('adm-slide-judul').value = '';
+      document.getElementById('adm-slide-sub').value = '';
+      slideIndexAktif = current.slides.length - 1;
+      renderSlideshowLogin();
+    }
+
+    function hapusSlideLogin(idSlide) {
+      const current = ambilDataSlideshow();
+      if (current.slides.length <= 1) {
+        alert('Minimal harus ada 1 slide yang aktif.');
+        return;
+      }
+      current.slides = current.slides.filter(s => s.id !== idSlide);
+      simpanDataSlideshow(current);
+      slideIndexAktif = 0;
+      renderSlideshowLogin();
+    }
+
+    function simpanIntervalSlideshow() {
+      const val = Math.max(2, Number(document.getElementById('adm-slide-interval')?.value) || 5);
+      const current = ambilDataSlideshow();
+      current.intervalSec = val;
+      simpanDataSlideshow(current);
+      renderSlideshowLogin();
+    }
+
+    function renderDaftarSlideAdmin(slides, intervalSec) {
+      const inpInterval = document.getElementById('adm-slide-interval');
+      if (inpInterval && document.activeElement !== inpInterval) inpInterval.value = intervalSec;
+
+      const wrap = document.getElementById('adm-daftar-slide');
+      if (!wrap) return;
+      wrap.innerHTML = slides.map(s => `
+        <div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-white border text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <img src="${s.src}" alt="" class="w-10 h-10 rounded object-cover shrink-0 border">
+            <div class="truncate">
+              <span class="font-extrabold text-emerald-700">[${s.kategori}]</span>
+              <span class="font-bold text-slate-800">${s.judul}</span>
+            </div>
+          </div>
+          <button type="button" onclick="hapusSlideLogin('${s.id}')" class="text-red-600 hover:bg-red-50 px-2 py-1 rounded font-bold shrink-0">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>`).join('');
+    }
+
+    function ambilPengaturanSholat() {
+      try {
+        const raw = localStorage.getItem(PRAYER_STORAGE_KEY);
+        return Object.assign({}, DEFAULT_PRAYER_CFG, raw ? JSON.parse(raw) : {});
+      } catch (e) {
+        return Object.assign({}, DEFAULT_PRAYER_CFG);
+      }
+    }
+
+    function muatFormSholatAdmin() {
+      const cfg = ambilPengaturanSholat();
+      const modeEl = document.getElementById('adm-prayer-mode');
+      const labelEl = document.getElementById('adm-prayer-label');
+      const latEl = document.getElementById('adm-prayer-lat');
+      const lngEl = document.getElementById('adm-prayer-lng');
+      const methodEl = document.getElementById('adm-prayer-method');
+      if (!modeEl) return;
+
+      modeEl.value = cfg.mode || 'AUTO';
+      if (labelEl) labelEl.value = cfg.label || DEFAULT_PRAYER_CFG.label;
+      if (latEl) latEl.value = cfg.lat || DEFAULT_PRAYER_CFG.lat;
+      if (lngEl) lngEl.value = cfg.lng || DEFAULT_PRAYER_CFG.lng;
+      if (methodEl) methodEl.value = String(cfg.method || 20);
+      toggleFormKoordinatManual();
+    }
+
+    function toggleFormKoordinatManual() {
+      const isManual = document.getElementById('adm-prayer-mode')?.value === 'MANUAL';
+      const box = document.getElementById('adm-prayer-manual-box');
+      if (box) box.classList.toggle('hidden', !isManual);
+    }
+
+    function simpanPengaturanJadwalSholat() {
+      const mode = document.getElementById('adm-prayer-mode').value;
+      const label = document.getElementById('adm-prayer-label').value.trim() || DEFAULT_PRAYER_CFG.label;
+      const lat = Number(document.getElementById('adm-prayer-lat').value) || DEFAULT_PRAYER_CFG.lat;
+      const lng = Number(document.getElementById('adm-prayer-lng').value) || DEFAULT_PRAYER_CFG.lng;
+      const method = Number(document.getElementById('adm-prayer-method').value) || 20;
+
+      const cfg = { mode, label, lat, lng, method };
+      try { localStorage.setItem(PRAYER_STORAGE_KEY, JSON.stringify(cfg)); } catch (e) {}
+      muatJadwalSholatOtomatis(true);
+      alert('Pengaturan jadwal sholat disimpan.');
+    }
+
+    function resetPengaturanLoginMedia() {
+      if (!confirm('Kembalikan pengaturan slideshow & jadwal sholat ke bawaan?')) return;
+      try {
+        localStorage.removeItem(SLIDE_STORAGE_KEY);
+        localStorage.removeItem(PRAYER_STORAGE_KEY);
+      } catch (e) {}
+      slideIndexAktif = 0;
+      renderSlideshowLogin();
+      muatFormSholatAdmin();
+      muatJadwalSholatOtomatis(true);
+    }
+
+    function bersihkanJamSholat(raw) {
+      return String(raw || '').replace(/\s*\(.*\)/, '').trim().slice(0, 5);
+    }
+
+    function mulaiCountdownSholat() {
+      if (prayerCountdownInterval) clearInterval(prayerCountdownInterval);
+      const daftar = [
+        { nama: 'Subuh', jam: prayerTimingsCache?.Fajr },
+        { nama: 'Dzuhur', jam: prayerTimingsCache?.Dhuhr },
+        { nama: 'Ashar', jam: prayerTimingsCache?.Asr },
+        { nama: 'Maghrib', jam: prayerTimingsCache?.Maghrib },
+        { nama: 'Isya', jam: prayerTimingsCache?.Isha }
+      ].map(x => ({ nama: x.nama, jam: bersihkanJamSholat(x.jam) })).filter(x => /^\d{2}:\d{2}$/.test(x.jam));
+
+      const update = () => {
+        const nameEl = document.getElementById('prayer-next-name');
+        const cdEl = document.getElementById('prayer-next-countdown');
+        if (!nameEl || !cdEl || !daftar.length) return;
+
+        const now = new Date();
+        const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+
+        let target = null;
+        for (const item of daftar) {
+          const [hh, mm] = item.jam.split(':').map(Number);
+          const sec = hh * 3600 + mm * 60;
+          if (sec > nowSec) {
+            target = { nama: item.nama, jam: item.jam, diff: sec - nowSec };
+            break;
+          }
+        }
+        if (!target) {
+          const [hh, mm] = daftar[0].jam.split(':').map(Number);
+          const secBesok = (hh * 3600 + mm * 60) + 86400;
+          target = { nama: `${daftar[0].nama} (Besok)`, jam: daftar[0].jam, diff: secBesok - nowSec };
+        }
+
+        nameEl.innerText = `${target.nama} • ${target.jam}`;
+        const h = Math.floor(target.diff / 3600);
+        const m = Math.floor((target.diff % 3600) / 60);
+        const s = target.diff % 60;
+        cdEl.innerText = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      };
+      update();
+      prayerCountdownInterval = setInterval(update, 1000);
+    }
+
+    async function ambilNamaLokasiDariKoordinat(lat, lng) {
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=10`);
+        if (!res.ok) return null;
+        const data = await res.json();
+        const addr = data.address || {};
+        return addr.city || addr.town || addr.county || addr.state_district || addr.state || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function fetchJadwalSholatAladhan(lat, lng, method, labelLokasi) {
+      const locLabelEl = document.getElementById('prayer-location-label');
+      const listEl = document.getElementById('prayer-times-list');
+      const hijriEl = document.getElementById('prayer-hijri-label');
+
+      try {
+        const now = new Date();
+        const tgl = `${String(now.getDate()).padStart(2, '0')}-${String(now.getMonth() + 1).padStart(2, '0')}-${now.getFullYear()}`;
+        const url = `https://api.aladhan.com/v1/timings/${tgl}?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lng)}&method=${encodeURIComponent(method)}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Gagal mengambil jadwal sholat');
+        const json = await res.json();
+        const timings = json?.data?.timings;
+        const hijri = json?.data?.date?.hijri;
+        if (!timings) throw new Error('Data waktu kosong');
+
+        prayerTimingsCache = timings;
+        if (locLabelEl) locLabelEl.innerText = labelLokasi || DEFAULT_PRAYER_CFG.label;
+        if (hijriEl && hijri?.date) hijriEl.innerText = `${hijri.date} ${hijri.month?.en || ''}`.trim();
+
+        const baris = [
+          ['Subuh', bersihkanJamSholat(timings.Fajr)],
+          ['Terbit', bersihkanJamSholat(timings.Sunrise)],
+          ['Dzuhur', bersihkanJamSholat(timings.Dhuhr)],
+          ['Ashar', bersihkanJamSholat(timings.Asr)],
+          ['Maghrib', bersihkanJamSholat(timings.Maghrib)],
+          ['Isya', bersihkanJamSholat(timings.Isha)]
+        ];
+
+        if (listEl) {
+          listEl.innerHTML = baris.map(([nama, waktu]) => `
+            <div class="flex items-center justify-between px-4 py-2.5 hover:bg-emerald-50/60">
+              <span class="font-bold text-slate-700">${nama}</span>
+              <span class="font-mono font-extrabold text-teal-800">${waktu}</span>
+            </div>`).join('');
+        }
+        mulaiCountdownSholat();
+      } catch (e) {
+        if (listEl) listEl.innerHTML = '<div class="p-4 text-center text-red-600">Gagal memuat jadwal sholat. Periksa koneksi internet.</div>';
+      }
+    }
+
+    function muatJadwalSholatOtomatis(forceAskGeo) {
+      const cfg = ambilPengaturanSholat();
+      const locLabelEl = document.getElementById('prayer-location-label');
+
+      if (cfg.mode === 'MANUAL') {
+        fetchJadwalSholatAladhan(cfg.lat, cfg.lng, cfg.method, cfg.label || DEFAULT_PRAYER_CFG.label);
+        return;
+      }
+
+      if (navigator.geolocation && (forceAskGeo || true)) {
+        if (locLabelEl) locLabelEl.innerText = 'Mendeteksi lokasi GPS...';
+        navigator.geolocation.getCurrentPosition(
+          async pos => {
+            const lat = pos.coords.latitude;
+            const lng = pos.coords.longitude;
+            const namaKota = await ambilNamaLokasiDariKoordinat(lat, lng);
+            fetchJadwalSholatAladhan(lat, lng, cfg.method, namaKota || `Lokasi GPS (${lat.toFixed(2)}, ${lng.toFixed(2)})`);
+          },
+          () => {
+            fetchJadwalSholatAladhan(DEFAULT_PRAYER_CFG.lat, DEFAULT_PRAYER_CFG.lng, cfg.method, DEFAULT_PRAYER_CFG.label);
+          },
+          { enableHighAccuracy: false, timeout: 6000, maximumAge: 600000 }
+        );
+      } else {
+        fetchJadwalSholatAladhan(DEFAULT_PRAYER_CFG.lat, DEFAULT_PRAYER_CFG.lng, cfg.method, DEFAULT_PRAYER_CFG.label);
+      }
     }
 
     // PENGATURAN BOBOT NILAI PG & ESSAY
@@ -1446,6 +2018,11 @@
       ['view-login', 'view-lobby', 'view-exam', 'view-apresiasi', 'view-staff'].forEach(id => {
         document.getElementById(id).classList.toggle('hidden', id !== idHalaman);
       });
+      if (idHalaman === 'view-login') {
+        mulaiJamHalamanLogin();
+        renderSlideshowLogin();
+        muatJadwalSholatOtomatis(false);
+      }
     }
 
     function tampilkanMenuApresiasi(mapel, benar, salah, nilai) {
@@ -2147,6 +2724,10 @@
       pindahkanWadahBankSoalKeTab(tab);
       if (tab === 'reset') renderMenuKhususReset();
       if (tab === 'pengawas') renderMonitoringSesi();
+      if (tab === 'admin') {
+        muatFormSholatAdmin();
+        renderDaftarSlideAdmin(ambilDataSlideshow().slides, ambilDataSlideshow().intervalSec);
+      }
       renderBankSoalTerfilter();
     }
 
@@ -2745,6 +3326,10 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      mulaiJamHalamanLogin();
+      renderSlideshowLogin();
+      muatFormSholatAdmin();
+      muatJadwalSholatOtomatis(false);
       updateSimulasiBobot();
       pulihkanSesiSaatRefresh();
     });
