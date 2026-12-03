@@ -693,6 +693,10 @@
 
         <!-- TAB 4: PILIHAN WARNA WEBSITE (MODERN, KLASIK, DLL) & BACKGROUND KHUSUS -->
         <div id="panel-adm-tema" class="hidden space-y-4">
+          <div id="info-status-tema-cloud" class="text-[11px] font-bold px-3 py-2 rounded-xl bg-slate-100 text-slate-700">
+            Status tema: memuat...
+          </div>
+
           <div class="border rounded-2xl p-4 bg-slate-50 space-y-3">
             <h4 class="font-extrabold text-xs uppercase tracking-wider text-slate-700">Pilihan Gaya &amp; Warna Website</h4>
             <div class="grid sm:grid-cols-2 gap-3">
@@ -833,15 +837,46 @@
     let timerSlideOtomatis = null;
     let isAdminWebLoggedIn = false;
 
+    function normalisasiConfig(raw) {
+      if (!raw) return null;
+      if (typeof raw === 'string') {
+        try {
+          raw = JSON.parse(raw);
+        } catch (e) {
+          return null;
+        }
+      }
+      if (raw && typeof raw === 'object') {
+        return { ...WEB_CONFIG_DEFAULT, ...raw };
+      }
+      return null;
+    }
+
     function toggleMobileMenu() {
       document.getElementById('mobile-menu').classList.toggle('hidden');
     }
 
     function terapkanTemaDanBgKeHalaman() {
       const root = document.documentElement;
-      root.style.setProperty('--tema-utama', webConfig.warnaUtama || '#065f46');
-      root.style.setProperty('--tema-gelap', webConfig.warnaGelap || '#022c22');
-      root.style.setProperty('--tema-aksen', webConfig.warnaAksen || '#fbbf24');
+      const utama = webConfig.warnaUtama || '#065f46';
+      const gelap = webConfig.warnaGelap || '#022c22';
+      const aksen = webConfig.warnaAksen || '#fbbf24';
+
+      root.style.setProperty('--tema-utama', utama);
+      root.style.setProperty('--tema-gelap', gelap);
+      root.style.setProperty('--tema-aksen', aksen);
+
+      const topBar = document.getElementById('top-bar');
+      if (topBar) topBar.style.backgroundColor = gelap;
+
+      const beranda = document.getElementById('beranda');
+      if (beranda) beranda.style.background = `linear-gradient(135deg, ${gelap}, ${utama})`;
+
+      const kepsekCard = document.getElementById('kepsek-card');
+      if (kepsekCard) kepsekCard.style.background = `linear-gradient(135deg, ${utama}, ${gelap})`;
+
+      const kontakSec = document.getElementById('kontak');
+      if (kontakSec) kontakSec.style.backgroundColor = gelap;
 
       const bgLayer = document.getElementById('hero-bg-layer');
       if (bgLayer) {
@@ -850,6 +885,11 @@
         } else {
           bgLayer.innerHTML = `<div class="w-full h-full opacity-15 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:22px_22px]"></div>`;
         }
+      }
+
+      const infoEl = document.getElementById('info-status-tema-cloud');
+      if (infoEl) {
+        infoEl.innerText = `Tema aktif: ${webConfig.temaPreset || 'modern'} | Utama: ${utama} | Gelap: ${gelap} | Aksen: ${aksen} | BG: ${webConfig.bgMode || 'gradasi'}`;
       }
     }
 
@@ -920,7 +960,7 @@
           .upsert([{ id: 'UTAMA', data_json: webConfig, diperbarui_pada: new Date().toISOString() }]);
 
         if (error) {
-          alert('Tema tersimpan di browser ini, tetapi gagal simpan ke Supabase: ' + error.message + '\nPastikan tabel web_pengaturan sudah dibuat.');
+          alert('Tema tersimpan di browser ini, tetapi gagal simpan ke Supabase: ' + error.message);
           return;
         }
         alert('Tema warna & background berhasil disimpan ke Supabase dan aktif di semua perangkat!');
@@ -964,20 +1004,32 @@
     }
 
     async function muatPengaturanWebUtama() {
+      let sumber = 'default';
       try {
         const { data, error } = await db.from('web_pengaturan').select('data_json').eq('id', 'UTAMA').maybeSingle();
         if (!error && data && data.data_json) {
-          webConfig = { ...WEB_CONFIG_DEFAULT, ...data.data_json };
-          localStorage.setItem('smkm15_web_config', JSON.stringify(webConfig));
-        } else {
-          const lokal = localStorage.getItem('smkm15_web_config');
-          if (lokal) webConfig = { ...WEB_CONFIG_DEFAULT, ...JSON.parse(lokal) };
+          const parsed = normalisasiConfig(data.data_json);
+          if (parsed) {
+            webConfig = parsed;
+            localStorage.setItem('smkm15_web_config', JSON.stringify(webConfig));
+            sumber = 'supabase';
+          }
         }
-      } catch (e) {
-        const lokal = localStorage.getItem('smkm15_web_config');
-        if (lokal) webConfig = { ...WEB_CONFIG_DEFAULT, ...JSON.parse(lokal) };
+      } catch (e) {}
+
+      if (sumber !== 'supabase') {
+        const lokal = normalisasiConfig(localStorage.getItem('smkm15_web_config'));
+        if (lokal) {
+          webConfig = lokal;
+          sumber = 'lokal';
+        }
       }
+
       terapkanPengaturanWebKeHalaman();
+      const infoEl = document.getElementById('info-status-tema-cloud');
+      if (infoEl) {
+        infoEl.innerText = `Sumber: ${sumber.toUpperCase()} | Tema: ${webConfig.temaPreset} | Utama: ${webConfig.warnaUtama} | Gelap: ${webConfig.warnaGelap} | Aksen: ${webConfig.warnaAksen}`;
+      }
     }
 
     function isiFormPengaturanWeb() {
