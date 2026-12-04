@@ -31,7 +31,7 @@
         <span id="top-prayer-info" class="hidden xl:inline font-mono text-[11px] text-white/90">
           <i class="fas fa-mosque mr-1"></i> Jadwal Sholat Sinunukan...
         </span>
-        <span id="top-clock" class="font-mono font-bold bg-black/25 px-2.5 py-0.5 rounded-md border border-white/15">--:--:-- WIB</span>
+        <span id="top-clock" class="font-mono font-bold text-white bg-black/30 px-2.5 py-0.5 rounded-md border border-white/15">--:--:-- WIB</span>
         <a href="#kontak" class="hover:underline font-semibold" style="color: var(--tema-aksen);">PPDB Dibuka</a>
       </div>
     </div>
@@ -85,20 +85,20 @@
     <div id="hero-bg-layer" class="absolute inset-0 pointer-events-none">
       <div class="w-full h-full opacity-15 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:22px_22px]"></div>
     </div>
-    <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/30 to-black/60 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-black/65 via-black/55 to-black/75 pointer-events-none"></div>
 
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 grid lg:grid-cols-12 gap-8 items-center">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-10 lg:py-14 grid lg:grid-cols-12 gap-8 items-start">
       <!-- KIRI: PROFIL HERO & VIDEO/TIKTOK/YOUTUBE -->
       <div class="lg:col-span-7 space-y-5">
-        <div id="hero-badge" class="inline-flex items-center gap-2 bg-black/35 border border-white/20 px-3.5 py-1.5 rounded-full text-xs font-bold shadow-sm" style="color: var(--tema-aksen);">
+        <div id="hero-badge" class="inline-flex items-center gap-2 bg-black/50 border border-white/20 px-3.5 py-1.5 rounded-full text-xs font-bold shadow-sm" style="color: var(--tema-aksen);">
           <i class="fas fa-award"></i> Sekolah Menengah Kejuruan Swasta • NPSN 69753199
         </div>
 
-        <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
-          Mencetak Generasi Vokasi <span style="color: var(--tema-aksen);" class="drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">Kompeten, Berakhlak Islami,</span> &amp; Melek Teknologi
+        <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold leading-tight tracking-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+          Mencetak Generasi Vokasi <span style="color: var(--tema-aksen);" class="drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">Kompeten, Berakhlak Islami,</span> &amp; Melek Teknologi
         </h1>
 
-        <p id="hero-desc" class="text-sm sm:text-base text-white/95 leading-relaxed max-w-2xl drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)]">
+        <p id="hero-desc" class="text-sm sm:text-base text-white/95 leading-relaxed max-w-2xl drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
           Selamat datang di portal resmi SMKS Muhammadiyah 15 Sinunukan. Kami menghadirkan pendidikan kejuruan berbasis praktik industri, ekosistem pembelajaran digital, serta sistem evaluasi Computer-Based Test (CBT) terintegrasi.
         </p>
 
@@ -106,15 +106,15 @@
           <a id="hero-cta-cbt" href="cbt.html" style="background-color: var(--tema-aksen);" class="inline-flex items-center gap-2 hover:opacity-95 text-slate-950 font-extrabold text-sm px-5 py-3 rounded-xl shadow-lg transition">
             <i class="fas fa-play-circle"></i> Masuk Portal Ujian (CBT)
           </a>
-          <a href="#profil" class="inline-flex items-center gap-2 bg-black/35 hover:bg-black/50 border border-white/25 text-white font-bold text-sm px-5 py-3 rounded-xl transition">
+          <a href="#profil" class="inline-flex items-center gap-2 bg-black/50 hover:bg-black/65 border border-white/25 text-white font-bold text-sm px-5 py-3 rounded-xl transition">
             <i class="fas fa-school"></i> Jelajahi Profil Sekolah
           </a>
         </div>
 
         <!-- PANEL VIDEO / TIKTOK / YOUTUBE SEKOLAH -->
         <div class="pt-1">
-          <div class="bg-black/45 border border-white/20 rounded-2xl p-3 shadow-lg max-w-xl">
-            <div class="flex items-center justify-between gap-2 mb-2">
+          <div class="bg-slate-950/80 border border-white/20 rounded-2xl p-3.5 shadow-xl max-w-xl">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
               <div class="flex items-center gap-2 min-w-0">
                 <span id="video-badge-tipe" class="px-2 py-0.5 rounded bg-pink-600 text-white text-[10px] font-extrabold uppercase shrink-0">VIDEO</span>
                 <span id="video-judul" class="text-xs font-extrabold text-white truncate">Video Kegiatan Sekolah</span>
@@ -128,8 +128,8 @@
                 </button>
               </div>
             </div>
-            <div class="relative aspect-video w-full rounded-xl overflow-hidden bg-slate-950 border border-white/10">
-              <div id="hero-video-layer" class="w-full h-full"></div>
+            <div id="hero-video-frame" class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900 border border-white/10 flex items-center justify-center">
+              <div id="hero-video-layer" class="w-full h-full flex items-center justify-center"></div>
             </div>
           </div>
         </div>
@@ -140,16 +140,16 @@
         <div class="bg-white text-slate-800 rounded-3xl p-5 sm:p-6 shadow-2xl border border-slate-200/80 space-y-4">
           <div class="relative aspect-video w-full rounded-2xl overflow-hidden bg-slate-900 border border-slate-200">
             <div id="hero-slideshow-layer" class="w-full h-full"></div>
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3.5 text-white flex items-end justify-between gap-2">
-              <div>
-                <span id="slide-badge-tipe" class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-emerald-600 text-white mb-1">PHOTO</span>
-                <div id="slide-judul" class="text-xs sm:text-sm font-extrabold leading-tight">Kegiatan Harian Sekolah</div>
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent px-3 py-2 text-white flex items-end justify-between gap-2">
+              <div class="min-w-0">
+                <span id="slide-badge-tipe" class="inline-block text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-emerald-600 text-white mr-1.5">PHOTO</span>
+                <span id="slide-judul" class="text-xs font-extrabold leading-tight truncate">Kegiatan Harian Sekolah</span>
               </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="gantiSlide(-1)" title="Photo Sebelumnya" class="w-7 h-7 rounded-lg bg-white/20 hover:bg-white/35 text-white flex items-center justify-center text-xs backdrop-blur-xs">
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="gantiSlide(-1)" title="Photo Sebelumnya" class="w-6 h-6 rounded-md bg-black/55 hover:bg-black/75 text-white flex items-center justify-center text-[11px] border border-white/20">
                   <i class="fas fa-chevron-left"></i>
                 </button>
-                <button type="button" onclick="gantiSlide(1)" title="Photo Berikutnya" class="w-7 h-7 rounded-lg bg-white/20 hover:bg-white/35 text-white flex items-center justify-center text-xs backdrop-blur-xs">
+                <button type="button" onclick="gantiSlide(1)" title="Photo Berikutnya" class="w-6 h-6 rounded-md bg-black/55 hover:bg-black/75 text-white flex items-center justify-center text-[11px] border border-white/20">
                   <i class="fas fa-chevron-right"></i>
                 </button>
               </div>
@@ -163,7 +163,7 @@
                 <div id="hero-date" class="font-bold text-slate-700">Memuat tanggal...</div>
                 <div class="text-[11px] text-slate-500">Jadwal Sholat • Sinunukan, Madina</div>
               </div>
-              <div id="hero-clock" style="background-color: var(--tema-gelap); color: var(--tema-aksen);" class="font-mono font-extrabold text-xs px-3 py-1.5 rounded-xl">
+              <div id="hero-clock" style="background-color: var(--tema-gelap);" class="font-mono font-extrabold text-xs text-white px-3 py-1.5 rounded-xl shadow-xs">
                 --:--:-- WIB
               </div>
             </div>
@@ -926,7 +926,7 @@
       if (bgLayer) {
         if (cfg.bgMode === 'gambar' && cfg.bgUrl) {
           const srcFinal = tambahCacheBuster(cfg.bgUrl, cfg.updatedAt);
-          bgLayer.innerHTML = `<img src="${srcFinal}" alt="Background Khusus" class="w-full h-full object-cover opacity-70" onerror="this.remove()">`;
+          bgLayer.innerHTML = `<img src="${srcFinal}" alt="Background Khusus" class="w-full h-full object-cover opacity-55" onerror="this.remove()">`;
         } else {
           bgLayer.innerHTML = `<div class="w-full h-full opacity-15 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:22px_22px]"></div>`;
         }
@@ -1031,7 +1031,7 @@
       if (document.getElementById('nav-tagline')) document.getElementById('nav-tagline').innerText = webConfig.tagline;
       if (document.getElementById('hero-badge')) document.getElementById('hero-badge').innerHTML = `<i class="fas fa-award"></i> Sekolah Menengah Kejuruan Swasta • NPSN ${webConfig.npsn}`;
       if (document.getElementById('hero-title')) {
-        document.getElementById('hero-title').innerHTML = `${webConfig.heroTitlePrefix} <span style="color: var(--tema-aksen);" class="drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">${webConfig.heroHighlight}</span> ${webConfig.heroTitleSuffix}`;
+        document.getElementById('hero-title').innerHTML = `${webConfig.heroTitlePrefix} <span style="color: var(--tema-aksen);" class="drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">${webConfig.heroHighlight}</span> ${webConfig.heroTitleSuffix}`;
       }
       if (document.getElementById('hero-desc')) document.getElementById('hero-desc').innerText = webConfig.heroDesc;
       if (document.getElementById('kepsek-nama')) document.getElementById('kepsek-nama').innerText = webConfig.kepsekNama;
@@ -1488,10 +1488,15 @@
     }
 
     function renderPanelVideo(item) {
+      const frame = document.getElementById('hero-video-frame');
       const layer = document.getElementById('hero-video-layer');
       const badge = document.getElementById('video-badge-tipe');
       const judul = document.getElementById('video-judul');
       if (!layer) return;
+
+      if (frame) {
+        frame.className = 'relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900 border border-white/10 flex items-center justify-center';
+      }
 
       if (!item || !item.url_media) {
         layer.innerHTML = '<div class="w-full h-full flex items-center justify-center text-[11px] text-white/75 px-2 text-center">Belum ada video</div>';
@@ -1508,15 +1513,43 @@
         layer.innerHTML = `<iframe class="w-full h-full object-cover" src="https://www.youtube.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&controls=1&modestbranding=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
       } else if (ttVideoId) {
         if (badge) badge.innerText = 'TIKTOK';
-        layer.innerHTML = `<iframe class="w-full h-full object-cover" src="https://www.tiktok.com/embed/v2/${ttVideoId}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        layer.innerHTML = `
+          <div class="w-full h-full grid grid-cols-12 bg-gradient-to-br from-slate-900 via-zinc-950 to-black text-white">
+            <div class="col-span-5 h-full bg-black overflow-hidden">
+              <iframe class="w-full h-full" src="https://www.tiktok.com/embed/v2/${ttVideoId}" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+            <div class="col-span-7 p-4 flex flex-col justify-between">
+              <div class="space-y-1">
+                <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 border border-pink-400/30">TikTok Sekolah</span>
+                <div class="text-sm font-extrabold leading-snug line-clamp-2">${item.judul_kegiatan || 'Video TikTok Sekolah'}</div>
+                <p class="text-[11px] text-slate-300 line-clamp-2">${item.keterangan || 'Dokumentasi kegiatan siswa & ekstrakurikuler.'}</p>
+              </div>
+              <a href="${item.url_media}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold px-3 py-2 rounded-xl transition w-fit">
+                <i class="fab fa-tiktok text-pink-400"></i>
+                <span>Buka Video di TikTok</span>
+              </a>
+            </div>
+          </div>
+        `;
       } else if (isTiktokUrl(item.url_media)) {
         if (badge) badge.innerText = 'TIKTOK';
         layer.innerHTML = `
-          <a href="${item.url_media}" target="_blank" rel="noopener noreferrer" class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-zinc-900 to-black text-white p-2 text-center hover:opacity-95 transition">
-            <i class="fab fa-tiktok text-xl text-pink-400 mb-1"></i>
-            <span class="text-[10px] font-extrabold leading-tight line-clamp-1">${item.judul_kegiatan || '@smksm15sinunukan'}</span>
-            <span class="text-[9px] text-emerald-300 underline mt-0.5">Buka di TikTok</span>
-          </a>
+          <div class="w-full h-full flex flex-col sm:flex-row items-center justify-between gap-4 bg-gradient-to-br from-slate-900 via-zinc-950 to-black text-white p-5">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-12 h-12 rounded-2xl bg-pink-500/15 border border-pink-400/30 flex items-center justify-center text-pink-400 text-2xl shrink-0">
+                <i class="fab fa-tiktok"></i>
+              </div>
+              <div class="min-w-0">
+                <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 mb-1">Kanal TikTok</span>
+                <div class="text-sm font-extrabold leading-tight truncate">${item.judul_kegiatan || '@smksm15sinunukan'}</div>
+                <div class="text-xs text-slate-300 truncate mt-0.5">${item.keterangan || 'Lihat video kegiatan terbaru SMKS Muhammadiyah 15 Sinunukan'}</div>
+              </div>
+            </div>
+            <a href="${item.url_media}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow transition shrink-0">
+              <span>Buka TikTok</span>
+              <i class="fas fa-arrow-up-right-from-square text-[11px]"></i>
+            </a>
+          </div>
         `;
       } else {
         if (badge) badge.innerText = 'VIDEO';
@@ -1533,7 +1566,7 @@
       if (!layer) return;
 
       const srcPhoto = (item && item.url_media) ? item.url_media : FALLBACK_FOTO;
-      layer.innerHTML = `<img src="${srcPhoto}" alt="${(item && item.judul_kegiatan) || 'Photo Sekolah'}" class="w-full h-full object-cover transition-all duration-500" onerror="this.onerror=null;this.src='${FALLBACK_FOTO}';">`;
+      layer.innerHTML = `<img src="${srcPhoto}" alt="${(item && item.judul_kegiatan) || 'Photo Sekolah'}" class="w-full h-full object-cover object-top transition-all duration-500" onerror="this.onerror=null;this.src='${FALLBACK_FOTO}';">`;
 
       if (badge) badge.innerText = 'PHOTO';
       if (judul) judul.innerText = (item && item.judul_kegiatan) || 'Kegiatan Harian Sekolah';
