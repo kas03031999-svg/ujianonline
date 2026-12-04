@@ -92,11 +92,9 @@
     </div>
   </header>
 
-  <!-- HERO SECTION DENGAN BACKGROUND KHUSUS & MEDIA SPLIT (KIRI VIDEO / TIKTOK / YOUTUBE, KANAN PHOTO & MEDIA BERGANTI) -->
+  <!-- HERO SECTION DENGAN BACKGROUND KHUSUS & MEDIA SPLIT -->
   <section id="beranda" style="background: linear-gradient(135deg, var(--tema-gelap), var(--tema-utama));" class="relative overflow-hidden text-white transition-all duration-300">
-    <!-- BACKGROUND KHUSUS HALAMAN (DIATUR DI ADMIN WEB) -->
     <div id="hero-bg-layer" class="absolute inset-0 z-0 pointer-events-none"></div>
-    <!-- OVERLAY GRADASI TEMA -->
     <div id="hero-bg-overlay" style="background: linear-gradient(90deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.48) 55%, rgba(0,0,0,0.6) 100%);" class="absolute inset-0 z-[1] pointer-events-none"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-14 relative z-10 grid lg:grid-cols-12 gap-8 items-center">
@@ -113,7 +111,7 @@
           Selamat datang di portal resmi SMKS Muhammadiyah 15 Sinunukan. Kami menghadirkan pendidikan kejuruan berbasis praktik industri, ekosistem pembelajaran digital, serta sistem evaluasi Computer-Based Test (CBT) terintegrasi.
         </p>
 
-        <!-- KOTAK MEDIA RINGKAS BERGANTI TERUS: KIRI VIDEO (YOUTUBE / TIKTOK / MP4), KANAN PHOTO -->
+        <!-- KOTAK MEDIA RINGKAS BERGANTI TERUS -->
         <div class="grid grid-cols-2 gap-2.5 w-full h-36 sm:h-40 rounded-2xl overflow-hidden border-2 border-white/30 bg-black/45 shadow-2xl p-1.5">
           <!-- KIRI: VIDEO / YOUTUBE / TIKTOK -->
           <div class="relative h-full rounded-xl overflow-hidden bg-black/60 border border-white/15">
@@ -195,7 +193,6 @@
             </div>
           </div>
 
-          <!-- WIDGET MINI WAKTU, TANGGAL & JADWAL SHOLAT -->
           <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5">
             <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-2">
               <div>
@@ -681,27 +678,37 @@
         <!-- TAB 3: KELOLA VIDEO, TIKTOK, YOUTUBE & PHOTO BERGANTI-GANTI -->
         <div id="panel-adm-slide" class="hidden space-y-4">
           <div class="border rounded-2xl p-4 space-y-3 bg-slate-50/70">
-            <h4 class="font-extrabold text-xs uppercase tracking-wider text-slate-700">Tambah / Simpan Video, TikTok, YouTube atau Photo</h4>
+            <div class="flex items-center justify-between gap-2">
+              <h4 id="form-slide-title" class="font-extrabold text-xs uppercase tracking-wider text-slate-700">Tambah Video, TikTok, YouTube atau Photo</h4>
+              <button type="button" id="btn-batal-edit-slide" onclick="batalEditSlide()" class="hidden px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-[11px] font-bold">
+                Batal Edit
+              </button>
+            </div>
             <div class="grid sm:grid-cols-3 gap-3">
               <select id="slide-tipe-input" class="px-3 py-2 border rounded-xl text-xs font-extrabold bg-white">
                 <option value="FOTO">PHOTO (Berganti otomatis)</option>
                 <option value="VIDEO">VIDEO / YOUTUBE / TIKTOK (Berganti otomatis)</option>
               </select>
-              <input type="text" id="slide-judul-input" placeholder="Nama Kegiatan (misal: TikTok Sekolah / YouTube / Apel)" class="px-3 py-2 border rounded-xl text-xs bg-white">
+              <input type="text" id="slide-judul-input" placeholder="Nama Kegiatan (misal: Apel Pagi / TikTok / YouTube)" class="px-3 py-2 border rounded-xl text-xs bg-white">
               <input type="number" id="slide-urutan-input" value="1" min="1" placeholder="Urutan" class="px-3 py-2 border rounded-xl text-xs bg-white">
             </div>
-            <input type="text" id="slide-url-input" placeholder="Link TikTok (https://www.tiktok.com/@smksm15sinunukan?lang=en), YouTube, MP4, atau Photo" class="w-full px-3 py-2 border rounded-xl text-xs bg-white">
+            <input type="text" id="slide-url-input" placeholder="Link TikTok, YouTube, MP4, atau URL Photo" class="w-full px-3 py-2 border rounded-xl text-xs bg-white">
             <div class="grid sm:grid-cols-2 gap-3 items-center bg-white p-3 rounded-xl border">
               <div>
                 <label class="block text-[11px] font-bold text-slate-600 mb-1">Upload File Photo / Video dari Perangkat</label>
                 <input type="file" id="slide-file-input" accept="image/*,video/mp4,video/webm" onchange="prosesUploadMediaSlide(this)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-extrabold file:bg-emerald-50 file:text-emerald-800 hover:file:bg-emerald-100">
               </div>
-              <div id="slide-upload-status" class="text-[11px] font-semibold text-slate-500">
-                Semua media aktif otomatis berganti-ganti di beranda.
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div id="slide-upload-status" class="text-[11px] font-semibold text-slate-500">
+                  Semua media aktif otomatis berganti-ganti di beranda.
+                </div>
+                <button type="button" onclick="bukaCropperDariFormSlide()" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-[11px] shrink-0">
+                  <i class="fas fa-crop-alt mr-1"></i> Crop Photo
+                </button>
               </div>
             </div>
             <input type="text" id="slide-ket-input" placeholder="Keterangan singkat kegiatan..." class="w-full px-3 py-2 border rounded-xl text-xs bg-white">
-            <button type="button" onclick="simpanItemSlideshow()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold">
+            <button type="button" id="btn-simpan-slide" onclick="simpanItemSlideshow()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold">
               <i class="fas fa-plus-circle mr-1"></i> Simpan ke Media Beranda
             </button>
           </div>
@@ -772,6 +779,65 @@
     </div>
   </div>
 
+  <!-- MODAL CROP PHOTO UNTUK TAMPILAN WEB -->
+  <div id="modal-crop-photo" class="hidden fixed inset-0 z-[60] bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white text-slate-800 rounded-3xl max-w-xl w-full p-5 shadow-2xl border space-y-4">
+      <div class="flex items-center justify-between border-b pb-3">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">Editor &amp; Crop Tampilan Web</span>
+          <h4 class="font-extrabold text-base text-slate-900 mt-1">Atur &amp; Crop Photo untuk Web</h4>
+        </div>
+        <button type="button" onclick="tutupModalCrop()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="font-bold text-slate-600">Rasio Bingkai Web:</span>
+        <div class="flex gap-1.5">
+          <button type="button" onclick="setRasioCrop('16/9', this)" class="crop-ratio-btn px-2.5 py-1 rounded-lg font-extrabold bg-emerald-700 text-white">16:9 Web</button>
+          <button type="button" onclick="setRasioCrop('4/3', this)" class="crop-ratio-btn px-2.5 py-1 rounded-lg font-extrabold bg-slate-100 text-slate-700">4:3</button>
+          <button type="button" onclick="setRasioCrop('1/1', this)" class="crop-ratio-btn px-2.5 py-1 rounded-lg font-extrabold bg-slate-100 text-slate-700">1:1</button>
+        </div>
+      </div>
+
+      <div class="flex justify-center bg-slate-900 rounded-2xl p-4">
+        <div id="crop-viewport" style="aspect-ratio: 16 / 9; width: 100%; max-width: 440px;" class="relative overflow-hidden rounded-xl border-2 border-amber-400 bg-black cursor-grab active:cursor-grabbing select-none touch-none">
+          <img id="crop-img-preview" alt="Pratinjau Crop" class="max-w-none origin-center pointer-events-none" />
+          <div class="absolute inset-0 pointer-events-none grid grid-cols-3 grid-rows-3 opacity-35">
+            <div class="border-r border-b border-white/60"></div>
+            <div class="border-r border-b border-white/60"></div>
+            <div class="border-b border-white/60"></div>
+            <div class="border-r border-b border-white/60"></div>
+            <div class="border-r border-b border-white/60"></div>
+            <div class="border-b border-white/60"></div>
+            <div class="border-r border-white/60"></div>
+            <div class="border-r border-white/60"></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-600">
+          <span><i class="fas fa-search-plus mr-1"></i> Perbesar / Perkecil (Zoom)</span>
+          <span id="crop-zoom-label">100%</span>
+        </div>
+        <input type="range" id="crop-zoom-range" min="1" max="3" step="0.05" value="1" oninput="updateTransformCrop()" class="w-full accent-emerald-700">
+        <p class="text-[11px] text-slate-500">Geser foto di dalam kotak kuning untuk memilih bagian utama, lalu klik Terapkan Crop.</p>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" onclick="resetPosisiCrop()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+          Reset Posisi
+        </button>
+        <button type="button" id="btn-terapkan-crop" onclick="terapkanHasilCrop()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold">
+          <i class="fas fa-check mr-1"></i> Terapkan Crop &amp; Upload
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const SUPABASE_URL = 'https://mtovmaxaccfoetqoeitp.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_3hfrPtczCsCiRMaFt_IlBg_Qfdnkf0P';
@@ -834,8 +900,8 @@
       {
         id: 'TIKTOK_SEKOLAH',
         tipe: 'VIDEO',
-        judul_kegiatan: 'TikTok @smksm15sinunukan',
-        keterangan: 'Video & Kegiatan Terbaru',
+        judul_kegiatan: 'Tapak Suci Putera Muhammadiyah',
+        keterangan: 'TikTok @smksm15sinunukan',
         url_media: 'https://www.tiktok.com/@smksm15sinunukan?lang=en',
         urutan: 1,
         aktif: true
@@ -852,19 +918,10 @@
       {
         id: 'FOTO_1',
         tipe: 'FOTO',
-        judul_kegiatan: 'Kegiatan Harian Sekolah',
+        judul_kegiatan: 'Apel Pagi',
         keterangan: 'SMKS MUHAMMADIYAH 15 SINUNUKAN',
         url_media: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=80',
         urutan: 3,
-        aktif: true
-      },
-      {
-        id: 'FOTO_2',
-        tipe: 'FOTO',
-        judul_kegiatan: 'Praktik Akuntansi & Digital',
-        keterangan: 'Kompetensi Keahlian AKL',
-        url_media: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=80',
-        urutan: 4,
         aktif: true
       }
     ];
@@ -874,6 +931,17 @@
     let indexSlideAktif = 0;
     let timerMediaOtomatis = null;
     let isAdminWebLoggedIn = false;
+    let idSlideSedangDiedit = null;
+
+    let cropRasio = '16/9';
+    let cropScale = 1;
+    let cropOffsetX = 0;
+    let cropOffsetY = 0;
+    let cropDragging = false;
+    let cropStartX = 0;
+    let cropStartY = 0;
+    let cropBaseImgW = 0;
+    let cropBaseImgH = 0;
 
     function toggleMobileMenu() {
       document.getElementById('mobile-menu').classList.toggle('hidden');
@@ -1217,6 +1285,17 @@
       document.getElementById('tab-adm-tema').className = tab === 'TEMA' ? aktifClass : biasaClass;
     }
 
+    async function uploadBlobKeMediaSekolah(blobOrFile, folder = 'slideshow', ext = 'jpg') {
+      const pathFile = `${folder}/${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
+      const { error } = await db.storage.from('media-sekolah').upload(pathFile, blobOrFile, {
+        cacheControl: '3600',
+        upsert: false
+      });
+      if (error) throw error;
+      const { data: pub } = db.storage.from('media-sekolah').getPublicUrl(pathFile);
+      return pub?.publicUrl || '';
+    }
+
     async function prosesUploadMediaSlide(inputEl) {
       const file = inputEl?.files?.[0];
       const statusEl = document.getElementById('slide-upload-status');
@@ -1230,19 +1309,198 @@
       if (statusEl) statusEl.innerText = `Mengunggah ${file.name}...`;
 
       const ext = (file.name.split('.').pop() || (isVideo ? 'mp4' : 'jpg')).toLowerCase();
-      const pathFile = `slideshow/${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
+      try {
+        const publicUrl = await uploadBlobKeMediaSekolah(file, 'slideshow', ext);
+        if (publicUrl && urlInput) {
+          urlInput.value = publicUrl;
+          if (statusEl) {
+            statusEl.innerHTML = `<span class="text-emerald-700 font-bold"><i class="fas fa-check-circle mr-1"></i> Terunggah. ${!isVideo ? 'Bisa klik "Crop Photo" lalu Simpan.' : 'Klik Simpan.'}</span>`;
+          }
+        }
+      } catch (error) {
+        if (statusEl) statusEl.innerHTML = `<span class="text-red-600 font-bold">Gagal upload: ${error.message}</span>`;
+      }
+    }
 
-      const { error } = await db.storage.from('media-sekolah').upload(pathFile, file, { cacheControl: '3600', upsert: false });
-      if (error) {
-        if (statusEl) statusEl.innerHTML = `<span class="text-red-600 font-bold">Gagal upload ke Supabase Storage: ${error.message}</span>`;
+    function bukaCropperDariFormSlide() {
+      const urlSaatIni = document.getElementById('slide-url-input').value.trim();
+      const targetUrl = urlSaatIni || FALLBACK_FOTO;
+      bukaModalCropDenganUrl(targetUrl);
+    }
+
+    function cropSlideLangsung(id) {
+      const item = daftarSlideshow.find(s => s.id === id);
+      if (!item) return;
+      mulaiEditSlide(id);
+      bukaModalCropDenganUrl(item.url_media || FALLBACK_FOTO);
+    }
+
+    function bukaModalCropDenganUrl(srcUrl) {
+      const modal = document.getElementById('modal-crop-photo');
+      const img = document.getElementById('crop-img-preview');
+      cropScale = 1;
+      cropOffsetX = 0;
+      cropOffsetY = 0;
+      document.getElementById('crop-zoom-range').value = '1';
+      document.getElementById('crop-zoom-label').innerText = '100%';
+
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        const viewport = document.getElementById('crop-viewport');
+        const vw = viewport.clientWidth || 400;
+        const vh = viewport.clientHeight || 225;
+        const natRatio = img.naturalWidth / img.naturalHeight;
+        const boxRatio = vw / vh;
+        if (natRatio > boxRatio) {
+          cropBaseImgH = vh;
+          cropBaseImgW = vh * natRatio;
+        } else {
+          cropBaseImgW = vw;
+          cropBaseImgH = vw / natRatio;
+        }
+        img.style.width = `${cropBaseImgW}px`;
+        img.style.height = `${cropBaseImgH}px`;
+        updateTransformCrop();
+      };
+      img.onerror = () => {
+        img.removeAttribute('crossOrigin');
+        img.src = FALLBACK_FOTO;
+      };
+      img.src = srcUrl;
+      modal.classList.remove('hidden');
+    }
+
+    function tutupModalCrop() {
+      document.getElementById('modal-crop-photo').classList.add('hidden');
+    }
+
+    function setRasioCrop(rasio, btnEl) {
+      cropRasio = rasio;
+      document.getElementById('crop-viewport').style.aspectRatio = rasio.replace('/', ' / ');
+      document.querySelectorAll('.crop-ratio-btn').forEach(b => {
+        b.className = 'crop-ratio-btn px-2.5 py-1 rounded-lg font-extrabold bg-slate-100 text-slate-700';
+      });
+      if (btnEl) btnEl.className = 'crop-ratio-btn px-2.5 py-1 rounded-lg font-extrabold bg-emerald-700 text-white';
+      resetPosisiCrop();
+    }
+
+    function resetPosisiCrop() {
+      cropScale = 1;
+      cropOffsetX = 0;
+      cropOffsetY = 0;
+      document.getElementById('crop-zoom-range').value = '1';
+      document.getElementById('crop-zoom-label').innerText = '100%';
+      const img = document.getElementById('crop-img-preview');
+      if (img.naturalWidth) {
+        const viewport = document.getElementById('crop-viewport');
+        const vw = viewport.clientWidth || 400;
+        const vh = viewport.clientHeight || 225;
+        const natRatio = img.naturalWidth / img.naturalHeight;
+        const boxRatio = vw / vh;
+        if (natRatio > boxRatio) {
+          cropBaseImgH = vh;
+          cropBaseImgW = vh * natRatio;
+        } else {
+          cropBaseImgW = vw;
+          cropBaseImgH = vw / natRatio;
+        }
+        img.style.width = `${cropBaseImgW}px`;
+        img.style.height = `${cropBaseImgH}px`;
+      }
+      updateTransformCrop();
+    }
+
+    function updateTransformCrop() {
+      cropScale = parseFloat(document.getElementById('crop-zoom-range').value) || 1;
+      document.getElementById('crop-zoom-label').innerText = `${Math.round(cropScale * 100)}%`;
+      const img = document.getElementById('crop-img-preview');
+      img.style.transform = `translate(${cropOffsetX}px, ${cropOffsetY}px) scale(${cropScale})`;
+    }
+
+    (function initCropDrag() {
+      window.addEventListener('DOMContentLoaded', () => {
+        const viewport = document.getElementById('crop-viewport');
+        if (!viewport) return;
+
+        const startDrag = (clientX, clientY) => {
+          cropDragging = true;
+          cropStartX = clientX - cropOffsetX;
+          cropStartY = clientY - cropOffsetY;
+        };
+        const moveDrag = (clientX, clientY) => {
+          if (!cropDragging) return;
+          cropOffsetX = clientX - cropStartX;
+          cropOffsetY = clientY - cropStartY;
+          updateTransformCrop();
+        };
+        const endDrag = () => { cropDragging = false; };
+
+        viewport.addEventListener('mousedown', e => startDrag(e.clientX, e.clientY));
+        window.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
+        window.addEventListener('mouseup', endDrag);
+
+        viewport.addEventListener('touchstart', e => {
+          if (e.touches.length === 1) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        viewport.addEventListener('touchmove', e => {
+          if (e.touches.length === 1) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        window.addEventListener('touchend', endDrag);
+      });
+    })();
+
+    async function terapkanHasilCrop() {
+      const btn = document.getElementById('btn-terapkan-crop');
+      const img = document.getElementById('crop-img-preview');
+      const viewport = document.getElementById('crop-viewport');
+      const statusEl = document.getElementById('slide-upload-status');
+      const urlInput = document.getElementById('slide-url-input');
+      const tipeSelect = document.getElementById('slide-tipe-input');
+
+      const vw = viewport.clientWidth || 400;
+      const vh = viewport.clientHeight || 225;
+      const outW = 960;
+      const outH = Math.round(outW * (vh / vw));
+
+      const canvas = document.createElement('canvas');
+      canvas.width = outW;
+      canvas.height = outH;
+      const ctx = canvas.getContext('2d');
+
+      const rasioOut = outW / vw;
+      const drawW = cropBaseImgW * cropScale * rasioOut;
+      const drawH = cropBaseImgH * cropScale * rasioOut;
+      const centerX = outW / 2 + cropOffsetX * rasioOut;
+      const centerY = outH / 2 + cropOffsetY * rasioOut;
+
+      try {
+        ctx.drawImage(img, centerX - drawW / 2, centerY - drawH / 2, drawW, drawH);
+      } catch (err) {
+        alert('Foto eksternal membatasi crop langsung di browser. Silakan upload file foto dari perangkat lalu crop.');
         return;
       }
 
-      const { data: pub } = db.storage.from('media-sekolah').getPublicUrl(pathFile);
-      if (pub?.publicUrl && urlInput) {
-        urlInput.value = pub.publicUrl;
-        if (statusEl) statusEl.innerHTML = `<span class="text-emerald-700 font-bold"><i class="fas fa-check-circle mr-1"></i> Terunggah ke Supabase Storage. Klik "Simpan ke Media Beranda".</span>`;
-      }
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i> Menyimpan...';
+
+      canvas.toBlob(async blob => {
+        try {
+          if (tipeSelect) tipeSelect.value = 'FOTO';
+          const publicUrl = await uploadBlobKeMediaSekolah(blob, 'slideshow/cropped', 'jpg');
+          if (publicUrl && urlInput) {
+            urlInput.value = publicUrl;
+            if (statusEl) {
+              statusEl.innerHTML = `<span class="text-emerald-700 font-bold"><i class="fas fa-check-circle mr-1"></i> Photo hasil crop terunggah! Klik Simpan untuk menerapkan.</span>`;
+            }
+          }
+          tutupModalCrop();
+        } catch (e) {
+          alert('Gagal mengunggah hasil crop: ' + e.message);
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fas fa-check mr-1"></i> Terapkan Crop &amp; Upload';
+        }
+      }, 'image/jpeg', 0.9);
     }
 
     function ekstrakYoutubeId(url) {
@@ -1445,6 +1703,35 @@
       document.getElementById('admin-slideshow-panel').classList.add('hidden');
     }
 
+    function mulaiEditSlide(id) {
+      const item = daftarSlideshow.find(s => s.id === id);
+      if (!item) return;
+      idSlideSedangDiedit = id;
+      document.getElementById('slide-tipe-input').value = item.tipe === 'VIDEO' ? 'VIDEO' : 'FOTO';
+      document.getElementById('slide-judul-input').value = item.judul_kegiatan || '';
+      document.getElementById('slide-urutan-input').value = item.urutan || 1;
+      document.getElementById('slide-url-input').value = item.url_media || '';
+      document.getElementById('slide-ket-input').value = item.keterangan || '';
+
+      document.getElementById('form-slide-title').innerText = `Edit Media: ${item.judul_kegiatan || ''}`;
+      document.getElementById('btn-batal-edit-slide').classList.remove('hidden');
+      document.getElementById('btn-simpan-slide').innerHTML = '<i class="fas fa-check-circle mr-1"></i> Simpan Perubahan Media';
+      document.getElementById('slide-judul-input').focus();
+    }
+
+    function batalEditSlide() {
+      idSlideSedangDiedit = null;
+      document.getElementById('slide-tipe-input').value = 'FOTO';
+      document.getElementById('slide-judul-input').value = '';
+      document.getElementById('slide-urutan-input').value = '1';
+      document.getElementById('slide-url-input').value = '';
+      document.getElementById('slide-ket-input').value = '';
+      if (document.getElementById('slide-file-input')) document.getElementById('slide-file-input').value = '';
+      document.getElementById('form-slide-title').innerText = 'Tambah Video, TikTok, YouTube atau Photo';
+      document.getElementById('btn-batal-edit-slide').classList.add('hidden');
+      document.getElementById('btn-simpan-slide').innerHTML = '<i class="fas fa-plus-circle mr-1"></i> Simpan ke Media Beranda';
+    }
+
     async function simpanItemSlideshow() {
       const tipe = document.getElementById('slide-tipe-input').value;
       const judul_kegiatan = document.getElementById('slide-judul-input').value.trim();
@@ -1454,6 +1741,30 @@
 
       if (!judul_kegiatan || !url_media) {
         alert('Nama kegiatan dan URL / file photo atau video wajib diisi.');
+        return;
+      }
+
+      if (idSlideSedangDiedit) {
+        const target = daftarSlideshow.find(s => s.id === idSlideSedangDiedit);
+        const aktifStatus = target ? (target.aktif !== false) : true;
+        const payloadUpdate = { tipe, judul_kegiatan, keterangan, url_media, urutan, aktif: aktifStatus };
+
+        const { error } = await db.from('hero_slideshow').update(payloadUpdate).eq('id', idSlideSedangDiedit);
+        if (error) {
+          alert('Gagal memperbarui di Supabase (hero_slideshow): ' + error.message);
+          return;
+        }
+
+        daftarSlideshow = daftarSlideshow.map(s => (s.id === idSlideSedangDiedit ? { ...s, ...payloadUpdate } : s));
+        daftarSlideshow.sort((a, b) => (a.urutan || 1) - (b.urutan || 1));
+        localStorage.setItem('smkm15_hero_slides', JSON.stringify(daftarSlideshow));
+
+        batalEditSlide();
+        tampilkanVideo(0);
+        tampilkanSlide(0);
+        mulaiRotasiMediaOtomatis();
+        renderDaftarAdminSlide();
+        alert('Perubahan media berhasil disimpan ke Supabase!');
         return;
       }
 
@@ -1477,12 +1788,7 @@
       daftarSlideshow.sort((a, b) => (a.urutan || 1) - (b.urutan || 1));
       localStorage.setItem('smkm15_hero_slides', JSON.stringify(daftarSlideshow));
 
-      document.getElementById('slide-judul-input').value = '';
-      document.getElementById('slide-url-input').value = '';
-      document.getElementById('slide-ket-input').value = '';
-      if (document.getElementById('slide-file-input')) document.getElementById('slide-file-input').value = '';
-      if (document.getElementById('slide-upload-status')) document.getElementById('slide-upload-status').innerText = 'Semua media aktif otomatis berganti-ganti di beranda.';
-
+      batalEditSlide();
       tampilkanVideo(0);
       tampilkanSlide(0);
       mulaiRotasiMediaOtomatis();
@@ -1513,6 +1819,7 @@
         alert('Gagal menghapus di Supabase: ' + error.message);
         return;
       }
+      if (idSlideSedangDiedit === id) batalEditSlide();
       daftarSlideshow = daftarSlideshow.filter(s => s.id !== id);
       localStorage.setItem('smkm15_hero_slides', JSON.stringify(daftarSlideshow));
       tampilkanVideo(0);
@@ -1535,6 +1842,14 @@
             <div class="text-[11px] text-slate-500 truncate mt-0.5">${s.url_media}</div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="mulaiEditSlide('${s.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold hover:bg-amber-200">
+              <i class="fas fa-pen mr-1"></i> Edit
+            </button>
+            ${s.tipe !== 'VIDEO' ? `
+              <button type="button" onclick="cropSlideLangsung('${s.id}')" class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900 font-bold hover:bg-blue-200">
+                <i class="fas fa-crop-alt mr-1"></i> Crop
+              </button>
+            ` : ''}
             <button type="button" onclick="toggleAktifSlide('${s.id}')" class="px-2.5 py-1 rounded-lg font-bold ${s.aktif !== false ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
               ${s.aktif !== false ? 'Aktif' : 'Nonaktif'}
             </button>
