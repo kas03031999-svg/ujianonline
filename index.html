@@ -92,7 +92,7 @@
     </div>
   </header>
 
-  <!-- HERO SECTION DENGAN BACKGROUND KHUSUS & MEDIA SPLIT (KIRI VIDEO, KANAN PHOTO) -->
+  <!-- HERO SECTION DENGAN BACKGROUND KHUSUS & MEDIA SPLIT (KIRI VIDEO / TIKTOK / YOUTUBE, KANAN PHOTO & MEDIA BERGANTI) -->
   <section id="beranda" style="background: linear-gradient(135deg, var(--tema-gelap), var(--tema-utama));" class="relative overflow-hidden text-white transition-all duration-300">
     <!-- BACKGROUND KHUSUS HALAMAN (DIATUR DI ADMIN WEB) -->
     <div id="hero-bg-layer" class="absolute inset-0 z-0 pointer-events-none"></div>
@@ -113,14 +113,14 @@
           Selamat datang di portal resmi SMKS Muhammadiyah 15 Sinunukan. Kami menghadirkan pendidikan kejuruan berbasis praktik industri, ekosistem pembelajaran digital, serta sistem evaluasi Computer-Based Test (CBT) terintegrasi.
         </p>
 
-        <!-- KOTAK MEDIA RINGKAS: KIRI VIDEO, KANAN PHOTO -->
+        <!-- KOTAK MEDIA RINGKAS BERGANTI TERUS: KIRI VIDEO (YOUTUBE / TIKTOK / MP4), KANAN PHOTO -->
         <div class="grid grid-cols-2 gap-2.5 w-full h-36 sm:h-40 rounded-2xl overflow-hidden border-2 border-white/30 bg-black/45 shadow-2xl p-1.5">
-          <!-- KIRI: KHUSUS VIDEO -->
+          <!-- KIRI: VIDEO / YOUTUBE / TIKTOK -->
           <div class="relative h-full rounded-xl overflow-hidden bg-black/60 border border-white/15">
             <div id="hero-video-layer" class="absolute inset-0 w-full h-full"></div>
             <div class="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-2.5 py-1.5 flex items-end justify-between gap-1.5">
               <div class="min-w-0">
-                <span class="inline-block bg-purple-400 text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded text-slate-950">VIDEO</span>
+                <span id="video-badge-tipe" class="inline-block bg-purple-400 text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded text-slate-950">VIDEO</span>
                 <div id="video-judul" class="text-[11px] font-extrabold text-white truncate">Profil &amp; Aktivitas Sekolah</div>
               </div>
               <div class="flex items-center gap-1 shrink-0">
@@ -134,7 +134,7 @@
             </div>
           </div>
 
-          <!-- KANAN: KHUSUS PHOTO -->
+          <!-- KANAN: PHOTO BERGANTI-GANTI -->
           <div class="relative h-full rounded-xl overflow-hidden bg-black/60 border border-white/15">
             <div id="hero-slideshow-layer" class="absolute inset-0 w-full h-full"></div>
             <div class="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-2.5 py-1.5 flex items-end justify-between gap-1.5">
@@ -576,7 +576,7 @@
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="setTabAdminWeb('KONTEN')" id="tab-adm-konten" class="px-3 py-1 rounded-lg font-extrabold bg-emerald-700 text-white">1. Profil, Hero &amp; Link</button>
             <button type="button" onclick="setTabAdminWeb('GTK')" id="tab-adm-gtk" class="px-3 py-1 rounded-lg font-extrabold bg-white text-slate-700 border">2. Daftar Guru</button>
-            <button type="button" onclick="setTabAdminWeb('SLIDE')" id="tab-adm-slide" class="px-3 py-1 rounded-lg font-extrabold bg-white text-slate-700 border">3. Video &amp; Photo</button>
+            <button type="button" onclick="setTabAdminWeb('SLIDE')" id="tab-adm-slide" class="px-3 py-1 rounded-lg font-extrabold bg-white text-slate-700 border">3. Video, TikTok &amp; Photo</button>
             <button type="button" onclick="setTabAdminWeb('TEMA')" id="tab-adm-tema" class="px-3 py-1 rounded-lg font-extrabold bg-white text-slate-700 border">4. Tema &amp; Background</button>
             <button type="button" onclick="logoutAdminWeb()" class="text-red-600 font-bold hover:underline ml-2">Keluar</button>
           </div>
@@ -678,26 +678,26 @@
           <div id="adm-daftar-gtk" class="space-y-2 max-h-60 overflow-y-auto"></div>
         </div>
 
-        <!-- TAB 3: KELOLA VIDEO (KIRI) & PHOTO (KANAN) -->
+        <!-- TAB 3: KELOLA VIDEO, TIKTOK, YOUTUBE & PHOTO BERGANTI-GANTI -->
         <div id="panel-adm-slide" class="hidden space-y-4">
           <div class="border rounded-2xl p-4 space-y-3 bg-slate-50/70">
-            <h4 class="font-extrabold text-xs uppercase tracking-wider text-slate-700">Tambah / Simpan Video (Panel Kiri) atau Photo (Panel Kanan)</h4>
+            <h4 class="font-extrabold text-xs uppercase tracking-wider text-slate-700">Tambah / Simpan Video, TikTok, YouTube atau Photo</h4>
             <div class="grid sm:grid-cols-3 gap-3">
               <select id="slide-tipe-input" class="px-3 py-2 border rounded-xl text-xs font-extrabold bg-white">
-                <option value="FOTO">PHOTO (Panel Kanan — JPG/PNG/URL)</option>
-                <option value="VIDEO">VIDEO (Panel Kiri — MP4/Link YouTube)</option>
+                <option value="FOTO">PHOTO (Berganti otomatis)</option>
+                <option value="VIDEO">VIDEO / YOUTUBE / TIKTOK (Berganti otomatis)</option>
               </select>
-              <input type="text" id="slide-judul-input" placeholder="Nama Kegiatan (misal: KBM / PKL / Lomba)" class="px-3 py-2 border rounded-xl text-xs bg-white">
+              <input type="text" id="slide-judul-input" placeholder="Nama Kegiatan (misal: TikTok Sekolah / YouTube / Apel)" class="px-3 py-2 border rounded-xl text-xs bg-white">
               <input type="number" id="slide-urutan-input" value="1" min="1" placeholder="Urutan" class="px-3 py-2 border rounded-xl text-xs bg-white">
             </div>
-            <input type="text" id="slide-url-input" placeholder="URL Photo (.jpg/.png), URL Video (.mp4), atau link YouTube" class="w-full px-3 py-2 border rounded-xl text-xs bg-white">
+            <input type="text" id="slide-url-input" placeholder="Link TikTok (https://www.tiktok.com/@smksm15sinunukan?lang=en), YouTube, MP4, atau Photo" class="w-full px-3 py-2 border rounded-xl text-xs bg-white">
             <div class="grid sm:grid-cols-2 gap-3 items-center bg-white p-3 rounded-xl border">
               <div>
                 <label class="block text-[11px] font-bold text-slate-600 mb-1">Upload File Photo / Video dari Perangkat</label>
                 <input type="file" id="slide-file-input" accept="image/*,video/mp4,video/webm" onchange="prosesUploadMediaSlide(this)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-extrabold file:bg-emerald-50 file:text-emerald-800 hover:file:bg-emerald-100">
               </div>
               <div id="slide-upload-status" class="text-[11px] font-semibold text-slate-500">
-                Pilih PHOTO untuk panel kanan atau VIDEO untuk panel kiri, lalu klik Simpan.
+                Semua media aktif otomatis berganti-ganti di beranda.
               </div>
             </div>
             <input type="text" id="slide-ket-input" placeholder="Keterangan singkat kegiatan..." class="w-full px-3 py-2 border rounded-xl text-xs bg-white">
@@ -832,12 +832,21 @@
 
     const SLIDE_DEFAULT = [
       {
-        id: 'VIDEO_1',
+        id: 'TIKTOK_SEKOLAH',
         tipe: 'VIDEO',
-        judul_kegiatan: 'Profil & Aktivitas Sekolah',
-        keterangan: 'SMKS MUHAMMADIYAH 15 SINUNUKAN',
-        url_media: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
+        judul_kegiatan: 'TikTok @smksm15sinunukan',
+        keterangan: 'Video & Kegiatan Terbaru',
+        url_media: 'https://www.tiktok.com/@smksm15sinunukan?lang=en',
         urutan: 1,
+        aktif: true
+      },
+      {
+        id: 'YOUTUBE_SEKOLAH',
+        tipe: 'VIDEO',
+        judul_kegiatan: 'YouTube SMKS M 15 Sinunukan',
+        keterangan: 'Dokumentasi & Profil',
+        url_media: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
+        urutan: 2,
         aktif: true
       },
       {
@@ -846,7 +855,16 @@
         judul_kegiatan: 'Kegiatan Harian Sekolah',
         keterangan: 'SMKS MUHAMMADIYAH 15 SINUNUKAN',
         url_media: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=80',
-        urutan: 2,
+        urutan: 3,
+        aktif: true
+      },
+      {
+        id: 'FOTO_2',
+        tipe: 'FOTO',
+        judul_kegiatan: 'Praktik Akuntansi & Digital',
+        keterangan: 'Kompetensi Keahlian AKL',
+        url_media: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=80',
+        urutan: 4,
         aktif: true
       }
     ];
@@ -854,7 +872,7 @@
     let daftarSlideshow = [...SLIDE_DEFAULT];
     let indexVideoAktif = 0;
     let indexSlideAktif = 0;
-    let timerSlideOtomatis = null;
+    let timerMediaOtomatis = null;
     let isAdminWebLoggedIn = false;
 
     function toggleMobileMenu() {
@@ -1232,6 +1250,15 @@
       return m ? m[1] : null;
     }
 
+    function ekstrakTiktokVideoId(url) {
+      const m = String(url || '').match(/tiktok\.com\/@[^/]+\/video\/(\d+)/i);
+      return m ? m[1] : null;
+    }
+
+    function isTiktokUrl(url) {
+      return /tiktok\.com/i.test(String(url || ''));
+    }
+
     function getListVideoAktif() {
       return daftarSlideshow.filter(s => s.aktif !== false && s.tipe === 'VIDEO');
     }
@@ -1242,21 +1269,40 @@
 
     function renderPanelVideo(item) {
       const layer = document.getElementById('hero-video-layer');
+      const badge = document.getElementById('video-badge-tipe');
       const judul = document.getElementById('video-judul');
       if (!layer) return;
 
       if (!item || !item.url_media) {
         layer.innerHTML = '<div class="w-full h-full flex items-center justify-center text-[11px] text-white/75 px-2 text-center">Belum ada video</div>';
+        if (badge) badge.innerText = 'VIDEO';
         if (judul) judul.innerText = 'Video Sekolah';
         return;
       }
 
       const ytId = ekstrakYoutubeId(item.url_media);
+      const ttVideoId = ekstrakTiktokVideoId(item.url_media);
+
       if (ytId) {
+        if (badge) badge.innerText = 'YOUTUBE';
         layer.innerHTML = `<iframe class="w-full h-full object-cover" src="https://www.youtube.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&controls=1&modestbranding=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+      } else if (ttVideoId) {
+        if (badge) badge.innerText = 'TIKTOK';
+        layer.innerHTML = `<iframe class="w-full h-full object-cover" src="https://www.tiktok.com/embed/v2/${ttVideoId}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+      } else if (isTiktokUrl(item.url_media)) {
+        if (badge) badge.innerText = 'TIKTOK';
+        layer.innerHTML = `
+          <a href="${item.url_media}" target="_blank" rel="noopener noreferrer" class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-zinc-900 to-black text-white p-2 text-center hover:opacity-95 transition">
+            <i class="fab fa-tiktok text-xl text-pink-400 mb-1"></i>
+            <span class="text-[10px] font-extrabold leading-tight line-clamp-1">${item.judul_kegiatan || '@smksm15sinunukan'}</span>
+            <span class="text-[9px] text-emerald-300 underline mt-0.5">Buka di TikTok</span>
+          </a>
+        `;
       } else {
+        if (badge) badge.innerText = 'VIDEO';
         layer.innerHTML = `<video class="w-full h-full object-cover" src="${item.url_media}" autoplay muted loop playsinline controls></video>`;
       }
+
       if (judul) judul.innerText = item.judul_kegiatan || 'Video Kegiatan';
     }
 
@@ -1295,29 +1341,35 @@
 
     function gantiVideo(step) {
       tampilkanVideo(indexVideoAktif + step);
+      mulaiRotasiMediaOtomatis();
     }
 
     function gantiSlide(step) {
       tampilkanSlide(indexSlideAktif + step);
-      mulaiAutoSlide();
+      mulaiRotasiMediaOtomatis();
     }
 
-    function mulaiAutoSlide() {
-      if (timerSlideOtomatis) clearInterval(timerSlideOtomatis);
-      timerSlideOtomatis = setInterval(() => {
-        const list = getListPhotoAktif();
-        if (list.length > 1) {
-          indexSlideAktif = (indexSlideAktif + 1) % list.length;
-          renderPanelPhoto(list[indexSlideAktif]);
+    function mulaiRotasiMediaOtomatis() {
+      if (timerMediaOtomatis) clearInterval(timerMediaOtomatis);
+      timerMediaOtomatis = setInterval(() => {
+        const listVideo = getListVideoAktif();
+        if (listVideo.length > 1) {
+          indexVideoAktif = (indexVideoAktif + 1) % listVideo.length;
+          renderPanelVideo(listVideo[indexVideoAktif]);
         }
-      }, 6500);
+
+        const listPhoto = getListPhotoAktif();
+        if (listPhoto.length > 1) {
+          indexSlideAktif = (indexSlideAktif + 1) % listPhoto.length;
+          renderPanelPhoto(listPhoto[indexSlideAktif]);
+        }
+      }, 7000);
     }
 
     async function muatSlideshow() {
       try {
         const { data, error } = await db.from('hero_slideshow').select('*').order('urutan', { ascending: true });
         if (!error && Array.isArray(data) && data.length > 0) {
-          // Utamakan item yang URL-nya bukan data:image base64 lokal agar tampil di semua perangkat
           const bersih = data.filter(item => item.url_media && !String(item.url_media).startsWith('data:'));
           daftarSlideshow = bersih.length > 0 ? bersih : data;
           localStorage.setItem('smkm15_hero_slides', JSON.stringify(daftarSlideshow));
@@ -1335,9 +1387,10 @@
           if (Array.isArray(parsed) && parsed.length > 0) daftarSlideshow = parsed;
         }
       }
+
       tampilkanVideo(0);
       tampilkanSlide(0);
-      mulaiAutoSlide();
+      mulaiRotasiMediaOtomatis();
       if (isAdminWebLoggedIn) renderDaftarAdminSlide();
     }
 
@@ -1428,12 +1481,13 @@
       document.getElementById('slide-url-input').value = '';
       document.getElementById('slide-ket-input').value = '';
       if (document.getElementById('slide-file-input')) document.getElementById('slide-file-input').value = '';
-      if (document.getElementById('slide-upload-status')) document.getElementById('slide-upload-status').innerText = 'Pilih PHOTO untuk panel kanan atau VIDEO untuk panel kiri, lalu klik Simpan.';
+      if (document.getElementById('slide-upload-status')) document.getElementById('slide-upload-status').innerText = 'Semua media aktif otomatis berganti-ganti di beranda.';
 
       tampilkanVideo(0);
       tampilkanSlide(0);
+      mulaiRotasiMediaOtomatis();
       renderDaftarAdminSlide();
-      alert('Media berhasil disimpan ke Supabase dan siap tampil di semua browser & HP!');
+      alert('Media berhasil disimpan ke Supabase dan akan berganti otomatis di semua browser & HP!');
     }
 
     async function toggleAktifSlide(id) {
@@ -1449,6 +1503,7 @@
       localStorage.setItem('smkm15_hero_slides', JSON.stringify(daftarSlideshow));
       tampilkanVideo(0);
       tampilkanSlide(0);
+      mulaiRotasiMediaOtomatis();
       renderDaftarAdminSlide();
     }
 
@@ -1462,6 +1517,7 @@
       localStorage.setItem('smkm15_hero_slides', JSON.stringify(daftarSlideshow));
       tampilkanVideo(0);
       tampilkanSlide(0);
+      mulaiRotasiMediaOtomatis();
       renderDaftarAdminSlide();
     }
 
@@ -1472,7 +1528,7 @@
         <div class="flex items-center justify-between gap-3 p-3 rounded-xl border bg-white text-xs">
           <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded font-extrabold text-[10px] ${s.tipe === 'VIDEO' ? 'bg-purple-100 text-purple-800' : 'bg-emerald-100 text-emerald-800'}">${s.tipe === 'VIDEO' ? 'VIDEO (KIRI)' : 'PHOTO (KANAN)'}</span>
+              <span class="px-2 py-0.5 rounded font-extrabold text-[10px] ${s.tipe === 'VIDEO' ? 'bg-purple-100 text-purple-800' : 'bg-emerald-100 text-emerald-800'}">${s.tipe === 'VIDEO' ? 'VIDEO / MEDSOS' : 'PHOTO'}</span>
               <strong class="truncate">${s.judul_kegiatan}</strong>
               <span class="text-[10px] text-slate-400">#${s.urutan || 1}</span>
             </div>
