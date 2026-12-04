@@ -21,7 +21,7 @@
 <body class="bg-slate-50 text-slate-800 antialiased">
 
   <!-- TOP BAR INFO, TANGGAL, JAM & JADWAL SHOLAT -->
-  <div id="top-bar" style="background-color: var(--tema-gelap);" class="text-white/90 text-xs py-2 px-4 border-b border-white/10 transition-colors">
+  <div id="top-bar" style="background-color: var(--tema-gelap);" class="text-white/90 text-xs py-2 px-4 border-b border-white/10 transition-colors duration-300">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex flex-wrap items-center gap-4">
         <span><i class="fas fa-id-card mr-1.5" style="color: var(--tema-aksen);"></i>NPSN: <strong id="top-npsn">69753199</strong></span>
@@ -46,14 +46,14 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
       <a href="#beranda" class="flex items-center gap-3">
-        <div id="nav-logo-box" style="background: linear-gradient(135deg, var(--tema-utama), var(--tema-gelap));" class="w-11 h-11 rounded-xl text-white flex items-center justify-center text-xl shadow-md">
+        <div id="nav-logo-box" style="background: linear-gradient(135deg, var(--tema-utama), var(--tema-gelap));" class="w-11 h-11 rounded-xl text-white flex items-center justify-center text-xl shadow-md transition-all duration-300">
           <i class="fas fa-school"></i>
         </div>
         <div>
-          <div id="nav-nama-sekolah" style="color: var(--tema-gelap);" class="text-sm sm:text-base font-extrabold leading-tight tracking-tight">
+          <div id="nav-nama-sekolah" style="color: var(--tema-gelap);" class="text-sm sm:text-base font-extrabold leading-tight tracking-tight transition-colors duration-300">
             SMKS MUHAMMADIYAH 15 SINUNUKAN
           </div>
-          <div id="nav-tagline" style="color: var(--tema-utama);" class="text-[11px] font-semibold">
+          <div id="nav-tagline" style="color: var(--tema-utama);" class="text-[11px] font-semibold transition-colors duration-300">
             Unggul • Islami • Siap Kerja &amp; Wirausaha
           </div>
         </div>
@@ -92,15 +92,15 @@
     </div>
   </header>
 
-  <!-- HERO SECTION DENGAN BACKGROUND KHUSUS & KOTAK SLIDESHOW FOTO/VIDEO -->
-  <section id="beranda" style="background: linear-gradient(135deg, var(--tema-gelap), var(--tema-utama));" class="relative overflow-hidden text-white transition-colors">
+  <!-- HERO SECTION DENGAN BACKGROUND KHUSUS & MEDIA SPLIT (KIRI VIDEO, KANAN PHOTO) -->
+  <section id="beranda" style="background: linear-gradient(135deg, var(--tema-gelap), var(--tema-utama));" class="relative overflow-hidden text-white transition-all duration-300">
     <!-- BACKGROUND KHUSUS HALAMAN (DIATUR DI ADMIN WEB) -->
     <div id="hero-bg-layer" class="absolute inset-0 z-0 pointer-events-none"></div>
     <!-- OVERLAY GRADASI TEMA -->
     <div id="hero-bg-overlay" style="background: linear-gradient(90deg, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.42) 55%, rgba(0,0,0,0.55) 100%);" class="absolute inset-0 z-[1] pointer-events-none"></div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16 relative z-10 grid lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-7 space-y-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-14 relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-4">
         <span id="hero-badge" style="color: var(--tema-aksen);" class="inline-flex items-center gap-2 bg-black/35 border border-white/20 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow">
           <i class="fas fa-award"></i> Sekolah Menengah Kejuruan Swasta • NPSN 69753199
         </span>
@@ -113,26 +113,43 @@
           Selamat datang di portal resmi SMKS Muhammadiyah 15 Sinunukan. Kami menghadirkan pendidikan kejuruan berbasis praktik industri, ekosistem pembelajaran digital, serta sistem evaluasi Computer-Based Test (CBT) terintegrasi.
         </p>
 
-        <!-- KOTAK SLIDESHOW FOTO & VIDEO KEGIATAN -->
-        <div class="relative w-full h-48 sm:h-56 rounded-2xl overflow-hidden border-2 border-white/30 bg-black/40 shadow-2xl">
-          <div id="hero-slideshow-layer" class="absolute inset-0 w-full h-full"></div>
-          <div class="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/90 via-black/65 to-transparent p-3.5 flex items-end justify-between gap-3">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <span id="slide-badge-tipe" style="background-color: var(--tema-aksen);" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded text-slate-950 shrink-0">FOTO</span>
-                <span id="slide-judul" class="text-xs sm:text-sm font-extrabold text-white truncate">Kegiatan Harian SMKS Muhammadiyah 15 Sinunukan</span>
+        <!-- KOTAK MEDIA RINGKAS: KIRI VIDEO, KANAN PHOTO -->
+        <div class="grid grid-cols-2 gap-2.5 w-full h-36 sm:h-40 rounded-2xl overflow-hidden border-2 border-white/30 bg-black/45 shadow-2xl p-1.5">
+          <!-- KIRI: KHUSUS VIDEO -->
+          <div class="relative h-full rounded-xl overflow-hidden bg-black/60 border border-white/15">
+            <div id="hero-video-layer" class="absolute inset-0 w-full h-full"></div>
+            <div class="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-2.5 py-1.5 flex items-end justify-between gap-1.5">
+              <div class="min-w-0">
+                <span class="inline-block bg-purple-400 text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded text-slate-950">VIDEO</span>
+                <div id="video-judul" class="text-[11px] font-extrabold text-white truncate">Profil &amp; Kegiatan Video</div>
               </div>
-              <p id="slide-ket" class="text-[11px] text-white/80 truncate mt-0.5">SMKS MUHAMMADIYAH 15 SINUNUKAN</p>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="gantiVideo(-1)" aria-label="Video sebelumnya" class="w-6 h-6 rounded bg-black/70 hover:bg-white hover:text-slate-900 border border-white/25 text-white flex items-center justify-center text-[10px] transition">
+                  <i class="fas fa-chevron-left"></i>
+                </button>
+                <button type="button" onclick="gantiVideo(1)" aria-label="Video berikutnya" class="w-6 h-6 rounded bg-black/70 hover:bg-white hover:text-slate-900 border border-white/25 text-white flex items-center justify-center text-[10px] transition">
+                  <i class="fas fa-chevron-right"></i>
+                </button>
+              </div>
             </div>
+          </div>
 
-            <div class="flex items-center gap-1.5 shrink-0">
-              <div id="slide-dots" class="hidden sm:flex items-center gap-1 mr-1"></div>
-              <button type="button" onclick="gantiSlide(-1)" aria-label="Slide sebelumnya" class="w-8 h-8 rounded-lg bg-black/60 hover:bg-white hover:text-slate-900 border border-white/25 text-white flex items-center justify-center text-xs transition">
-                <i class="fas fa-chevron-left"></i>
-              </button>
-              <button type="button" onclick="gantiSlide(1)" aria-label="Slide berikutnya" class="w-8 h-8 rounded-lg bg-black/60 hover:bg-white hover:text-slate-900 border border-white/25 text-white flex items-center justify-center text-xs transition">
-                <i class="fas fa-chevron-right"></i>
-              </button>
+          <!-- KANAN: KHUSUS PHOTO -->
+          <div class="relative h-full rounded-xl overflow-hidden bg-black/60 border border-white/15">
+            <div id="hero-slideshow-layer" class="absolute inset-0 w-full h-full"></div>
+            <div class="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-2.5 py-1.5 flex items-end justify-between gap-1.5">
+              <div class="min-w-0">
+                <span id="slide-badge-tipe" style="background-color: var(--tema-aksen);" class="inline-block text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded text-slate-950">PHOTO</span>
+                <div id="slide-judul" class="text-[11px] font-extrabold text-white truncate">Kegiatan Harian Sekolah</div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="gantiSlide(-1)" aria-label="Foto sebelumnya" class="w-6 h-6 rounded bg-black/70 hover:bg-white hover:text-slate-900 border border-white/25 text-white flex items-center justify-center text-[10px] transition">
+                  <i class="fas fa-chevron-left"></i>
+                </button>
+                <button type="button" onclick="gantiSlide(1)" aria-label="Foto berikutnya" class="w-6 h-6 rounded bg-black/70 hover:bg-white hover:text-slate-900 border border-white/25 text-white flex items-center justify-center text-[10px] transition">
+                  <i class="fas fa-chevron-right"></i>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -263,7 +280,7 @@
   <section id="profil" class="py-16 md:py-20 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-5">
-        <div id="kepsek-card" style="background: linear-gradient(135deg, var(--tema-utama), var(--tema-gelap));" class="rounded-3xl p-7 text-white shadow-xl space-y-5">
+        <div id="kepsek-card" style="background: linear-gradient(135deg, var(--tema-utama), var(--tema-gelap));" class="rounded-3xl p-7 text-white shadow-xl space-y-5 transition-all duration-300">
           <div class="flex items-center gap-4">
             <div style="background-color: var(--tema-aksen);" class="w-16 h-16 rounded-2xl text-slate-950 flex items-center justify-center text-2xl font-extrabold shadow">
               <i class="fas fa-user-tie"></i>
@@ -459,7 +476,7 @@
   </section>
 
   <!-- PPDB & KONTAK SEKOLAH -->
-  <section id="kontak" style="background-color: var(--tema-gelap);" class="py-16 md:py-20 text-white transition-colors">
+  <section id="kontak" style="background-color: var(--tema-gelap);" class="py-16 md:py-20 text-white transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-7 space-y-4">
         <span style="background-color: var(--tema-aksen);" class="inline-block text-xs font-extrabold uppercase tracking-wider text-slate-950 px-3 py-1 rounded-full">
@@ -532,7 +549,7 @@
       <div class="flex items-center justify-between border-b pb-3.5">
         <div>
           <span class="text-[10px] font-extrabold uppercase bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">Pengaturan Terpadu Web Utama</span>
-          <h3 class="font-extrabold text-lg text-slate-900 mt-1">Admin Web Login — Kelola Seluruh Web &amp; Slideshow</h3>
+          <h3 class="font-extrabold text-lg text-slate-900 mt-1">Admin Web Login — Kelola Seluruh Web &amp; Media</h3>
         </div>
         <button type="button" onclick="tutupModalAdminSlideshow()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
           <i class="fas fa-times"></i>
@@ -559,7 +576,7 @@
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="setTabAdminWeb('KONTEN')" id="tab-adm-konten" class="px-3 py-1 rounded-lg font-extrabold bg-emerald-700 text-white">1. Profil, Hero &amp; Link</button>
             <button type="button" onclick="setTabAdminWeb('GTK')" id="tab-adm-gtk" class="px-3 py-1 rounded-lg font-extrabold bg-white text-slate-700 border">2. Daftar Guru</button>
-            <button type="button" onclick="setTabAdminWeb('SLIDE')" id="tab-adm-slide" class="px-3 py-1 rounded-lg font-extrabold bg-white text-slate-700 border">3. Slideshow Foto/Video</button>
+            <button type="button" onclick="setTabAdminWeb('SLIDE')" id="tab-adm-slide" class="px-3 py-1 rounded-lg font-extrabold bg-white text-slate-700 border">3. Video &amp; Photo</button>
             <button type="button" onclick="setTabAdminWeb('TEMA')" id="tab-adm-tema" class="px-3 py-1 rounded-lg font-extrabold bg-white text-slate-700 border">4. Tema &amp; Background</button>
             <button type="button" onclick="logoutAdminWeb()" class="text-red-600 font-bold hover:underline ml-2">Keluar</button>
           </div>
@@ -661,42 +678,38 @@
           <div id="adm-daftar-gtk" class="space-y-2 max-h-60 overflow-y-auto"></div>
         </div>
 
-        <!-- TAB 3: KELOLA SLIDESHOW FOTO / VIDEO KEGIATAN -->
+        <!-- TAB 3: KELOLA VIDEO (KIRI) & PHOTO (KANAN) -->
         <div id="panel-adm-slide" class="hidden space-y-4">
           <div class="border rounded-2xl p-4 space-y-3 bg-slate-50/70">
-            <h4 class="font-extrabold text-xs uppercase tracking-wider text-slate-700">Tambah / Simpan Item Slideshow Kegiatan</h4>
+            <h4 class="font-extrabold text-xs uppercase tracking-wider text-slate-700">Tambah / Simpan Video (Panel Kiri) atau Photo (Panel Kanan)</h4>
             <div class="grid sm:grid-cols-3 gap-3">
               <select id="slide-tipe-input" class="px-3 py-2 border rounded-xl text-xs font-extrabold bg-white">
-                <option value="FOTO">FOTO (Gambar JPG/PNG/URL)</option>
-                <option value="VIDEO">VIDEO (MP4 / Link YouTube)</option>
+                <option value="FOTO">PHOTO (Panel Kanan — JPG/PNG/URL)</option>
+                <option value="VIDEO">VIDEO (Panel Kiri — MP4/Link YouTube)</option>
               </select>
               <input type="text" id="slide-judul-input" placeholder="Nama Kegiatan (misal: KBM / PKL / Lomba)" class="px-3 py-2 border rounded-xl text-xs bg-white">
               <input type="number" id="slide-urutan-input" value="1" min="1" placeholder="Urutan" class="px-3 py-2 border rounded-xl text-xs bg-white">
             </div>
-            <input type="text" id="slide-url-input" placeholder="URL Foto (.jpg/.png), URL Video (.mp4), atau link YouTube" class="w-full px-3 py-2 border rounded-xl text-xs bg-white">
+            <input type="text" id="slide-url-input" placeholder="URL Photo (.jpg/.png), URL Video (.mp4), atau link YouTube" class="w-full px-3 py-2 border rounded-xl text-xs bg-white">
             <div class="grid sm:grid-cols-2 gap-3 items-center bg-white p-3 rounded-xl border">
               <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Upload File Foto / Video dari Perangkat</label>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Upload File Photo / Video dari Perangkat</label>
                 <input type="file" id="slide-file-input" accept="image/*,video/mp4,video/webm" onchange="prosesUploadMediaSlide(this)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-extrabold file:bg-emerald-50 file:text-emerald-800 hover:file:bg-emerald-100">
               </div>
               <div id="slide-upload-status" class="text-[11px] font-semibold text-slate-500">
-                Pilih foto (JPG/PNG/WEBP) atau video (MP4/WEBM), atau isi URL di kolom atas.
+                Pilih PHOTO untuk panel kanan atau VIDEO untuk panel kiri, lalu klik Simpan.
               </div>
             </div>
             <input type="text" id="slide-ket-input" placeholder="Keterangan singkat kegiatan..." class="w-full px-3 py-2 border rounded-xl text-xs bg-white">
             <button type="button" onclick="simpanItemSlideshow()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold">
-              <i class="fas fa-plus-circle mr-1"></i> Simpan ke Slideshow Beranda
+              <i class="fas fa-plus-circle mr-1"></i> Simpan ke Media Beranda
             </button>
           </div>
           <div class="space-y-2 max-h-60 overflow-y-auto" id="admin-daftar-slide"></div>
         </div>
 
-        <!-- TAB 4: PILIHAN WARNA WEBSITE (MODERN, KLASIK, DLL) & BACKGROUND KHUSUS -->
+        <!-- TAB 4: PILIHAN WARNA WEBSITE & BACKGROUND KHUSUS -->
         <div id="panel-adm-tema" class="hidden space-y-4">
-          <div id="info-status-tema-cloud" class="text-[11px] font-bold px-3 py-2 rounded-xl bg-slate-100 text-slate-700">
-            Status tema: memuat...
-          </div>
-
           <div class="border rounded-2xl p-4 bg-slate-50 space-y-3">
             <h4 class="font-extrabold text-xs uppercase tracking-wider text-slate-700">Pilihan Gaya &amp; Warna Website</h4>
             <div class="grid sm:grid-cols-2 gap-3">
@@ -713,15 +726,15 @@
               <div class="grid grid-cols-3 gap-2">
                 <div>
                   <label class="block text-[11px] font-bold text-slate-600 mb-1">Warna Utama</label>
-                  <input type="color" id="cfg-warna-utama" value="#065f46" onchange="tandaiKustomWarna()" class="w-full h-9 rounded-lg border cursor-pointer">
+                  <input type="color" id="cfg-warna-utama" value="#065f46" onchange="tandaiKustomWarna(); previewLangsungFormTema();" class="w-full h-9 rounded-lg border cursor-pointer">
                 </div>
                 <div>
                   <label class="block text-[11px] font-bold text-slate-600 mb-1">Warna Gelap</label>
-                  <input type="color" id="cfg-warna-gelap" value="#022c22" onchange="tandaiKustomWarna()" class="w-full h-9 rounded-lg border cursor-pointer">
+                  <input type="color" id="cfg-warna-gelap" value="#022c22" onchange="tandaiKustomWarna(); previewLangsungFormTema();" class="w-full h-9 rounded-lg border cursor-pointer">
                 </div>
                 <div>
                   <label class="block text-[11px] font-bold text-slate-600 mb-1">Warna Aksen</label>
-                  <input type="color" id="cfg-warna-aksen" value="#fbbf24" onchange="tandaiKustomWarna()" class="w-full h-9 rounded-lg border cursor-pointer">
+                  <input type="color" id="cfg-warna-aksen" value="#fbbf24" onchange="tandaiKustomWarna(); previewLangsungFormTema();" class="w-full h-9 rounded-lg border cursor-pointer">
                 </div>
               </div>
             </div>
@@ -732,7 +745,7 @@
             <div class="grid sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-[11px] font-bold text-slate-600 mb-1">Mode Background Khusus</label>
-                <select id="cfg-bg-mode" class="w-full px-3 py-2 border rounded-xl text-xs font-extrabold bg-white">
+                <select id="cfg-bg-mode" onchange="previewLangsungFormTema();" class="w-full px-3 py-2 border rounded-xl text-xs font-extrabold bg-white">
                   <option value="gradasi">Polos Gradasi Tema (Tanpa Gambar)</option>
                   <option value="gambar">Gambar Khusus (Upload / URL Foto)</option>
                 </select>
@@ -744,10 +757,10 @@
             </div>
             <div>
               <label class="block text-[11px] font-bold text-slate-600 mb-1">URL Gambar Background Khusus (Kosongkan jika pakai gradasi)</label>
-              <input type="text" id="cfg-bg-url" placeholder="https://... atau hasil upload" class="w-full px-3 py-2 border rounded-xl text-xs bg-white">
+              <input type="text" id="cfg-bg-url" onchange="previewLangsungFormTema();" placeholder="https://... atau hasil upload" class="w-full px-3 py-2 border rounded-xl text-xs bg-white">
             </div>
             <div id="bg-upload-status" class="text-[11px] font-semibold text-slate-500">
-              Jika mode "Polos Gradasi Tema" dipilih, tidak akan ada gambar yang berisiko gagal dimuat.
+              Perubahan warna/background akan langsung terlihat &amp; tersinkron ke browser lain.
             </div>
           </div>
 
@@ -763,6 +776,9 @@
     const SUPABASE_URL = 'https://mtovmaxaccfoetqoeitp.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_3hfrPtczCsCiRMaFt_IlBg_Qfdnkf0P';
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const TABEL_PENGATURAN_CANDIDATES = ['web_pengaturan', 'pengaturan_web'];
+    let tabelPengaturanAktif = 'web_pengaturan';
 
     const PRESET_WARNA = {
       modern: { utama: '#065f46', gelap: '#022c22', aksen: '#fbbf24' },
@@ -795,6 +811,7 @@
       warnaAksen: '#fbbf24',
       bgMode: 'gradasi',
       bgUrl: '',
+      updatedAt: 0,
       gtk: [
         { nama: 'Kuntarsih, S.Pd.', jabatan: 'Kepala Sekolah & Guru Matematika, Koding, Informatika' },
         { nama: 'Kasmir, S.Pd., Gr.', jabatan: 'Guru Bahasa Inggris & Koordinator Sistem Digital / CBT' },
@@ -811,85 +828,68 @@
     let webConfig = JSON.parse(JSON.stringify(WEB_CONFIG_DEFAULT));
     let indexEditGTK = null;
 
+    const FALLBACK_FOTO = 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=80';
+
     const SLIDE_DEFAULT = [
       {
-        id: 'SLIDE_1',
-        tipe: 'FOTO',
-        judul_kegiatan: 'Kegiatan Harian SMKS Muhammadiyah 15 Sinunukan',
+        id: 'VIDEO_1',
+        tipe: 'VIDEO',
+        judul_kegiatan: 'Profil & Aktivitas Sekolah',
         keterangan: 'SMKS MUHAMMADIYAH 15 SINUNUKAN',
-        url_media: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=85',
+        url_media: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
         urutan: 1,
         aktif: true
       },
       {
-        id: 'SLIDE_2',
+        id: 'FOTO_1',
         tipe: 'FOTO',
-        judul_kegiatan: 'Pembelajaran & Praktik Akuntansi Digital',
-        keterangan: 'Kompetensi Keahlian Akuntansi dan Keuangan Lembaga (AKL)',
-        url_media: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=85',
+        judul_kegiatan: 'Kegiatan Harian Sekolah',
+        keterangan: 'SMKS MUHAMMADIYAH 15 SINUNUKAN',
+        url_media: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=80',
         urutan: 2,
+        aktif: true
+      },
+      {
+        id: 'FOTO_2',
+        tipe: 'FOTO',
+        judul_kegiatan: 'Praktik Akuntansi & Digital',
+        keterangan: 'Kompetensi Keahlian AKL',
+        url_media: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=80',
+        urutan: 3,
         aktif: true
       }
     ];
 
     let daftarSlideshow = [...SLIDE_DEFAULT];
+    let indexVideoAktif = 0;
     let indexSlideAktif = 0;
     let timerSlideOtomatis = null;
     let isAdminWebLoggedIn = false;
-
-    function normalisasiConfig(raw) {
-      if (!raw) return null;
-      if (typeof raw === 'string') {
-        try {
-          raw = JSON.parse(raw);
-        } catch (e) {
-          return null;
-        }
-      }
-      if (raw && typeof raw === 'object') {
-        return { ...WEB_CONFIG_DEFAULT, ...raw };
-      }
-      return null;
-    }
 
     function toggleMobileMenu() {
       document.getElementById('mobile-menu').classList.toggle('hidden');
     }
 
-    function terapkanTemaDanBgKeHalaman() {
+    function tambahCacheBuster(url, stamp) {
+      if (!url || url.startsWith('data:') || url.startsWith('blob:')) return url;
+      const sep = url.includes('?') ? '&' : '?';
+      return `${url}${sep}v=${stamp || Date.now()}`;
+    }
+
+    function terapkanTemaDanBgKeHalaman(cfg = webConfig) {
       const root = document.documentElement;
-      const utama = webConfig.warnaUtama || '#065f46';
-      const gelap = webConfig.warnaGelap || '#022c22';
-      const aksen = webConfig.warnaAksen || '#fbbf24';
-
-      root.style.setProperty('--tema-utama', utama);
-      root.style.setProperty('--tema-gelap', gelap);
-      root.style.setProperty('--tema-aksen', aksen);
-
-      const topBar = document.getElementById('top-bar');
-      if (topBar) topBar.style.backgroundColor = gelap;
-
-      const beranda = document.getElementById('beranda');
-      if (beranda) beranda.style.background = `linear-gradient(135deg, ${gelap}, ${utama})`;
-
-      const kepsekCard = document.getElementById('kepsek-card');
-      if (kepsekCard) kepsekCard.style.background = `linear-gradient(135deg, ${utama}, ${gelap})`;
-
-      const kontakSec = document.getElementById('kontak');
-      if (kontakSec) kontakSec.style.backgroundColor = gelap;
+      root.style.setProperty('--tema-utama', cfg.warnaUtama || '#065f46');
+      root.style.setProperty('--tema-gelap', cfg.warnaGelap || '#022c22');
+      root.style.setProperty('--tema-aksen', cfg.warnaAksen || '#fbbf24');
 
       const bgLayer = document.getElementById('hero-bg-layer');
       if (bgLayer) {
-        if (webConfig.bgMode === 'gambar' && webConfig.bgUrl) {
-          bgLayer.innerHTML = `<img src="${webConfig.bgUrl}" alt="Background Khusus" class="w-full h-full object-cover opacity-70" onerror="this.remove()">`;
+        if (cfg.bgMode === 'gambar' && cfg.bgUrl) {
+          const srcFinal = tambahCacheBuster(cfg.bgUrl, cfg.updatedAt);
+          bgLayer.innerHTML = `<img src="${srcFinal}" alt="Background Khusus" class="w-full h-full object-cover opacity-70" onerror="this.remove()">`;
         } else {
           bgLayer.innerHTML = `<div class="w-full h-full opacity-15 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:22px_22px]"></div>`;
         }
-      }
-
-      const infoEl = document.getElementById('info-status-tema-cloud');
-      if (infoEl) {
-        infoEl.innerText = `Tema aktif: ${webConfig.temaPreset || 'modern'} | Utama: ${utama} | Gelap: ${gelap} | Aksen: ${aksen} | BG: ${webConfig.bgMode || 'gradasi'}`;
       }
     }
 
@@ -900,11 +900,25 @@
         document.getElementById('cfg-warna-gelap').value = PRESET_WARNA[preset].gelap;
         document.getElementById('cfg-warna-aksen').value = PRESET_WARNA[preset].aksen;
       }
+      previewLangsungFormTema();
     }
 
     function tandaiKustomWarna() {
       const sel = document.getElementById('cfg-tema-preset');
       if (sel) sel.value = 'kustom';
+    }
+
+    function previewLangsungFormTema() {
+      const previewCfg = {
+        ...webConfig,
+        warnaUtama: document.getElementById('cfg-warna-utama')?.value || webConfig.warnaUtama,
+        warnaGelap: document.getElementById('cfg-warna-gelap')?.value || webConfig.warnaGelap,
+        warnaAksen: document.getElementById('cfg-warna-aksen')?.value || webConfig.warnaAksen,
+        bgMode: document.getElementById('cfg-bg-mode')?.value || webConfig.bgMode,
+        bgUrl: document.getElementById('cfg-bg-url')?.value.trim() || '',
+        updatedAt: Date.now()
+      };
+      terapkanTemaDanBgKeHalaman(previewCfg);
     }
 
     async function prosesUploadBgKhusus(inputEl) {
@@ -926,6 +940,7 @@
         const { data: pub } = db.storage.from('media-sekolah').getPublicUrl(pathFile);
         if (pub?.publicUrl && urlInput) {
           urlInput.value = pub.publicUrl;
+          previewLangsungFormTema();
           if (statusEl) statusEl.innerHTML = `<span class="text-emerald-700 font-bold"><i class="fas fa-check-circle mr-1"></i> Background terunggah. Klik "Terapkan & Simpan Tema dan Background".</span>`;
           return;
         }
@@ -934,6 +949,7 @@
           const reader = new FileReader();
           reader.onload = () => {
             if (urlInput) urlInput.value = reader.result;
+            previewLangsungFormTema();
             if (statusEl) statusEl.innerHTML = `<span class="text-amber-700 font-bold">Background lokal siap diterapkan.</span>`;
           };
           reader.readAsDataURL(file);
@@ -943,6 +959,21 @@
       }
     }
 
+    async function simpanKeSupabasePengaturan(cfgObj) {
+      let lastError = null;
+      for (const namaTabel of TABEL_PENGATURAN_CANDIDATES) {
+        const { error } = await db
+          .from(namaTabel)
+          .upsert([{ id: 'UTAMA', data_json: cfgObj, diperbarui_pada: new Date().toISOString() }]);
+        if (!error) {
+          tabelPengaturanAktif = namaTabel;
+          return { ok: true, table: namaTabel };
+        }
+        lastError = error;
+      }
+      return { ok: false, error: lastError };
+    }
+
     async function simpanTemaDanBackground() {
       webConfig.temaPreset = document.getElementById('cfg-tema-preset').value || 'modern';
       webConfig.warnaUtama = document.getElementById('cfg-warna-utama').value || '#065f46';
@@ -950,23 +981,17 @@
       webConfig.warnaAksen = document.getElementById('cfg-warna-aksen').value || '#fbbf24';
       webConfig.bgMode = document.getElementById('cfg-bg-mode').value || 'gradasi';
       webConfig.bgUrl = document.getElementById('cfg-bg-url').value.trim();
+      webConfig.updatedAt = Date.now();
 
       localStorage.setItem('smkm15_web_config', JSON.stringify(webConfig));
-      terapkanTemaDanBgKeHalaman();
+      terapkanTemaDanBgKeHalaman(webConfig);
 
-      try {
-        const { error } = await db
-          .from('web_pengaturan')
-          .upsert([{ id: 'UTAMA', data_json: webConfig, diperbarui_pada: new Date().toISOString() }]);
-
-        if (error) {
-          alert('Tema tersimpan di browser ini, tetapi gagal simpan ke Supabase: ' + error.message);
-          return;
-        }
-        alert('Tema warna & background berhasil disimpan ke Supabase dan aktif di semua perangkat!');
-      } catch (e) {
-        alert('Tema tersimpan di browser ini, tetapi koneksi ke Supabase gagal: ' + (e.message || e));
+      const hasil = await simpanKeSupabasePengaturan(webConfig);
+      if (!hasil.ok) {
+        alert('Tema diterapkan di layar ini, tetapi gagal simpan ke Supabase: ' + (hasil.error?.message || 'Error'));
+        return;
       }
+      alert('Tema warna & background berhasil disimpan ke Supabase dan langsung aktif di semua browser!');
     }
 
     function terapkanPengaturanWebKeHalaman() {
@@ -999,37 +1024,72 @@
       if (document.getElementById('quick-link-kelulusan') && webConfig.linkKelulusan) document.getElementById('quick-link-kelulusan').setAttribute('href', webConfig.linkKelulusan);
       if (document.getElementById('card-link-kelulusan') && webConfig.linkKelulusan) document.getElementById('card-link-kelulusan').setAttribute('href', webConfig.linkKelulusan);
 
-      terapkanTemaDanBgKeHalaman();
+      terapkanTemaDanBgKeHalaman(webConfig);
       renderDaftarGTK();
     }
 
     async function muatPengaturanWebUtama() {
-      let sumber = 'default';
-      try {
-        const { data, error } = await db.from('web_pengaturan').select('data_json').eq('id', 'UTAMA').maybeSingle();
-        if (!error && data && data.data_json) {
-          const parsed = normalisasiConfig(data.data_json);
-          if (parsed) {
-            webConfig = parsed;
+      let loadedFromCloud = false;
+      for (const namaTabel of TABEL_PENGATURAN_CANDIDATES) {
+        try {
+          const { data, error } = await db.from(namaTabel).select('data_json').eq('id', 'UTAMA').maybeSingle();
+          if (!error && data && data.data_json) {
+            tabelPengaturanAktif = namaTabel;
+            webConfig = { ...WEB_CONFIG_DEFAULT, ...data.data_json };
             localStorage.setItem('smkm15_web_config', JSON.stringify(webConfig));
-            sumber = 'supabase';
+            loadedFromCloud = true;
+            break;
           }
-        }
-      } catch (e) {}
+        } catch (e) {}
+      }
 
-      if (sumber !== 'supabase') {
-        const lokal = normalisasiConfig(localStorage.getItem('smkm15_web_config'));
-        if (lokal) {
-          webConfig = lokal;
-          sumber = 'lokal';
-        }
+      if (!loadedFromCloud) {
+        const lokal = localStorage.getItem('smkm15_web_config');
+        if (lokal) webConfig = { ...WEB_CONFIG_DEFAULT, ...JSON.parse(lokal) };
       }
 
       terapkanPengaturanWebKeHalaman();
-      const infoEl = document.getElementById('info-status-tema-cloud');
-      if (infoEl) {
-        infoEl.innerText = `Sumber: ${sumber.toUpperCase()} | Tema: ${webConfig.temaPreset} | Utama: ${webConfig.warnaUtama} | Gelap: ${webConfig.warnaGelap} | Aksen: ${webConfig.warnaAksen}`;
-      }
+      if (isAdminWebLoggedIn) isiFormPengaturanWeb();
+    }
+
+    function aktifkanRealtimePengaturan() {
+      try {
+        db.channel('web-pengaturan-live')
+          .on(
+            'postgres_changes',
+            { event: '*', schema: 'public', table: 'web_pengaturan', filter: 'id=eq.UTAMA' },
+            payload => {
+              const baru = payload?.new?.data_json;
+              if (baru) {
+                webConfig = { ...WEB_CONFIG_DEFAULT, ...baru };
+                localStorage.setItem('smkm15_web_config', JSON.stringify(webConfig));
+                terapkanPengaturanWebKeHalaman();
+                if (isAdminWebLoggedIn) isiFormPengaturanWeb();
+              }
+            }
+          )
+          .on(
+            'postgres_changes',
+            { event: '*', schema: 'public', table: 'pengaturan_web', filter: 'id=eq.UTAMA' },
+            payload => {
+              const baru = payload?.new?.data_json;
+              if (baru) {
+                webConfig = { ...WEB_CONFIG_DEFAULT, ...baru };
+                localStorage.setItem('smkm15_web_config', JSON.stringify(webConfig));
+                terapkanPengaturanWebKeHalaman();
+                if (isAdminWebLoggedIn) isiFormPengaturanWeb();
+              }
+            }
+          )
+          .subscribe();
+      } catch (e) {}
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          muatPengaturanWebUtama();
+          muatSlideshow();
+        }
+      });
     }
 
     function isiFormPengaturanWeb() {
@@ -1075,18 +1135,16 @@
       webConfig.kepsekQuote = document.getElementById('cfg-kepsek-quote').value.trim() || WEB_CONFIG_DEFAULT.kepsekQuote;
       webConfig.visi = document.getElementById('cfg-visi').value.trim() || WEB_CONFIG_DEFAULT.visi;
       webConfig.alamat = document.getElementById('cfg-alamat').value.trim() || WEB_CONFIG_DEFAULT.alamat;
+      webConfig.updatedAt = Date.now();
 
       localStorage.setItem('smkm15_web_config', JSON.stringify(webConfig));
-      try {
-        const { error } = await db.from('web_pengaturan').upsert([{ id: 'UTAMA', data_json: webConfig, diperbarui_pada: new Date().toISOString() }]);
-        if (error) {
-          alert('Tersimpan lokal, namun gagal simpan ke Supabase: ' + error.message);
-          terapkanPengaturanWebKeHalaman();
-          return;
-        }
-      } catch (e) {}
-
       terapkanPengaturanWebKeHalaman();
+
+      const hasil = await simpanKeSupabasePengaturan(webConfig);
+      if (!hasil.ok) {
+        alert('Tersimpan lokal, namun gagal simpan ke Supabase: ' + (hasil.error?.message || 'Error'));
+        return;
+      }
       alert('Seluruh pengaturan web utama berhasil disimpan!');
     }
 
@@ -1189,7 +1247,7 @@
         const { data: pub } = db.storage.from('media-sekolah').getPublicUrl(pathFile);
         if (pub?.publicUrl && urlInput) {
           urlInput.value = pub.publicUrl;
-          if (statusEl) statusEl.innerHTML = `<span class="text-emerald-700 font-bold"><i class="fas fa-check-circle mr-1"></i> Terunggah ke Supabase Storage. Klik "Simpan ke Slideshow Beranda".</span>`;
+          if (statusEl) statusEl.innerHTML = `<span class="text-emerald-700 font-bold"><i class="fas fa-check-circle mr-1"></i> Terunggah ke Supabase Storage. Klik "Simpan ke Media Beranda".</span>`;
           return;
         }
       } catch (err) {
@@ -1211,56 +1269,69 @@
       return m ? m[1] : null;
     }
 
-    function renderDotsSlide(aktifList, aktifIdx) {
-      const dotsEl = document.getElementById('slide-dots');
-      if (!dotsEl) return;
-      if (aktifList.length <= 1) {
-        dotsEl.innerHTML = '';
-        return;
-      }
-      dotsEl.innerHTML = aktifList.map((_, i) => `
-        <button type="button" onclick="tampilkanSlide(${i})" aria-label="Slide ${i + 1}" class="h-1.5 rounded-full transition-all ${i === aktifIdx ? 'w-4 bg-white' : 'w-1.5 bg-white/40 hover:bg-white/70'}"></button>
-      `).join('');
+    function getListVideoAktif() {
+      return daftarSlideshow.filter(s => s.aktif !== false && s.tipe === 'VIDEO');
     }
 
-    function renderMediaSlide(item, aktifList, aktifIdx) {
-      const layer = document.getElementById('hero-slideshow-layer');
+    function getListPhotoAktif() {
+      return daftarSlideshow.filter(s => s.aktif !== false && s.tipe !== 'VIDEO');
+    }
+
+    function renderPanelVideo(item) {
+      const layer = document.getElementById('hero-video-layer');
+      const judul = document.getElementById('video-judul');
       if (!layer) return;
 
       if (!item || !item.url_media) {
-        layer.innerHTML = '<div class="w-full h-full flex items-center justify-center text-xs text-white/80">Belum ada media slideshow aktif</div>';
-        renderDotsSlide([], 0);
+        layer.innerHTML = '<div class="w-full h-full flex items-center justify-center text-[11px] text-white/75 px-2 text-center">Belum ada video</div>';
+        if (judul) judul.innerText = 'Video Sekolah';
         return;
       }
 
-      if (item.tipe === 'VIDEO') {
-        const ytId = ekstrakYoutubeId(item.url_media);
-        if (ytId) {
-          layer.innerHTML = `<iframe class="w-full h-full object-cover" src="https://www.youtube.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&controls=1&modestbranding=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
-        } else {
-          layer.innerHTML = `<video class="w-full h-full object-cover" src="${item.url_media}" autoplay muted loop playsinline controls></video>`;
-        }
+      const ytId = ekstrakYoutubeId(item.url_media);
+      if (ytId) {
+        layer.innerHTML = `<iframe class="w-full h-full object-cover" src="https://www.youtube.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&controls=1&modestbranding=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
       } else {
-        layer.innerHTML = `<img src="${item.url_media}" alt="${item.judul_kegiatan || 'Kegiatan Sekolah'}" class="w-full h-full object-cover transition-all duration-500" onerror="this.remove()">`;
+        layer.innerHTML = `<video class="w-full h-full object-cover" src="${item.url_media}" autoplay muted loop playsinline controls></video>`;
       }
+      if (judul) judul.innerText = item.judul_kegiatan || 'Video Kegiatan';
+    }
 
+    function renderPanelPhoto(item) {
+      const layer = document.getElementById('hero-slideshow-layer');
       const badge = document.getElementById('slide-badge-tipe');
       const judul = document.getElementById('slide-judul');
-      const ket = document.getElementById('slide-ket');
-      if (badge) badge.innerText = item.tipe || 'FOTO';
-      if (judul) judul.innerText = item.judul_kegiatan || 'Kegiatan Sekolah';
-      if (ket) ket.innerText = item.keterangan || '';
-      renderDotsSlide(aktifList, aktifIdx);
+      if (!layer) return;
+
+      const srcPhoto = (item && item.url_media) ? item.url_media : FALLBACK_FOTO;
+      layer.innerHTML = `<img src="${srcPhoto}" alt="${(item && item.judul_kegiatan) || 'Photo Sekolah'}" class="w-full h-full object-cover transition-all duration-500" onerror="this.onerror=null;this.src='${FALLBACK_FOTO}';">`;
+
+      if (badge) badge.innerText = 'PHOTO';
+      if (judul) judul.innerText = (item && item.judul_kegiatan) || 'Kegiatan Harian Sekolah';
+    }
+
+    function tampilkanVideo(idx) {
+      const list = getListVideoAktif();
+      if (!list.length) {
+        renderPanelVideo(null);
+        return;
+      }
+      indexVideoAktif = ((idx % list.length) + list.length) % list.length;
+      renderPanelVideo(list[indexVideoAktif]);
     }
 
     function tampilkanSlide(idx) {
-      const aktifList = daftarSlideshow.filter(s => s.aktif !== false);
-      if (!aktifList.length) {
-        renderMediaSlide(null, [], 0);
+      const list = getListPhotoAktif();
+      if (!list.length) {
+        renderPanelPhoto({ judul_kegiatan: 'Kegiatan Harian Sekolah', url_media: FALLBACK_FOTO });
         return;
       }
-      indexSlideAktif = ((idx % aktifList.length) + aktifList.length) % aktifList.length;
-      renderMediaSlide(aktifList[indexSlideAktif], aktifList, indexSlideAktif);
+      indexSlideAktif = ((idx % list.length) + list.length) % list.length;
+      renderPanelPhoto(list[indexSlideAktif]);
+    }
+
+    function gantiVideo(step) {
+      tampilkanVideo(indexVideoAktif + step);
     }
 
     function gantiSlide(step) {
@@ -1271,10 +1342,10 @@
     function mulaiAutoSlide() {
       if (timerSlideOtomatis) clearInterval(timerSlideOtomatis);
       timerSlideOtomatis = setInterval(() => {
-        const aktifList = daftarSlideshow.filter(s => s.aktif !== false);
-        if (aktifList.length > 1) {
-          indexSlideAktif = (indexSlideAktif + 1) % aktifList.length;
-          renderMediaSlide(aktifList[indexSlideAktif], aktifList, indexSlideAktif);
+        const list = getListPhotoAktif();
+        if (list.length > 1) {
+          indexSlideAktif = (indexSlideAktif + 1) % list.length;
+          renderPanelPhoto(list[indexSlideAktif]);
         }
       }, 6500);
     }
@@ -1287,12 +1358,19 @@
           localStorage.setItem('smkm15_hero_slides', JSON.stringify(daftarSlideshow));
         } else {
           const lokal = localStorage.getItem('smkm15_hero_slides');
-          if (lokal) daftarSlideshow = JSON.parse(lokal);
+          if (lokal) {
+            const parsed = JSON.parse(lokal);
+            if (Array.isArray(parsed) && parsed.length > 0) daftarSlideshow = parsed;
+          }
         }
       } catch (e) {
         const lokal = localStorage.getItem('smkm15_hero_slides');
-        if (lokal) daftarSlideshow = JSON.parse(lokal);
+        if (lokal) {
+          const parsed = JSON.parse(lokal);
+          if (Array.isArray(parsed) && parsed.length > 0) daftarSlideshow = parsed;
+        }
       }
+      tampilkanVideo(0);
       tampilkanSlide(0);
       mulaiAutoSlide();
       if (isAdminWebLoggedIn) renderDaftarAdminSlide();
@@ -1357,7 +1435,7 @@
       const keterangan = document.getElementById('slide-ket-input').value.trim();
 
       if (!judul_kegiatan || !url_media) {
-        alert('Nama kegiatan dan URL / file foto atau video wajib diisi.');
+        alert('Nama kegiatan dan URL / file photo atau video wajib diisi.');
         return;
       }
 
@@ -1383,11 +1461,12 @@
       document.getElementById('slide-url-input').value = '';
       document.getElementById('slide-ket-input').value = '';
       if (document.getElementById('slide-file-input')) document.getElementById('slide-file-input').value = '';
-      if (document.getElementById('slide-upload-status')) document.getElementById('slide-upload-status').innerText = 'Pilih foto (JPG/PNG/WEBP) atau video (MP4/WEBM), atau isi URL di kolom atas.';
+      if (document.getElementById('slide-upload-status')) document.getElementById('slide-upload-status').innerText = 'Pilih PHOTO untuk panel kanan atau VIDEO untuk panel kiri, lalu klik Simpan.';
 
+      tampilkanVideo(0);
       tampilkanSlide(0);
       renderDaftarAdminSlide();
-      alert('Item slideshow berhasil disimpan!');
+      alert('Media berhasil disimpan!');
     }
 
     async function toggleAktifSlide(id) {
@@ -1398,6 +1477,7 @@
         await db.from('hero_slideshow').update({ aktif: target.aktif }).eq('id', id);
       } catch (e) {}
       localStorage.setItem('smkm15_hero_slides', JSON.stringify(daftarSlideshow));
+      tampilkanVideo(0);
       tampilkanSlide(0);
       renderDaftarAdminSlide();
     }
@@ -1408,6 +1488,7 @@
         await db.from('hero_slideshow').delete().eq('id', id);
       } catch (e) {}
       localStorage.setItem('smkm15_hero_slides', JSON.stringify(daftarSlideshow));
+      tampilkanVideo(0);
       tampilkanSlide(0);
       renderDaftarAdminSlide();
     }
@@ -1419,7 +1500,7 @@
         <div class="flex items-center justify-between gap-3 p-3 rounded-xl border bg-white text-xs">
           <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded font-extrabold text-[10px] ${s.tipe === 'VIDEO' ? 'bg-purple-100 text-purple-800' : 'bg-emerald-100 text-emerald-800'}">${s.tipe}</span>
+              <span class="px-2 py-0.5 rounded font-extrabold text-[10px] ${s.tipe === 'VIDEO' ? 'bg-purple-100 text-purple-800' : 'bg-emerald-100 text-emerald-800'}">${s.tipe === 'VIDEO' ? 'VIDEO (KIRI)' : 'PHOTO (KANAN)'}</span>
               <strong class="truncate">${s.judul_kegiatan}</strong>
               <span class="text-[10px] text-slate-400">#${s.urutan || 1}</span>
             </div>
@@ -1523,6 +1604,7 @@
 
     window.addEventListener('DOMContentLoaded', async () => {
       await muatPengaturanWebUtama();
+      aktifkanRealtimePengaturan();
       mulaiWaktuDanTanggal();
       muatJadwalSholatSinunukan();
       muatSlideshow();
