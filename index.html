@@ -97,19 +97,19 @@
     <!-- BACKGROUND KHUSUS HALAMAN (DIATUR DI ADMIN WEB) -->
     <div id="hero-bg-layer" class="absolute inset-0 z-0 pointer-events-none"></div>
     <!-- OVERLAY GRADASI TEMA -->
-    <div id="hero-bg-overlay" style="background: linear-gradient(90deg, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.42) 55%, rgba(0,0,0,0.55) 100%);" class="absolute inset-0 z-[1] pointer-events-none"></div>
+    <div id="hero-bg-overlay" style="background: linear-gradient(90deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.48) 55%, rgba(0,0,0,0.6) 100%);" class="absolute inset-0 z-[1] pointer-events-none"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-14 relative z-10 grid lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-7 space-y-4">
-        <span id="hero-badge" style="color: var(--tema-aksen);" class="inline-flex items-center gap-2 bg-black/35 border border-white/20 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow">
+        <span id="hero-badge" style="color: var(--tema-aksen);" class="inline-flex items-center gap-2 bg-black/45 border border-white/20 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow">
           <i class="fas fa-award"></i> Sekolah Menengah Kejuruan Swasta • NPSN 69753199
         </span>
 
-        <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight drop-shadow-md">
-          Mencetak Generasi Vokasi <span style="color: var(--tema-aksen);">Kompeten, Berakhlak Islami,</span> &amp; Melek Teknologi
+        <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+          Mencetak Generasi Vokasi <span style="color: var(--tema-aksen);" class="drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">Kompeten, Berakhlak Islami,</span> &amp; Melek Teknologi
         </h1>
 
-        <p id="hero-desc" class="text-sm text-white/90 leading-relaxed max-w-2xl drop-shadow">
+        <p id="hero-desc" class="text-sm text-white/95 leading-relaxed max-w-2xl drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)]">
           Selamat datang di portal resmi SMKS Muhammadiyah 15 Sinunukan. Kami menghadirkan pendidikan kejuruan berbasis praktik industri, ekosistem pembelajaran digital, serta sistem evaluasi Computer-Based Test (CBT) terintegrasi.
         </p>
 
@@ -120,8 +120,8 @@
             <div id="hero-video-layer" class="absolute inset-0 w-full h-full"></div>
             <div class="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-2.5 py-1.5 flex items-end justify-between gap-1.5">
               <div class="min-w-0">
-                <span class="inline-block bg-purple-400 text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded text-slate-950">VIDEO</span>
-                <div id="video-judul" class="text-[11px] font-extrabold text-white truncate">Profil &amp; Kegiatan Video</div>
+                <span class="inline-block bg-purple-400 text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded text-slate-950">VIDEO</span>
+                <div id="video-judul" class="text-[11px] font-extrabold text-white truncate">Profil &amp; Aktivitas Sekolah</div>
               </div>
               <div class="flex items-center gap-1 shrink-0">
                 <button type="button" onclick="gantiVideo(-1)" aria-label="Video sebelumnya" class="w-6 h-6 rounded bg-black/70 hover:bg-white hover:text-slate-900 border border-white/25 text-white flex items-center justify-center text-[10px] transition">
@@ -139,7 +139,7 @@
             <div id="hero-slideshow-layer" class="absolute inset-0 w-full h-full"></div>
             <div class="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-2.5 py-1.5 flex items-end justify-between gap-1.5">
               <div class="min-w-0">
-                <span id="slide-badge-tipe" style="background-color: var(--tema-aksen);" class="inline-block text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded text-slate-950">PHOTO</span>
+                <span id="slide-badge-tipe" style="background-color: var(--tema-aksen);" class="inline-block text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded text-slate-950">PHOTO</span>
                 <div id="slide-judul" class="text-[11px] font-extrabold text-white truncate">Kegiatan Harian Sekolah</div>
               </div>
               <div class="flex items-center gap-1 shrink-0">
@@ -848,15 +848,6 @@
         url_media: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=80',
         urutan: 2,
         aktif: true
-      },
-      {
-        id: 'FOTO_2',
-        tipe: 'FOTO',
-        judul_kegiatan: 'Praktik Akuntansi & Digital',
-        keterangan: 'Kompetensi Keahlian AKL',
-        url_media: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=80',
-        urutan: 3,
-        aktif: true
       }
     ];
 
@@ -934,28 +925,17 @@
       const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
       const pathFile = `background/${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
 
-      try {
-        const { error } = await db.storage.from('media-sekolah').upload(pathFile, file, { cacheControl: '3600', upsert: false });
-        if (error) throw error;
-        const { data: pub } = db.storage.from('media-sekolah').getPublicUrl(pathFile);
-        if (pub?.publicUrl && urlInput) {
-          urlInput.value = pub.publicUrl;
-          previewLangsungFormTema();
-          if (statusEl) statusEl.innerHTML = `<span class="text-emerald-700 font-bold"><i class="fas fa-check-circle mr-1"></i> Background terunggah. Klik "Terapkan & Simpan Tema dan Background".</span>`;
-          return;
-        }
-      } catch (e) {
-        if (file.size <= 1500000) {
-          const reader = new FileReader();
-          reader.onload = () => {
-            if (urlInput) urlInput.value = reader.result;
-            previewLangsungFormTema();
-            if (statusEl) statusEl.innerHTML = `<span class="text-amber-700 font-bold">Background lokal siap diterapkan.</span>`;
-          };
-          reader.readAsDataURL(file);
-          return;
-        }
-        if (statusEl) statusEl.innerHTML = `<span class="text-red-600 font-bold">Gagal upload: pastikan bucket "media-sekolah" tersedia atau masukkan URL gambar.</span>`;
+      const { error } = await db.storage.from('media-sekolah').upload(pathFile, file, { cacheControl: '3600', upsert: false });
+      if (error) {
+        if (statusEl) statusEl.innerHTML = `<span class="text-red-600 font-bold">Gagal upload ke Supabase Storage: ${error.message}</span>`;
+        return;
+      }
+
+      const { data: pub } = db.storage.from('media-sekolah').getPublicUrl(pathFile);
+      if (pub?.publicUrl && urlInput) {
+        urlInput.value = pub.publicUrl;
+        previewLangsungFormTema();
+        if (statusEl) statusEl.innerHTML = `<span class="text-emerald-700 font-bold"><i class="fas fa-check-circle mr-1"></i> Background terunggah. Klik "Terapkan & Simpan Tema dan Background".</span>`;
       }
     }
 
@@ -1002,7 +982,7 @@
       if (document.getElementById('nav-tagline')) document.getElementById('nav-tagline').innerText = webConfig.tagline;
       if (document.getElementById('hero-badge')) document.getElementById('hero-badge').innerHTML = `<i class="fas fa-award"></i> Sekolah Menengah Kejuruan Swasta • NPSN ${webConfig.npsn}`;
       if (document.getElementById('hero-title')) {
-        document.getElementById('hero-title').innerHTML = `${webConfig.heroTitlePrefix} <span style="color: var(--tema-aksen);">${webConfig.heroHighlight}</span> ${webConfig.heroTitleSuffix}`;
+        document.getElementById('hero-title').innerHTML = `${webConfig.heroTitlePrefix} <span style="color: var(--tema-aksen);" class="drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">${webConfig.heroHighlight}</span> ${webConfig.heroTitleSuffix}`;
       }
       if (document.getElementById('hero-desc')) document.getElementById('hero-desc').innerText = webConfig.heroDesc;
       if (document.getElementById('kepsek-nama')) document.getElementById('kepsek-nama').innerText = webConfig.kepsekNama;
@@ -1070,15 +1050,9 @@
           )
           .on(
             'postgres_changes',
-            { event: '*', schema: 'public', table: 'pengaturan_web', filter: 'id=eq.UTAMA' },
-            payload => {
-              const baru = payload?.new?.data_json;
-              if (baru) {
-                webConfig = { ...WEB_CONFIG_DEFAULT, ...baru };
-                localStorage.setItem('smkm15_web_config', JSON.stringify(webConfig));
-                terapkanPengaturanWebKeHalaman();
-                if (isAdminWebLoggedIn) isiFormPengaturanWeb();
-              }
+            { event: '*', schema: 'public', table: 'hero_slideshow' },
+            () => {
+              muatSlideshow();
             }
           )
           .subscribe();
@@ -1240,27 +1214,16 @@
       const ext = (file.name.split('.').pop() || (isVideo ? 'mp4' : 'jpg')).toLowerCase();
       const pathFile = `slideshow/${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
 
-      try {
-        const { error } = await db.storage.from('media-sekolah').upload(pathFile, file, { cacheControl: '3600', upsert: false });
-        if (error) throw error;
+      const { error } = await db.storage.from('media-sekolah').upload(pathFile, file, { cacheControl: '3600', upsert: false });
+      if (error) {
+        if (statusEl) statusEl.innerHTML = `<span class="text-red-600 font-bold">Gagal upload ke Supabase Storage: ${error.message}</span>`;
+        return;
+      }
 
-        const { data: pub } = db.storage.from('media-sekolah').getPublicUrl(pathFile);
-        if (pub?.publicUrl && urlInput) {
-          urlInput.value = pub.publicUrl;
-          if (statusEl) statusEl.innerHTML = `<span class="text-emerald-700 font-bold"><i class="fas fa-check-circle mr-1"></i> Terunggah ke Supabase Storage. Klik "Simpan ke Media Beranda".</span>`;
-          return;
-        }
-      } catch (err) {
-        if (!isVideo && file.size <= 1500000) {
-          const reader = new FileReader();
-          reader.onload = () => {
-            if (urlInput) urlInput.value = reader.result;
-            if (statusEl) statusEl.innerHTML = `<span class="text-amber-700 font-bold">Mode lokal siap (buat bucket "media-sekolah" di Storage agar tersimpan di cloud).</span>`;
-          };
-          reader.readAsDataURL(file);
-          return;
-        }
-        if (statusEl) statusEl.innerHTML = `<span class="text-red-600 font-bold">Gagal upload: pastikan bucket "media-sekolah" sudah dibuat di Supabase Storage.</span>`;
+      const { data: pub } = db.storage.from('media-sekolah').getPublicUrl(pathFile);
+      if (pub?.publicUrl && urlInput) {
+        urlInput.value = pub.publicUrl;
+        if (statusEl) statusEl.innerHTML = `<span class="text-emerald-700 font-bold"><i class="fas fa-check-circle mr-1"></i> Terunggah ke Supabase Storage. Klik "Simpan ke Media Beranda".</span>`;
       }
     }
 
@@ -1354,7 +1317,9 @@
       try {
         const { data, error } = await db.from('hero_slideshow').select('*').order('urutan', { ascending: true });
         if (!error && Array.isArray(data) && data.length > 0) {
-          daftarSlideshow = data;
+          // Utamakan item yang URL-nya bukan data:image base64 lokal agar tampil di semua perangkat
+          const bersih = data.filter(item => item.url_media && !String(item.url_media).startsWith('data:'));
+          daftarSlideshow = bersih.length > 0 ? bersih : data;
           localStorage.setItem('smkm15_hero_slides', JSON.stringify(daftarSlideshow));
         } else {
           const lokal = localStorage.getItem('smkm15_hero_slides');
@@ -1449,9 +1414,11 @@
         aktif: true
       };
 
-      try {
-        await db.from('hero_slideshow').insert([itemBaru]);
-      } catch (e) {}
+      const { error } = await db.from('hero_slideshow').insert([itemBaru]);
+      if (error) {
+        alert('Gagal menyimpan ke Supabase (hero_slideshow): ' + error.message);
+        return;
+      }
 
       daftarSlideshow.push(itemBaru);
       daftarSlideshow.sort((a, b) => (a.urutan || 1) - (b.urutan || 1));
@@ -1466,16 +1433,19 @@
       tampilkanVideo(0);
       tampilkanSlide(0);
       renderDaftarAdminSlide();
-      alert('Media berhasil disimpan!');
+      alert('Media berhasil disimpan ke Supabase dan siap tampil di semua browser & HP!');
     }
 
     async function toggleAktifSlide(id) {
       const target = daftarSlideshow.find(s => s.id === id);
       if (!target) return;
-      target.aktif = !(target.aktif !== false);
-      try {
-        await db.from('hero_slideshow').update({ aktif: target.aktif }).eq('id', id);
-      } catch (e) {}
+      const nilaiBaru = !(target.aktif !== false);
+      const { error } = await db.from('hero_slideshow').update({ aktif: nilaiBaru }).eq('id', id);
+      if (error) {
+        alert('Gagal mengubah status di Supabase: ' + error.message);
+        return;
+      }
+      target.aktif = nilaiBaru;
       localStorage.setItem('smkm15_hero_slides', JSON.stringify(daftarSlideshow));
       tampilkanVideo(0);
       tampilkanSlide(0);
@@ -1483,10 +1453,12 @@
     }
 
     async function hapusSlide(id) {
+      const { error } = await db.from('hero_slideshow').delete().eq('id', id);
+      if (error) {
+        alert('Gagal menghapus di Supabase: ' + error.message);
+        return;
+      }
       daftarSlideshow = daftarSlideshow.filter(s => s.id !== id);
-      try {
-        await db.from('hero_slideshow').delete().eq('id', id);
-      } catch (e) {}
       localStorage.setItem('smkm15_hero_slides', JSON.stringify(daftarSlideshow));
       tampilkanVideo(0);
       tampilkanSlide(0);
