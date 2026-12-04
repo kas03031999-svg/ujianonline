@@ -1081,6 +1081,13 @@
               }
             }
           )
+          .on(
+            'postgres_changes',
+            { event: '*', schema: 'public', table: 'hero_slideshow' },
+            () => {
+              muatSlideshow();
+            }
+          )
           .subscribe();
       } catch (e) {}
 
@@ -1353,7 +1360,8 @@
     async function muatSlideshow() {
       try {
         const { data, error } = await db.from('hero_slideshow').select('*').order('urutan', { ascending: true });
-        if (!error && Array.isArray(data) && data.length > 0) {
+        if (error) throw error;
+        if (Array.isArray(data) && data.length > 0) {
           daftarSlideshow = data;
           localStorage.setItem('smkm15_hero_slides', JSON.stringify(daftarSlideshow));
         } else {
@@ -1364,6 +1372,7 @@
           }
         }
       } catch (e) {
+        console.warn('Gagal memuat hero_slideshow dari Supabase:', e);
         const lokal = localStorage.getItem('smkm15_hero_slides');
         if (lokal) {
           const parsed = JSON.parse(lokal);
@@ -1449,11 +1458,19 @@
         aktif: true
       };
 
-      try {
-        await db.from('hero_slideshow').insert([itemBaru]);
-      } catch (e) {}
+      const { data, error } = await db
+        .from('hero_slideshow')
+        .insert([itemBaru])
+        .select();
 
-      daftarSlideshow.push(itemBaru);
+      if (error) {
+        console.error('Gagal insert hero_slideshow:', error);
+        alert('Gagal menyimpan ke database Supabase: ' + error.message);
+        return;
+      }
+
+      const tersimpan = (Array.isArray(data) && data[0]) ? data[0] : itemBaru;
+      daftarSlideshow.push(tersimpan);
       daftarSlideshow.sort((a, b) => (a.urutan || 1) - (b.urutan || 1));
       localStorage.setItem('smkm15_hero_slides', JSON.stringify(daftarSlideshow));
 
@@ -1461,21 +1478,32 @@
       document.getElementById('slide-url-input').value = '';
       document.getElementById('slide-ket-input').value = '';
       if (document.getElementById('slide-file-input')) document.getElementById('slide-file-input').value = '';
-      if (document.getElementById('slide-upload-status')) document.getElementById('slide-upload-status').innerText = 'Pilih PHOTO untuk panel kanan atau VIDEO untuk panel kiri, lalu klik Simpan.';
+      if (document.getElementById('slide-upload-status')) {
+        document.getElementById('slide-upload-status').innerText = 'Pilih PHOTO untuk panel kanan atau VIDEO untuk panel kiri, lalu klik Simpan.';
+      }
 
       tampilkanVideo(0);
       tampilkanSlide(0);
       renderDaftarAdminSlide();
-      alert('Media berhasil disimpan!');
+      alert('Media berhasil disimpan ke database dan akan tampil di semua perangkat!');
     }
 
     async function toggleAktifSlide(id) {
       const target = daftarSlideshow.find(s => s.id === id);
       if (!target) return;
-      target.aktif = !(target.aktif !== false);
-      try {
-        await db.from('hero_slideshow').update({ aktif: target.aktif }).eq('id', id);
-      } catch (e) {}
+      const statusBaru = !(target.aktif !== false);
+
+      const { error } = await db
+        .from('hero_slideshow')
+        .update({ aktif: statusBaru })
+        .eq('id', id);
+
+      if (error) {
+        alert('Gagal mengubah status di Supabase: ' + error.message);
+        return;
+      }
+
+      target.aktif = statusBaru;
       localStorage.setItem('smkm15_hero_slides', JSON.stringify(daftarSlideshow));
       tampilkanVideo(0);
       tampilkanSlide(0);
@@ -1483,10 +1511,17 @@
     }
 
     async function hapusSlide(id) {
+      const { error } = await db
+        .from('hero_slideshow')
+        .delete()
+        .eq('id', id);
+
+      if (error) {
+        alert('Gagal menghapus di Supabase: ' + error.message);
+        return;
+      }
+
       daftarSlideshow = daftarSlideshow.filter(s => s.id !== id);
-      try {
-        await db.from('hero_slideshow').delete().eq('id', id);
-      } catch (e) {}
       localStorage.setItem('smkm15_hero_slides', JSON.stringify(daftarSlideshow));
       tampilkanVideo(0);
       tampilkanSlide(0);
