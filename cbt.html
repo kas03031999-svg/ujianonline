@@ -1030,6 +1030,7 @@
     const BOBOT_STORAGE_KEY = 'CBT_MUH15_BOBOT_NILAI';
     const SLIDE_STORAGE_KEY = 'CBT_MUH15_LOGIN_MEDIA_V1';
     const PRAYER_STORAGE_KEY = 'CBT_MUH15_PRAYER_CFG_V1';
+    const HERO_SLIDESHOW_TABLE = 'hero_slideshow';
     const DAFTAR_MAPEL_BAKU = [
       'PAI', 'PPKN', 'Bahasa Indonesia', 'Matematika', 'Bahasa Inggris',
       'IPAS', 'Sejarah', 'PJOK', 'Koding', 'Informatika',
@@ -1105,6 +1106,7 @@
     let slideIndexAktif = 0;
     let slideTimerInterval = null;
     let slideUploadedBase64 = '';
+    let runtimeSlidesCache = { intervalSec: 5, slides: DEFAULT_SLIDES.slice() };
     let prayerTimingsCache = null;
     let prayerCountdownInterval = null;
     let clockInterval = null;
@@ -1188,8 +1190,53 @@
       try { localStorage.setItem(SLIDE_STORAGE_KEY, JSON.stringify(cfg)); } catch (e) {}
     }
 
+    function normalisasiRowSlide(row, idx) {
+      const src = normStr(
+        row.url_media || row.media_url || row.gambar_url || row.url || row.src || ''
+      );
+      if (!src) return null;
+      return {
+        id: row.id || row.id_slide || `SB_SLD_${idx}_${Date.now()}`,
+        kategori: normUpper(row.kategori || row.tipe || 'KEGIATAN') || 'KEGIATAN',
+        judul: normStr(row.judul || row.title || 'SMKS Muhammadiyah 15 Sinunukan'),
+        sub: normStr(row.subjudul || row.subtitle || row.deskripsi || row.sub || 'Kampus Unggul & Berkarakter • NPSN: 69753199'),
+        src
+      };
+    }
+
+    async function sinkronkanSlideshowSupabase() {
+      const lokal = ambilDataSlideshow();
+      runtimeSlidesCache = lokal;
+
+      try {
+        const { data, error } = await db
+          .from(HERO_SLIDESHOW_TABLE)
+          .select('*')
+          .order('id', { ascending: true });
+
+        if (!error && Array.isArray(data) && data.length > 0) {
+          const aktifRows = data.filter(r =>
+            r.aktif === undefined || r.aktif === null || r.aktif === true || r.aktif === 'true'
+          );
+          const mapped = (aktifRows.length > 0 ? aktifRows : data)
+            .map((r, i) => normalisasiRowSlide(r, i))
+            .filter(Boolean);
+
+          if (mapped.length > 0) {
+            runtimeSlidesCache = { intervalSec: lokal.intervalSec || 5, slides: mapped };
+            simpanDataSlideshow(runtimeSlidesCache);
+            slideIndexAktif = 0;
+            renderSlideshowLogin();
+          }
+        }
+      } catch (e) {}
+    }
+
     function renderSlideshowLogin() {
-      const { intervalSec, slides } = ambilDataSlideshow();
+      const { intervalSec, slides } = runtimeSlidesCache && runtimeSlidesCache.slides?.length
+        ? runtimeSlidesCache
+        : ambilDataSlideshow();
+
       if (slideIndexAktif >= slides.length) slideIndexAktif = 0;
       const item = slides[slideIndexAktif] || DEFAULT_SLIDES[0];
 
@@ -1199,7 +1246,13 @@
       const subEl = document.getElementById('slideshow-sub');
       const dotsEl = document.getElementById('slideshow-dots');
 
-      if (imgEl && item.src) imgEl.src = item.src;
+      if (imgEl && item.src) {
+        imgEl.onerror = () => {
+          imgEl.onerror = null;
+          imgEl.src = DEFAULT_SLIDES[0].src;
+        };
+        imgEl.src = item.src;
+      }
       if (katEl) katEl.innerText = item.kategori || 'KEGIATAN';
       if (jdlEl) jdlEl.innerText = item.judul || 'SMKS Muhammadiyah 15 Sinunukan';
       if (subEl) subEl.innerText = item.sub || '';
@@ -1227,7 +1280,9 @@
     }
 
     function geserSlideManual(step) {
-      const { slides } = ambilDataSlideshow();
+      const { slides } = runtimeSlidesCache && runtimeSlidesCache.slides?.length
+        ? runtimeSlidesCache
+        : ambilDataSlideshow();
       if (!slides.length) return;
       slideIndexAktif = (slideIndexAktif + step + slides.length) % slides.length;
       renderSlideshowLogin();
@@ -1244,7 +1299,7 @@
       reader.readAsDataURL(file);
     }
 
-    function tambahSlideLogin() {
+    async function tambahSlideLogin() {
       const kategori = document.getElementById('adm-slide-kategori').value;
       const judul = document.getElementById('adm-slide-judul').value.trim();
       const sub = document.getElementById('adm-slide-sub').value.trim();
@@ -1256,15 +1311,28 @@
         return;
       }
 
-      const current = ambilDataSlideshow();
-      current.slides.push({
+      const newSlide = {
         id: 'SLD_' + Date.now(),
         kategori,
         judul,
         sub: sub || 'SMKS Muhammadiyah 15 Sinunukan',
         src
-      });
+      };
+
+      const current = ambilDataSlideshow();
+      current.slides.push(newSlide);
       simpanDataSlideshow(current);
+      runtimeSlidesCache = current;
+
+      try {
+        await db.from(HERO_SLIDESHOW_TABLE).insert([{
+          judul,
+          subjudul: sub || 'SMKS Muhammadiyah 15 Sinunukan',
+          kategori,
+          url_media: src,
+          aktif: true
+        }]);
+      } catch (e) {}
 
       slideUploadedBase64 = '';
       document.getElementById('adm-slide-file').value = '';
@@ -1275,15 +1343,23 @@
       renderSlideshowLogin();
     }
 
-    function hapusSlideLogin(idSlide) {
+    async function hapusSlideLogin(idSlide) {
       const current = ambilDataSlideshow();
       if (current.slides.length <= 1) {
         alert('Minimal harus ada 1 slide yang aktif.');
         return;
       }
-      current.slides = current.slides.filter(s => s.id !== idSlide);
+      const target = current.slides.find(s => String(s.id) === String(idSlide));
+      current.slides = current.slides.filter(s => String(s.id) !== String(idSlide));
       simpanDataSlideshow(current);
+      runtimeSlidesCache = current;
       slideIndexAktif = 0;
+
+      if (target && target.src) {
+        try {
+          await db.from(HERO_SLIDESHOW_TABLE).delete().eq('url_media', target.src);
+        } catch (e) {}
+      }
       renderSlideshowLogin();
     }
 
@@ -1292,6 +1368,7 @@
       const current = ambilDataSlideshow();
       current.intervalSec = val;
       simpanDataSlideshow(current);
+      runtimeSlidesCache = Object.assign({}, runtimeSlidesCache, { intervalSec: val });
       renderSlideshowLogin();
     }
 
@@ -1367,8 +1444,10 @@
         localStorage.removeItem(SLIDE_STORAGE_KEY);
         localStorage.removeItem(PRAYER_STORAGE_KEY);
       } catch (e) {}
+      runtimeSlidesCache = { intervalSec: 5, slides: DEFAULT_SLIDES.slice() };
       slideIndexAktif = 0;
       renderSlideshowLogin();
+      sinkronkanSlideshowSupabase();
       muatFormSholatAdmin();
       muatJadwalSholatOtomatis();
     }
@@ -2072,6 +2151,7 @@
       if (idHalaman === 'view-login') {
         mulaiJamHalamanLogin();
         renderSlideshowLogin();
+        sinkronkanSlideshowSupabase();
         muatJadwalSholatOtomatis();
       }
     }
@@ -2777,7 +2857,7 @@
       if (tab === 'pengawas') renderMonitoringSesi();
       if (tab === 'admin') {
         muatFormSholatAdmin();
-        renderDaftarSlideAdmin(ambilDataSlideshow().slides, ambilDataSlideshow().intervalSec);
+        renderDaftarSlideAdmin(runtimeSlidesCache.slides, runtimeSlidesCache.intervalSec);
       }
       renderBankSoalTerfilter();
     }
@@ -3379,6 +3459,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       mulaiJamHalamanLogin();
       renderSlideshowLogin();
+      sinkronkanSlideshowSupabase();
       muatFormSholatAdmin();
       muatJadwalSholatOtomatis();
       updateSimulasiBobot();
