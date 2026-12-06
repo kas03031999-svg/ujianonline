@@ -724,10 +724,15 @@
                 Batal Edit
               </button>
             </div>
-            <div class="grid sm:grid-cols-3 gap-3">
+            <div class="grid sm:grid-cols-4 gap-3">
               <select id="slide-tipe-input" class="px-3 py-2 border rounded-xl text-xs font-extrabold bg-white">
                 <option value="FOTO">PHOTO (Berganti otomatis)</option>
                 <option value="VIDEO">VIDEO / YOUTUBE / TIKTOK (Berganti otomatis)</option>
+              </select>
+              <select id="slide-tujuan-input" class="px-3 py-2 border rounded-xl text-xs font-extrabold bg-white text-emerald-900">
+                <option value="INDEX">Tujuan: Web Utama (Index)</option>
+                <option value="CBT">Tujuan: Portal Ujian (CBT)</option>
+                <option value="SEMUA">Tujuan: Keduanya (Index &amp; CBT)</option>
               </select>
               <input type="text" id="slide-judul-input" placeholder="Nama Kegiatan (misal: Apel Pagi / TikTok / YouTube)" class="px-3 py-2 border rounded-xl text-xs bg-white">
               <input type="number" id="slide-urutan-input" value="1" min="1" placeholder="Urutan" class="px-3 py-2 border rounded-xl text-xs bg-white">
@@ -740,7 +745,7 @@
               </div>
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div id="slide-upload-status" class="text-[11px] font-semibold text-slate-500">
-                  Semua media aktif otomatis berganti-ganti di beranda.
+                  Pilih tujuan INDEX, CBT, atau SEMUA sebelum menyimpan.
                 </div>
                 <button type="button" onclick="bukaCropperDariFormSlide()" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-[11px] shrink-0">
                   <i class="fas fa-crop-alt mr-1"></i> Crop Photo
@@ -749,7 +754,7 @@
             </div>
             <input type="text" id="slide-ket-input" placeholder="Keterangan singkat kegiatan..." class="w-full px-3 py-2 border rounded-xl text-xs bg-white">
             <button type="button" id="btn-simpan-slide" onclick="simpanItemSlideshow()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold">
-              <i class="fas fa-plus-circle mr-1"></i> Simpan ke Media Beranda
+              <i class="fas fa-plus-circle mr-1"></i> Simpan ke Media
             </button>
           </div>
           <div class="space-y-2 max-h-60 overflow-y-auto" id="admin-daftar-slide"></div>
@@ -945,6 +950,7 @@
       {
         id: 'TIKTOK_SEKOLAH',
         tipe: 'VIDEO',
+        tujuan: 'INDEX',
         judul_kegiatan: 'Tapak Suci Putera Muhammadiyah',
         keterangan: 'TikTok @smksm15sinunukan',
         url_media: 'https://www.tiktok.com/@smksm15sinunukan?lang=en',
@@ -954,6 +960,7 @@
       {
         id: 'YOUTUBE_SEKOLAH',
         tipe: 'VIDEO',
+        tujuan: 'INDEX',
         judul_kegiatan: 'YouTube SMKS M 15 Sinunukan',
         keterangan: 'Dokumentasi & Profil',
         url_media: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
@@ -963,6 +970,7 @@
       {
         id: 'FOTO_1',
         tipe: 'FOTO',
+        tujuan: 'INDEX',
         judul_kegiatan: 'Apel Pagi',
         keterangan: 'SMKS MUHAMMADIYAH 15 SINUNUKAN',
         url_media: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=80',
@@ -971,7 +979,10 @@
       }
     ];
 
+    // daftarSlideshow = data mentah dari hero_slideshow (untuk panel admin)
+    // daftarSlideshowIndex = hasil filter khusus INDEX atau SEMUA (untuk tampil di index.html)
     let daftarSlideshow = [...SLIDE_DEFAULT];
+    let daftarSlideshowIndex = [...SLIDE_DEFAULT];
     let indexVideoAktif = 0;
     let indexSlideAktif = 0;
     let timerMediaOtomatis = null;
@@ -987,6 +998,18 @@
     let cropStartY = 0;
     let cropBaseImgW = 0;
     let cropBaseImgH = 0;
+
+    function normalisasiTujuanSlide(val) {
+      const u = String(val || 'INDEX').trim().toUpperCase();
+      if (u === 'CBT' || u === 'CBT_LOGIN') return 'CBT';
+      if (u === 'SEMUA' || u === 'BOTH' || u === 'ALL') return 'SEMUA';
+      return 'INDEX';
+    }
+
+    function isSlideUntukIndex(row) {
+      const tujuan = normalisasiTujuanSlide(row.tujuan || row.halaman);
+      return tujuan === 'INDEX' || tujuan === 'SEMUA';
+    }
 
     function toggleMobileMenu() {
       document.getElementById('mobile-menu').classList.toggle('hidden');
@@ -1099,7 +1122,7 @@
 
       const hasil = await simpanKeSupabasePengaturan(webConfig);
       if (!hasil.ok) {
-        alert('Tema diterapkan di layar ini, tetapi gagal simpan ke Supabase: ' + (hasil.error?.message || 'Error'));
+        alert('Tema diterapkan di layar ini, namun gagal simpan ke Supabase: ' + (hasil.error?.message || 'Error'));
         return;
       }
       alert('Tema warna & background berhasil disimpan ke Supabase dan langsung aktif di semua browser!');
@@ -1608,11 +1631,11 @@
     }
 
     function getListVideoAktif() {
-      return daftarSlideshow.filter(s => s.aktif !== false && s.tipe === 'VIDEO');
+      return daftarSlideshowIndex.filter(s => s.aktif !== false && s.tipe === 'VIDEO');
     }
 
     function getListPhotoAktif() {
-      return daftarSlideshow.filter(s => s.aktif !== false && s.tipe !== 'VIDEO');
+      return daftarSlideshowIndex.filter(s => s.aktif !== false && s.tipe !== 'VIDEO');
     }
 
     function renderPanelVideo(item) {
@@ -1622,7 +1645,7 @@
       if (!layer) return;
 
       if (!item || !item.url_media) {
-        layer.innerHTML = '<div class="w-full h-full flex items-center justify-center text-[11px] text-white/75 px-2 text-center">Belum ada video</div>';
+        layer.innerHTML = '<div class="w-full h-full flex items-center justify-center text-[11px] text-white/75 px-2 text-center">Belum ada video untuk halaman Index</div>';
         if (badge) badge.innerText = 'VIDEO';
         if (judul) judul.innerText = 'Video Sekolah';
         return;
@@ -1742,6 +1765,14 @@
       }, 7000);
     }
 
+    function terapkanFilterSlideshowIndex() {
+      const untukIndex = daftarSlideshow.filter(item => isSlideUntukIndex(item));
+      daftarSlideshowIndex = untukIndex.length > 0 ? untukIndex : [];
+      tampilkanVideo(0);
+      tampilkanSlide(0);
+      mulaiRotasiMediaOtomatis();
+    }
+
     async function muatSlideshow() {
       try {
         const { data, error } = await db.from('hero_slideshow').select('*').order('urutan', { ascending: true });
@@ -1764,9 +1795,7 @@
         }
       }
 
-      tampilkanVideo(0);
-      tampilkanSlide(0);
-      mulaiRotasiMediaOtomatis();
+      terapkanFilterSlideshowIndex();
       if (isAdminWebLoggedIn) renderDaftarAdminSlide();
     }
 
@@ -1826,6 +1855,7 @@
       if (!item) return;
       idSlideSedangDiedit = id;
       document.getElementById('slide-tipe-input').value = item.tipe === 'VIDEO' ? 'VIDEO' : 'FOTO';
+      document.getElementById('slide-tujuan-input').value = normalisasiTujuanSlide(item.tujuan || item.halaman);
       document.getElementById('slide-judul-input').value = item.judul_kegiatan || '';
       document.getElementById('slide-urutan-input').value = item.urutan || 1;
       document.getElementById('slide-url-input').value = item.url_media || '';
@@ -1840,6 +1870,7 @@
     function batalEditSlide() {
       idSlideSedangDiedit = null;
       document.getElementById('slide-tipe-input').value = 'FOTO';
+      document.getElementById('slide-tujuan-input').value = 'INDEX';
       document.getElementById('slide-judul-input').value = '';
       document.getElementById('slide-urutan-input').value = '1';
       document.getElementById('slide-url-input').value = '';
@@ -1847,11 +1878,12 @@
       if (document.getElementById('slide-file-input')) document.getElementById('slide-file-input').value = '';
       document.getElementById('form-slide-title').innerText = 'Tambah Video, TikTok, YouTube atau Photo';
       document.getElementById('btn-batal-edit-slide').classList.add('hidden');
-      document.getElementById('btn-simpan-slide').innerHTML = '<i class="fas fa-plus-circle mr-1"></i> Simpan ke Media Beranda';
+      document.getElementById('btn-simpan-slide').innerHTML = '<i class="fas fa-plus-circle mr-1"></i> Simpan ke Media';
     }
 
     async function simpanItemSlideshow() {
       const tipe = document.getElementById('slide-tipe-input').value;
+      const tujuan = normalisasiTujuanSlide(document.getElementById('slide-tujuan-input').value);
       const judul_kegiatan = document.getElementById('slide-judul-input').value.trim();
       const urutan = Number(document.getElementById('slide-urutan-input').value) || 1;
       const url_media = document.getElementById('slide-url-input').value.trim();
@@ -1865,9 +1897,13 @@
       if (idSlideSedangDiedit) {
         const target = daftarSlideshow.find(s => s.id === idSlideSedangDiedit);
         const aktifStatus = target ? (target.aktif !== false) : true;
-        const payloadUpdate = { tipe, judul_kegiatan, keterangan, url_media, urutan, aktif: aktifStatus };
+        const payloadUpdate = { tipe, tujuan, halaman: tujuan, judul_kegiatan, keterangan, url_media, urutan, aktif: aktifStatus };
 
-        const { error } = await db.from('hero_slideshow').update(payloadUpdate).eq('id', idSlideSedangDiedit);
+        let { error } = await db.from('hero_slideshow').update(payloadUpdate).eq('id', idSlideSedangDiedit);
+        if (error && /column/i.test(error.message || '')) {
+          const fallbackPayload = { tipe, tujuan, judul_kegiatan, keterangan, url_media, urutan, aktif: aktifStatus };
+          ({ error } = await db.from('hero_slideshow').update(fallbackPayload).eq('id', idSlideSedangDiedit));
+        }
         if (error) {
           alert('Gagal memperbarui di Supabase (hero_slideshow): ' + error.message);
           return;
@@ -1878,17 +1914,17 @@
         localStorage.setItem('smkm15_hero_slides', JSON.stringify(daftarSlideshow));
 
         batalEditSlide();
-        tampilkanVideo(0);
-        tampilkanSlide(0);
-        mulaiRotasiMediaOtomatis();
+        terapkanFilterSlideshowIndex();
         renderDaftarAdminSlide();
-        alert('Perubahan media berhasil disimpan ke Supabase!');
+        alert(`Perubahan media (${tujuan}) berhasil disimpan ke Supabase!`);
         return;
       }
 
       const itemBaru = {
         id: 'SLIDE_' + Date.now(),
         tipe,
+        tujuan,
+        halaman: tujuan,
         judul_kegiatan,
         keterangan,
         url_media,
@@ -1896,7 +1932,20 @@
         aktif: true
       };
 
-      const { error } = await db.from('hero_slideshow').insert([itemBaru]);
+      let { error } = await db.from('hero_slideshow').insert([itemBaru]);
+      if (error && /column/i.test(error.message || '')) {
+        const fallbackInsert = {
+          id: itemBaru.id,
+          tipe,
+          tujuan,
+          judul_kegiatan,
+          keterangan,
+          url_media,
+          urutan,
+          aktif: true
+        };
+        ({ error } = await db.from('hero_slideshow').insert([fallbackInsert]));
+      }
       if (error) {
         alert('Gagal menyimpan ke Supabase (hero_slideshow): ' + error.message);
         return;
@@ -1907,11 +1956,25 @@
       localStorage.setItem('smkm15_hero_slides', JSON.stringify(daftarSlideshow));
 
       batalEditSlide();
-      tampilkanVideo(0);
-      tampilkanSlide(0);
-      mulaiRotasiMediaOtomatis();
+      terapkanFilterSlideshowIndex();
       renderDaftarAdminSlide();
-      alert('Media berhasil disimpan ke Supabase dan akan berganti otomatis di semua browser & HP!');
+      alert(`Media berhasil disimpan dengan tujuan ${tujuan}!`);
+    }
+
+    async function ubahTujuanSlideLangsung(id, tujuanBaru) {
+      const tujuan = normalisasiTujuanSlide(tujuanBaru);
+      let { error } = await db.from('hero_slideshow').update({ tujuan, halaman: tujuan }).eq('id', id);
+      if (error && /column/i.test(error.message || '')) {
+        ({ error } = await db.from('hero_slideshow').update({ tujuan }).eq('id', id));
+      }
+      if (error) {
+        alert('Gagal mengubah tujuan slide: ' + error.message);
+        return;
+      }
+      daftarSlideshow = daftarSlideshow.map(s => (s.id === id ? { ...s, tujuan, halaman: tujuan } : s));
+      localStorage.setItem('smkm15_hero_slides', JSON.stringify(daftarSlideshow));
+      terapkanFilterSlideshowIndex();
+      renderDaftarAdminSlide();
     }
 
     async function toggleAktifSlide(id) {
@@ -1925,9 +1988,7 @@
       }
       target.aktif = nilaiBaru;
       localStorage.setItem('smkm15_hero_slides', JSON.stringify(daftarSlideshow));
-      tampilkanVideo(0);
-      tampilkanSlide(0);
-      mulaiRotasiMediaOtomatis();
+      terapkanFilterSlideshowIndex();
       renderDaftarAdminSlide();
     }
 
@@ -1940,43 +2001,57 @@
       if (idSlideSedangDiedit === id) batalEditSlide();
       daftarSlideshow = daftarSlideshow.filter(s => s.id !== id);
       localStorage.setItem('smkm15_hero_slides', JSON.stringify(daftarSlideshow));
-      tampilkanVideo(0);
-      tampilkanSlide(0);
-      mulaiRotasiMediaOtomatis();
+      terapkanFilterSlideshowIndex();
       renderDaftarAdminSlide();
     }
 
     function renderDaftarAdminSlide() {
       const wrap = document.getElementById('admin-daftar-slide');
       if (!wrap) return;
-      wrap.innerHTML = daftarSlideshow.map(s => `
-        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border bg-white text-xs">
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded font-extrabold text-[10px] ${s.tipe === 'VIDEO' ? 'bg-purple-100 text-purple-800' : 'bg-emerald-100 text-emerald-800'}">${s.tipe === 'VIDEO' ? 'VIDEO / MEDSOS' : 'PHOTO'}</span>
-              <strong class="truncate">${s.judul_kegiatan}</strong>
-              <span class="text-[10px] text-slate-400">#${s.urutan || 1}</span>
+      wrap.innerHTML = daftarSlideshow.map(s => {
+        const tujuan = normalisasiTujuanSlide(s.tujuan || s.halaman);
+        const badgeTujuan =
+          tujuan === 'CBT'
+            ? 'bg-amber-100 text-amber-900'
+            : tujuan === 'SEMUA'
+              ? 'bg-sky-100 text-sky-900'
+              : 'bg-emerald-100 text-emerald-900';
+
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl border bg-white text-xs">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 rounded font-extrabold text-[10px] ${badgeTujuan}">${tujuan}</span>
+                <span class="px-2 py-0.5 rounded font-extrabold text-[10px] ${s.tipe === 'VIDEO' ? 'bg-purple-100 text-purple-800' : 'bg-slate-100 text-slate-800'}">${s.tipe === 'VIDEO' ? 'VIDEO / MEDSOS' : 'PHOTO'}</span>
+                <strong class="truncate">${s.judul_kegiatan}</strong>
+                <span class="text-[10px] text-slate-400">#${s.urutan || 1}</span>
+              </div>
+              <div class="text-[11px] text-slate-500 truncate mt-0.5">${s.url_media}</div>
             </div>
-            <div class="text-[11px] text-slate-500 truncate mt-0.5">${s.url_media}</div>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="mulaiEditSlide('${s.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold hover:bg-amber-200">
-              <i class="fas fa-pen mr-1"></i> Edit
-            </button>
-            ${s.tipe !== 'VIDEO' ? `
-              <button type="button" onclick="cropSlideLangsung('${s.id}')" class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900 font-bold hover:bg-blue-200">
-                <i class="fas fa-crop-alt mr-1"></i> Crop
+            <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+              <select aria-label="Tujuan slide" onchange="ubahTujuanSlideLangsung('${s.id}', this.value)" class="px-2 py-1 rounded-lg border bg-slate-50 text-[11px] font-extrabold text-slate-800">
+                <option value="INDEX" ${tujuan === 'INDEX' ? 'selected' : ''}>INDEX</option>
+                <option value="CBT" ${tujuan === 'CBT' ? 'selected' : ''}>CBT</option>
+                <option value="SEMUA" ${tujuan === 'SEMUA' ? 'selected' : ''}>SEMUA</option>
+              </select>
+              <button type="button" onclick="mulaiEditSlide('${s.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold hover:bg-amber-200">
+                <i class="fas fa-pen mr-1"></i> Edit
               </button>
-            ` : ''}
-            <button type="button" onclick="toggleAktifSlide('${s.id}')" class="px-2.5 py-1 rounded-lg font-bold ${s.aktif !== false ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
-              ${s.aktif !== false ? 'Aktif' : 'Nonaktif'}
-            </button>
-            <button type="button" onclick="hapusSlide('${s.id}')" class="px-2.5 py-1 rounded-lg bg-red-100 text-red-700 font-bold hover:bg-red-200">
-              <i class="fas fa-trash"></i>
-            </button>
+              ${s.tipe !== 'VIDEO' ? `
+                <button type="button" onclick="cropSlideLangsung('${s.id}')" class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900 font-bold hover:bg-blue-200">
+                  <i class="fas fa-crop-alt mr-1"></i> Crop
+                </button>
+              ` : ''}
+              <button type="button" onclick="toggleAktifSlide('${s.id}')" class="px-2.5 py-1 rounded-lg font-bold ${s.aktif !== false ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
+                ${s.aktif !== false ? 'Aktif' : 'Nonaktif'}
+              </button>
+              <button type="button" onclick="hapusSlide('${s.id}')" class="px-2.5 py-1 rounded-lg bg-red-100 text-red-700 font-bold hover:bg-red-200">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function renderDaftarGTK() {
